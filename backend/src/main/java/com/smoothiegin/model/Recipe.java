@@ -1,17 +1,47 @@
 package com.smoothiegin.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "recipes")
 public class Recipe {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
     private String slug;
+
+    @Column(nullable = false, length = 200)
     private String name;
+
+    @Column(length = 300)
     private String tagline;
+
+    @Column(nullable = false)
     private int calories;
+
+    @Column(name = "protein_g", nullable = false)
     private int proteinG;
-    private List<String> ingredients;
-    private List<String> steps;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false, columnDefinition = "jsonb")
+    private List<String> ingredients = new ArrayList<>();
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(nullable = false, columnDefinition = "jsonb")
+    private List<String> steps = new ArrayList<>();
 
     public Recipe() {
     }
@@ -24,8 +54,8 @@ public class Recipe {
         this.tagline = tagline;
         this.calories = calories;
         this.proteinG = proteinG;
-        this.ingredients = ingredients;
-        this.steps = steps;
+        this.ingredients = ingredients != null ? ingredients : new ArrayList<>();
+        this.steps = steps != null ? steps : new ArrayList<>();
     }
 
     public Long getId() {

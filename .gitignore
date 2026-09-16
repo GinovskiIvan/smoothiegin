@@ -25,7 +25,8 @@ backend/target/
 .DS_Store
 Thumbs.db
 
-# Env / local
+# Env / local secrets (keep .env.example)
 .env
 .env.*
+!.env.example
 *.local

@@ -1,0 +1,24 @@
+<section class="page-head">
+  <p class="eyebrow">Training fuel</p>
+  <h1>Smoothie recipes</h1>
+  <p class="sub">High-protein blends for recovery, pre-workout, and heavy days.</p>
+</section>
+
+@if (loading) {
+  <p class="status">Loading recipes…</p>
+} @else if (error) {
+  <p class="status error">{{ error }}</p>
+} @else {
+  <div class="recipe-grid">
+    @for (recipe of recipes; track recipe.id) {
+      <a class="recipe-card" [routerLink]="['/recipes', recipe.id]">
+        <div class="meta">
+          <span class="cal">{{ recipe.calories }} kcal</span>
+          <span class="pro">{{ recipe.proteinG }}g protein</span>
+        </div>
+        <h2>{{ recipe.name }}</h2>
+        <p>{{ recipe.tagline }}</p>
+      </a>
+    }
+  </div>
+}

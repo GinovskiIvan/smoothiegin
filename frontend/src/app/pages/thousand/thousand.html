@@ -1,0 +1,49 @@
+<section class="page-head">
+  <p class="eyebrow">Strength milestone</p>
+  <h1>1000-pound club</h1>
+  <p class="sub">
+    The classic total: squat + bench press + deadlift. Hit 1,000 lb and you are in.
+    No fancy formulas — just three big lifts and honest numbers.
+  </p>
+</section>
+
+<section class="explainer">
+  <h2>How it works</h2>
+  <ol>
+    <li>Use your best raw (or equipped — pick one and stay consistent) one-rep maxes.</li>
+    <li>Add squat, bench, and deadlift in pounds.</li>
+    <li>If the sum is ≥ 1000 lb, welcome to the club.</li>
+  </ol>
+  <p class="note">We also show an approximate kilogram total (1 lb ≈ 0.4536 kg).</p>
+</section>
+
+<section class="calc">
+  <h2>Calculator</h2>
+  <div class="inputs">
+    <label>
+      <span>Squat (lb)</span>
+      <input type="number" min="0" step="5" [(ngModel)]="squat" name="squat" />
+    </label>
+    <label>
+      <span>Bench (lb)</span>
+      <input type="number" min="0" step="5" [(ngModel)]="bench" name="bench" />
+    </label>
+    <label>
+      <span>Deadlift (lb)</span>
+      <input type="number" min="0" step="5" [(ngModel)]="deadlift" name="deadlift" />
+    </label>
+  </div>
+
+  <div class="result" [class.in]="inClub">
+    <div class="total">
+      <span class="label">Total</span>
+      <p class="lb">{{ totalLb | number: '1.0-0' }} <small>lb</small></p>
+      <p class="kg">≈ {{ totalKg | number: '1.0-0' }} kg</p>
+    </div>
+    @if (inClub) {
+      <p class="badge">You're in — 1000-lb club</p>
+    } @else {
+      <p class="badge out">{{ remaining | number: '1.0-0' }} lb to go</p>
+    }
+  </div>
+</section>

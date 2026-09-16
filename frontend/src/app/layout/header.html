@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/" class="wordmark">Smoothie<span>Gin</span></a>
+    <button
+      type="button"
+      class="nav-toggle"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation"
+      (click)="menuOpen = !menuOpen"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="menuOpen = false">Home</a>
+      <a routerLink="/recipes" routerLinkActive="active" (click)="menuOpen = false">Recipes</a>
+      <a routerLink="/thousand" routerLinkActive="active" (click)="menuOpen = false">1000-lb Club</a>
+      <a routerLink="/shop" routerLinkActive="active" class="soon" (click)="menuOpen = false">Shop</a>
+      <a routerLink="/videos" routerLinkActive="active" class="soon" (click)="menuOpen = false">Videos</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,43 @@
+<p class="back"><a routerLink="/recipes">← All recipes</a></p>
+
+@if (loading) {
+  <p class="status">Loading…</p>
+} @else if (notFound) {
+  <section class="empty">
+    <h1>Recipe not found</h1>
+    <p>That blend is not on the board.</p>
+    <a routerLink="/recipes" class="btn btn-primary">Back to recipes</a>
+  </section>
+} @else if (error) {
+  <p class="status error">{{ error }}</p>
+} @else if (recipe) {
+  <article class="detail">
+    <header>
+      <p class="tagline">{{ recipe.tagline }}</p>
+      <h1>{{ recipe.name }}</h1>
+      <div class="stats">
+        <span><strong>{{ recipe.calories }}</strong> kcal</span>
+        <span><strong>{{ recipe.proteinG }}g</strong> protein</span>
+      </div>
+    </header>
+
+    <div class="cols">
+      <section>
+        <h2>Ingredients</h2>
+        <ul>
+          @for (item of recipe.ingredients; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+      <section>
+        <h2>Steps</h2>
+        <ol>
+          @for (step of recipe.steps; track step) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </section>
+    </div>
+  </article>
+}

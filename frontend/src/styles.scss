@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #0a0c0a;
+  --bg-elevated: #121612;
+  --border: #243024;
+  --text: #e8f0e8;
+  --text-muted: #9aab9a;
+  --text-dim: #6a7a6a;
+  --lime: #c8ff00;
+  --lime-dim: rgba(200, 255, 0, 0.35);
+  --bottle-green: #1f8a4c;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Oswald', 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(31, 138, 76, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(200, 255, 0, 0.08), transparent);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--lime);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: #0a0c0a;
+  border-color: var(--lime);
+
+  &:hover {
+    background: #d6ff3d;
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+
+  &:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+}
+
+.text-link {
+  color: var(--lime);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.9rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

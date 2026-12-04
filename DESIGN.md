@@ -1,102 +1,99 @@
 # SmoothieGin Design System
 
-A fresh, healthy-food look: warm paper canvas, leaf greens for action, citrus for warmth, berry for
-smoothies. Structure follows [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md);
-mainly **Starbucks** (warm cream canvas, tiered greens, pill buttons, layered whisper shadows) and
-**Oura** (warm-paper wellness feel, earth/fruit tones kept to surfaces and illustration, never actions).
+Direction: **Athletic Lime** — an energetic, sporty, *light* look for protein-first juices and smoothies. White canvas, electric lime and hot orange color blocks, deep navy type, heavy condensed italic display text, angular shapes. Nutrition (protein and calories) is the star of every card and detail page.
 
-Tokens live as CSS variables in `frontend/src/styles.scss`. Components use the variables, never raw hex.
+Inspired by the [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) collection:
+
+- **Nike** — massive uppercase display type, flat cards with no blur shadows, pill CTAs, a light stage behind the content, category color only on small chips and tags.
+- **BMW M** — the three-stripe accent used as a divider, tracked uppercase micro-labels, spec-sheet style facts, rectangular "machined" shapes.
+
+Implemented as CSS custom properties in `frontend/src/styles.scss`; components consume tokens only (no raw hex).
 
 ## 1. Atmosphere
 
-Bright and alive, never dark. Cream background with a soft lime/citrus glow at the top, white cards,
-generous whitespace. Color comes from the fruit art on cards and a small set of accents. Motion is
-small and optional.
+- Light, fast, confident. The page is white; energy comes from lime slabs, diagonal cuts and big numbers, not from dark backgrounds.
+- Numbers lead. Grams of protein and calories are set in the display face at the size of a headline.
+- Copy talks about training, recovery and protein goals ("Fuel the work. Own the recovery.").
 
 ## 2. Color
 
-All text/background pairs below are WCAG AA (4.5:1 or better); axe-core reports no contrast violations.
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--white` | `#ffffff` | Canvas, cards, panels |
+| `--stage` | `#f1f4f8` | Secondary surface, footer, ingredient list |
+| `--line` / `--line-strong` | `#dde3ec` / `#7a869f` | Dividers / input borders (3.7:1 on white) |
+| `--navy` | `#0b1b3a` | Text, borders, primary buttons (17.0:1 on white) |
+| `--navy-muted` | `#3d4c6b` | Secondary text (8.6:1 on white) |
+| `--navy-soft` | `#55627f` | Tertiary text, placeholders (6.1:1 on white) |
+| `--lime` / `--lime-100` | `#c6ff1a` / `#f0ffc2` | Protein, primary action, highlights (navy on lime 14.4:1) |
+| `--emerald` / `--emerald-100` / `--emerald-800` | `#0a7d4f` / `#d9f5e6` / `#065236` | Smoothies, dietary tags (white on emerald 5.2:1) |
+| `--orange` / `--orange-100` / `--orange-700` | `#ff6a2b` / `#ffe6da` / `#b83c0a` | Juices, calories, heat (navy on orange 6.0:1; orange-700 on orange-100 4.8:1) |
+| `--sky` | `#bfe3ff` | Carbs and health-goal tags (navy on sky 12.7:1) |
+| `--danger` | `#b42318` | Errors |
 
-| Role | Token | Value | Use |
-|------|-------|-------|-----|
-| Canvas | `--canvas` | `#fbf7ec` | Page background (warm off-white) |
-| Surface | `--surface` | `#ffffff` | Cards, inputs, panels |
-| Sand | `--sand` | `#f2ecda` | Quiet fills, neutral pills |
-| Mint | `--mint` | `#e2f1de` | Footer, health-note callout |
-| Border | `--border` / `--border-input` | `#e6dfc9` / `#86948a` | Decorative / form-control edges (3:1 for controls) |
-| Ink | `--ink` | `#1b2b21` | Body text (13.9:1 on canvas) |
-| Ink muted | `--ink-muted` | `#4a5b50` | Secondary text (6.8:1) |
-| Ink soft | `--ink-soft` | `#5a6a5f` | Captions, placeholders (5.4:1) |
-| Green 600 / 700 | `--green-600` / `--green-700` | `#1b7a47` / `#17693c` | Buttons, active filters, links (white on 600 is 5.4:1) |
-| Green 800 / 900 | `--green-800` / `--green-900` | `#0f4c2b` / `#0b3a21` | Headings, text on mint |
-| Green 100 / 200 | `--green-100` / `--green-200` | `#e2f1de` / `#c8e4c0` | Hover tints, dietary pills |
-| Citrus 500 | `--citrus-500` | `#f7a21b` | Decoration only: underlines, count badges (dark text on it) |
-| Citrus 700 / 800 | `--citrus-700` / `--citrus-800` | `#a34a00` / `#7a3600` | Orange text (5.5:1 on canvas) |
-| Citrus 100 | `--citrus-100` | `#fdebc8` | Juice tint |
-| Berry 500 / 800 / 100 | `--berry-*` | `#e05a8a` / `#7d1a3c` / `#fbe0ea` | Smoothie accent, text, tint |
-| Lemon | `--lemon-100` / `--lemon-800` | `#fff3b8` / `#6b5300` | Health-goal pills |
-| Danger | `--danger` | `#b42318` | "Leave out" chips |
+Rules:
 
-### Category accents
-
-One CSS class sets three variables, and cards, the detail page, and badges read them:
-
-| Class | `--accent` | `--accent-ink` | `--accent-tint` |
-|-------|-----------|----------------|-----------------|
-| `.type-juice` | citrus 600 | citrus 800 | citrus 100 |
-| `.type-smoothie` | berry 500 | berry 800 | berry 100 |
-
-Tag kinds: dietary pills are green, health-goal pills are lemon, other tags are sand.
-Each recipe's own fruit gradient still fills the art area.
+- Lime and orange are **fills**, never text on white. Text on them is navy.
+- The tricolor stripe (lime, emerald, orange) appears once: under the header.
+- Per-type accent via `.type-juice` (orange, navy text) and `.type-smoothie` (emerald, white text) which set `--accent`, `--accent-ink`, `--accent-tint`, `--accent-on`.
+- Information is never color-only: the macro bar has text labels and an `aria-label` with the percentages.
 
 ## 3. Typography
 
-- Display: **Fraunces** (soft serif, 700-800) for h1-h3 and the wordmark. Sentence case, tight tracking (-0.01em to -0.025em).
-- Body and UI: **Inter** 400-800. Small caps-style labels (`legend`, fact labels, eyebrow) use 0.75rem, 700-800, 0.08-0.1em tracking, uppercase.
-- Fallbacks: Georgia for display, system-ui for body.
-
-| Level | Size |
-|-------|------|
-| Home h1 | `clamp(2.2rem, 7vw, 3.8rem)` |
-| Page h1 | `clamp(2rem, 5vw, 2.8rem)` |
-| Card title | 1.2rem |
-| Body | 1rem (cards 0.9rem) |
-| Chips and pills | 0.72-0.85rem |
+- Display: **Barlow Condensed** 800 italic, uppercase, line-height about 0.92–1. h1 up to 5.5rem, h2 1.8–2.2rem, numbers 2–5rem.
+- Body: **Archivo** 400–700, 16px base, 1.55 line-height.
+- Micro-labels: Archivo 700, uppercase, 0.1–0.14em tracking, 0.72–0.8rem.
+- Fonts are loaded from Google Fonts with `display=swap` and fall back to system sans.
 
 ## 4. Components
 
-- **Buttons** (`.btn`): full pill. Primary is green 600 with white text; ghost is white with a green outline. Press scales to 0.96.
-- **Chips and filter triggers** (`.chip`, `.trigger`): pills with a `--border-input` edge; hover and open states tint green 100; selected is solid green 600 with white text. Count badges are citrus 500 with ink text.
-- **Filter bar**: one white pill-shaped bar with a soft shadow, holding search, the segmented type switch and dropdown triggers. Dropdown panels are white, 12px radius, layered `--shadow-pop`, and fade in. Phones get a full-screen cream sheet.
-- **Recipe card**: white, 18px radius, a 4px bottom edge in the type accent, fruit-gradient art with a white badge and time pill. Ingredient chips use the type tint. Grid: 1 column on mobile, 2 from 640px, 3 from 960px.
-- **Detail page**: white hero card (text left, fruit art right, stacked on phones), fact tiles with a type-colored top edge, ingredients in a white list, numbered green steps, mint health note.
-- **Header**: translucent cream, blurred, sticky. Active link gets an orange underline that grows in. **Footer**: mint with a green top rule.
+- **Button** — pill, 2px navy border, condensed italic uppercase. Primary: lime fill, navy text; hover inverts to navy fill with lime text. Ghost: white.
+- **Chip / segmented / trigger** — pills with a navy border. Selected or open = navy fill, lime text.
+- **Filter bar** — a lime slab with a navy border; dropdown panels are white with a navy border and a hard offset shadow.
+- **Recipe card** — flat white card, 2px navy border, 6px radius. Gradient art with a diagonal bottom edge, skewed type badge, minutes pill. Below: title, then the **macro badges** (protein = lime tile, calories = orange-100 tile, plus a protein meter scaled to 40 g), description, ingredient chips, tag pills.
+- **Macro badge** — big condensed number, tiny uppercase unit label. Appears on cards and as the headline of the detail page.
+- **Macro bar** (detail page) — a pill bar of calorie share: protein lime, carbs sky, fat orange; legend with text and percentages; `role="img"` with a spoken summary.
+- **Facts** — spec-sheet tiles with an accent underline (prep, serves, carbs, fat, fiber, sugar).
+- **Hero** — a lime slab with a diagonal bottom edge, a skewed white stripe, a navy highlight on the second headline line, and a "Pick your goal" panel linking to pre-filtered recipe lists.
+
+### Whole-card links
+
+Every card or block that represents a recipe (or a section) has **one real link**: the title anchor carries `class="stretched"`, whose `::after` covers the card (`position: absolute; inset: 0`) inside a `position: relative` container.
+
+- Keyboard: the anchor is the only tab stop in the card; the card outline shows the focus ring (`:has(.stretched:focus-visible)`), because `overflow: hidden` would clip an outline on the pseudo-element.
+- Screen readers: the link name is the recipe name; decorative text and emoji are `aria-hidden`.
+- Middle-click, Ctrl/Cmd-click and "open in new tab" work because it is a normal `<a href>`.
+- Do not put buttons or other links inside a card.
 
 ## 5. Spacing, radius, elevation
 
-- Spacing is rem-based: 0.25, 0.5, 0.75, 1, 1.25, 2, 3 rem. Page container is 1100px with 1.25rem gutters.
-- Radius: pills `999px` for anything clickable; cards `18px` (`--radius-card`); fields `12px`.
-- Elevation: `--shadow-card` (resting), `--shadow-lift` (hover), `--shadow-pop` (menus). Always two layers at low alpha.
+- 4px base grid; page gutters 1rem mobile, 1.5rem desktop; max content width 68rem.
+- Radius: cards 6px, fields 8px, pills fully round. Skewed (-8 to -10deg) tags and the diagonal `clip-path` give the angular feel.
+- Elevation is flat. Hover lifts a card by 3px and adds a hard lime offset shadow (`--pop: 6px 6px 0 var(--lime)`); dropdowns use a hard navy offset shadow. No blurred drop shadows on cards.
 
 ## 6. Motion
 
-- Hover lift (translateY -4px) on cards, emoji tilt, nav underline grow, button press, menu fade-in, staggered card entry (first nine), hero fruit bobbing.
-- Only `transform` and `opacity` animate (plus color transitions), so nothing triggers layout.
-- `prefers-reduced-motion: reduce` switches every animation and transition off (global rule in `styles.scss`).
+- Card hover/focus lift, emoji tilt, protein meter fill, macro bar grow, staggered card entrance (first 9 only), dropdown pop. All use `transform` and `opacity`, 150–800 ms with `--ease`.
+- `prefers-reduced-motion: reduce` sets animation and transition durations to 0.001 ms globally and disables smooth scroll.
 
-## 7. Do and Don't
+## 7. Accessibility
+
+- Text pairs meet WCAG AA (4.5:1) and UI borders meet 3:1 (checked above; axe-core wcag2a/wcag2aa reports no violations on home, recipes with a dropdown open, juice and smoothie detail, 1000-lb club and shop at 1280 and 390 px).
+- Global `:focus-visible` is a 3px navy ring with offset; the segmented control uses an inset ring (lime on the pressed navy segment).
+
+## 8. Do and Don't
 
 Do
-- Use `--canvas` for the page and `--surface` for raised things.
-- Use green 600/700 for every action and selected state.
-- Keep orange and berry for category color and decoration; use the 700/800 shades when they are text.
-- Pair a tint with its matching dark ink (green 100 + green 800, citrus 100 + citrus 800).
-- Keep a visible 3px green focus ring on every interactive element.
-- Keep touch targets at least 2.25rem tall (2.75rem for fields and triggers).
+
+- Lead with protein and calories on every recipe surface.
+- Use lime for the one thing you want pressed or noticed per section.
+- Keep backgrounds white or stage-gray; use color blocks for emphasis.
+- Keep one link per card.
 
 Don't
-- Don't put white text on citrus, lime, lemon, or light fruit gradients. Put text on white or tinted surfaces.
-- Don't use citrus 500 or lime as text color.
-- Don't use pure white or black as the page background or text.
-- Don't add heavy single shadows or more than one accent hue per component.
-- Don't animate layout properties, and don't add motion that ignores `prefers-reduced-motion`.
+
+- Put lime or orange text on white.
+- Use dark page backgrounds or blurred card shadows.
+- Add a second display font, or use italics for body copy.
+- Stack more than two accent fills in one small component.
+- Rely on color alone to carry macro information.

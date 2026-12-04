@@ -1,25 +1,47 @@
 @let r = recipe();
-<a class="recipe-card" [class]="'type-' + r.type" [routerLink]="['/recipes', r.slug]">
+<article class="recipe-card" [class]="'type-' + r.type">
   <div class="art" [style.background]="background()">
     <span class="emoji" aria-hidden="true">{{ art().emoji }}</span>
     <span class="badge">{{ r.type }}</span>
     <span class="time">{{ r.prepMinutes }} min</span>
   </div>
   <div class="body">
-    <h2>{{ r.name }}</h2>
+    <h2>
+      <a class="stretched" [routerLink]="['/recipes', r.slug]">{{ r.name }}</a>
+    </h2>
+
+    @if (protein() !== null || r.calories !== null) {
+      <div class="macros" role="group" aria-label="Nutrition per serving">
+        @if (protein() !== null) {
+          <p class="macro protein">
+            <span class="num">{{ protein() }}<small>g</small></span>
+            <span class="label">protein</span>
+          </p>
+        }
+        @if (r.calories !== null) {
+          <p class="macro kcal">
+            <span class="num">{{ r.calories }}</span>
+            <span class="label">kcal</span>
+          </p>
+        }
+        @if (meter() > 0) {
+          <span class="meter" aria-hidden="true"><span [style.width.%]="meter()"></span></span>
+        }
+      </div>
+    }
+
     <p class="desc">{{ r.description }}</p>
     <ul class="ingredients" aria-label="Main ingredients">
       @for (ing of r.mainIngredients; track ing) {
         <li>{{ ing }}</li>
       }
     </ul>
-    <div class="meta">
-      @if (r.calories !== null) {
-        <span class="kcal">{{ r.calories }} kcal</span>
-      }
-      @for (tag of pills(); track tag.slug) {
-        <span class="pill" [class]="tag.kind">{{ tag.label }}</span>
-      }
-    </div>
+    @if (pills().length) {
+      <div class="meta">
+        @for (tag of pills(); track tag.slug) {
+          <span class="pill" [class]="tag.kind">{{ tag.label }}</span>
+        }
+      </div>
+    }
   </div>
-</a>
+</article>

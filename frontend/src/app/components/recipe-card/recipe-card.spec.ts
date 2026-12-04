@@ -1,0 +1,62 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RecipeSummary } from '../../models/recipe';
+import { RecipeCard } from './recipe-card';
+
+const recipe: RecipeSummary = {
+  slug: 'watermelon-peach-yogurt-smoothie',
+  name: 'Watermelon Peach Yogurt',
+  type: 'smoothie',
+  description: 'A protein-packed summer refresher.',
+  emoji: null,
+  accent: null,
+  prepMinutes: 5,
+  servings: 2,
+  calories: 205,
+  proteinG: 16,
+  sugarG: 26,
+  mainIngredients: ['Seedless watermelon', 'Greek yogurt'],
+  tags: [{ slug: 'high-protein', label: 'High protein', kind: 'dietary' }],
+};
+
+describe('RecipeCard', () => {
+  let fixture: ComponentFixture<RecipeCard>;
+  const el = () => fixture.nativeElement as HTMLElement;
+
+  function render(value: RecipeSummary) {
+    fixture = TestBed.createComponent(RecipeCard);
+    fixture.componentRef.setInput('recipe', value);
+    fixture.detectChanges();
+  }
+
+  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
+
+  it('renders exactly one link, to the recipe detail page, named after the recipe', () => {
+    render(recipe);
+    const links = el().querySelectorAll('a');
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toBe('/recipes/watermelon-peach-yogurt-smoothie');
+    expect(links[0].textContent?.trim()).toBe('Watermelon Peach Yogurt');
+  });
+
+  it('stretches that link over the whole card and has no other interactive elements', () => {
+    render(recipe);
+    const card = el().querySelector('article.recipe-card') as HTMLElement;
+    expect(card.querySelector('h2 > a.stretched')).not.toBeNull();
+    expect(card.querySelectorAll('button, input, select, textarea, [tabindex]')).toHaveLength(0);
+  });
+
+  it('shows protein and calories as macro badges', () => {
+    render(recipe);
+    expect(el().querySelector('.macro.protein')?.textContent).toContain('16');
+    expect(el().querySelector('.macro.protein .label')?.textContent).toContain('protein');
+    expect(el().querySelector('.macro.kcal')?.textContent).toContain('205');
+    expect(el().querySelector('.macros')?.getAttribute('aria-label')).toBe('Nutrition per serving');
+  });
+
+  it('omits the macro badges when nutrition is unknown', () => {
+    render({ ...recipe, proteinG: null, calories: null });
+    expect(el().querySelector('.macros')).toBeNull();
+    expect(el().querySelectorAll('a')).toHaveLength(1);
+  });
+});

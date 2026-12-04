@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap');
 
 /*
  * Design tokens. The reasoning behind them lives in /DESIGN.md; change both together.
@@ -6,78 +6,66 @@
  */
 :root {
   /* Surfaces */
-  --canvas: #fbf7ec;
-  --surface: #ffffff;
-  --sand: #f2ecda;
-  --mint: #e2f1de;
-  --border: #e6dfc9;
-  --border-input: #86948a;
+  --white: #ffffff;
+  --stage: #f1f4f8;
+  --line: #dde3ec;
+  --line-strong: #7a869f;
 
-  /* Text */
-  --ink: #1b2b21;
-  --ink-muted: #4a5b50;
-  --ink-soft: #5a6a5f;
+  /* Text: deep navy */
+  --navy: #0b1b3a;
+  --navy-muted: #3d4c6b;
+  --navy-soft: #55627f;
 
-  /* Greens: action, brand, tints */
-  --green-100: #e2f1de;
-  --green-200: #c8e4c0;
-  --green-500: #3fae5f;
-  --green-600: #1b7a47;
-  --green-700: #17693c;
-  --green-800: #0f4c2b;
-  --green-900: #0b3a21;
+  /* Electric lime: primary action and the protein colour. Always dark text on it. */
+  --lime: #c6ff1a;
+  --lime-100: #f0ffc2;
 
-  /* Citrus: warm accent, juices */
-  --citrus-100: #fdebc8;
-  --citrus-200: #fde3a7;
-  --citrus-500: #f7a21b;
-  --citrus-600: #e8870c;
-  --citrus-700: #a34a00;
-  --citrus-800: #7a3600;
+  /* Emerald: smoothies, positive states */
+  --emerald: #0a7d4f;
+  --emerald-100: #d9f5e6;
+  --emerald-800: #065236;
 
-  /* Berry: smoothies */
-  --berry-100: #fbe0ea;
-  --berry-500: #e05a8a;
-  --berry-700: #a3214f;
-  --berry-800: #7d1a3c;
+  /* Hot orange: juices, calories, energy */
+  --orange: #ff6a2b;
+  --orange-100: #ffe6da;
+  --orange-700: #b83c0a;
 
-  --lime: #c4e86a;
-  --lemon: #f7dc4a;
-  --lemon-100: #fff3b8;
-  --lemon-800: #6b5300;
+  --sky: #bfe3ff;
   --danger: #b42318;
   --danger-100: #fde7e4;
 
   /* Drink type accents, switched per card/page with .type-juice / .type-smoothie */
-  --accent: var(--green-600);
-  --accent-ink: var(--green-800);
-  --accent-tint: var(--green-100);
+  --accent: var(--orange);
+  --accent-ink: var(--orange-700);
+  --accent-tint: var(--orange-100);
+  --accent-on: var(--navy);
 
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
 
-  --radius-card: 18px;
-  --radius-field: 12px;
+  --radius-card: 6px;
+  --radius-field: 8px;
   --radius-pill: 999px;
 
-  /* Soft, layered, low-alpha shadows */
-  --shadow-card: 0 1px 2px rgba(27, 43, 33, 0.06), 0 4px 12px rgba(27, 43, 33, 0.05);
-  --shadow-lift: 0 2px 4px rgba(27, 43, 33, 0.06), 0 14px 28px rgba(27, 43, 33, 0.12);
-  --shadow-pop: 0 4px 8px rgba(27, 43, 33, 0.08), 0 20px 40px rgba(27, 43, 33, 0.16);
+  /* Flat by default; hover adds a hard offset block in lime (no blur) */
+  --pop: 6px 6px 0 var(--lime);
+  --shadow-menu: 0 12px 28px rgba(11, 27, 58, 0.18);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .type-juice {
-  --accent: var(--citrus-600);
-  --accent-ink: var(--citrus-800);
-  --accent-tint: var(--citrus-100);
+  --accent: var(--orange);
+  --accent-ink: var(--orange-700);
+  --accent-tint: var(--orange-100);
+  --accent-on: var(--navy);
 }
 
 .type-smoothie {
-  --accent: var(--berry-500);
-  --accent-ink: var(--berry-800);
-  --accent-tint: var(--berry-100);
+  --accent: var(--emerald);
+  --accent-ink: var(--emerald-800);
+  --accent-tint: var(--emerald-100);
+  --accent-on: var(--white);
 }
 
 *,
@@ -95,32 +83,35 @@ body {
 
 body {
   font-family: var(--font-body);
-  background: var(--canvas);
-  color: var(--ink);
+  font-size: 1.0625rem;
+  background: var(--white);
+  color: var(--navy);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  background-image:
-    radial-gradient(ellipse 70% 40% at 0% -5%, rgba(196, 232, 106, 0.28), transparent),
-    radial-gradient(ellipse 55% 35% at 100% 0%, rgba(247, 162, 27, 0.14), transparent);
-  background-repeat: no-repeat;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--green-900);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: var(--navy);
 }
 
 a {
-  color: var(--green-700);
+  color: var(--navy);
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--green-600);
-  outline-offset: 2px;
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
 }
 
 .btn {
@@ -128,19 +119,20 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.75rem 1.4rem;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.95rem;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 2px solid var(--navy);
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    box-shadow 0.2s var(--ease),
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease),
     transform 0.15s var(--ease);
 
   &:active:not(:disabled) {
@@ -149,25 +141,22 @@ a {
 }
 
 .btn-primary {
-  background: var(--green-600);
-  color: #fff;
-  border-color: var(--green-600);
+  background: var(--lime);
+  color: var(--navy);
 
   &:hover {
-    background: var(--green-700);
-    border-color: var(--green-700);
-    box-shadow: 0 6px 16px rgba(23, 105, 60, 0.28);
+    background: var(--navy);
+    color: var(--lime);
   }
 }
 
 .btn-ghost {
-  background: var(--surface);
-  color: var(--green-700);
-  border-color: var(--green-600);
+  background: var(--white);
+  color: var(--navy);
 
   &:hover:not(:disabled) {
-    background: var(--green-100);
-    color: var(--green-800);
+    background: var(--navy);
+    color: var(--white);
   }
 }
 
@@ -182,15 +171,15 @@ a {
 
 .eyebrow {
   display: inline-block;
-  margin: 0 0 0.6rem;
-  padding: 0.25rem 0.75rem;
-  color: var(--green-800);
-  background: var(--green-100);
-  border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.7rem;
+  color: var(--navy);
+  background: var(--lime);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  transform: skewX(-10deg);
 }
 
 /* Toggle buttons used by the recipe filters. */
@@ -198,26 +187,23 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 2.25rem;
-  padding: 0.4rem 0.9rem;
+  min-height: 2.35rem;
+  padding: 0.4rem 1rem;
   font: inherit;
   font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  background: var(--surface);
-  border: 1px solid var(--border-input);
+  font-size: 0.9rem;
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--navy);
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
     background-color 0.18s var(--ease),
     color 0.18s var(--ease),
-    border-color 0.18s var(--ease),
     transform 0.15s var(--ease);
 
   &:hover {
-    border-color: var(--green-600);
-    background: var(--green-100);
-    color: var(--green-800);
+    background: var(--lime);
   }
 
   &:active {
@@ -226,14 +212,13 @@ a {
 
   &.active,
   &[aria-pressed='true'] {
-    background: var(--green-600);
-    border-color: var(--green-600);
-    color: #fff;
+    background: var(--navy);
+    color: var(--lime);
   }
 
   &.removable::after {
     content: '×';
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     line-height: 1;
   }
 
@@ -253,10 +238,10 @@ a {
 .pill {
   display: inline-block;
   padding: 0.15rem 0.65rem;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ink-muted);
-  background: var(--sand);
+  color: var(--navy-muted);
+  background: var(--stage);
   text-decoration: none;
   border-radius: var(--radius-pill);
   transition:
@@ -264,58 +249,84 @@ a {
     transform 0.15s var(--ease);
 
   &.dietary {
-    background: var(--green-100);
-    color: var(--green-800);
+    background: var(--emerald-100);
+    color: var(--emerald-800);
   }
 
   &.health_goal {
-    background: var(--lemon-100);
-    color: var(--lemon-800);
+    background: var(--sky);
+    color: var(--navy);
   }
 
   a#{&}:hover {
     transform: translateY(-1px);
-    background: var(--green-200);
+    background: var(--lime);
+    color: var(--navy);
   }
 }
 
 .field {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.95rem;
+  min-height: 2.9rem;
+  padding: 0.65rem 1rem;
   font: inherit;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--border-input);
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--line-strong);
   border-radius: var(--radius-field);
   transition:
     border-color 0.18s var(--ease),
     box-shadow 0.18s var(--ease);
 
   &::placeholder {
-    color: var(--ink-soft);
+    color: var(--navy-soft);
   }
 
   &:hover {
-    border-color: var(--green-600);
+    border-color: var(--navy);
   }
 
   &:focus-visible {
     outline: none;
-    border-color: var(--green-600);
-    box-shadow: 0 0 0 3px rgba(27, 122, 71, 0.3);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px var(--lime);
   }
 }
 
 .text-link {
-  color: var(--green-700);
+  color: var(--navy);
   font-weight: 700;
-  text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
 
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+/*
+ * Stretched link: put .stretched on the one real anchor of a card and make the card
+ * position: relative. The anchor's ::after covers the whole card, so a click anywhere
+ * follows the link, while keyboard, screen reader names and open-in-new-tab keep working.
+ */
+.stretched {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 3px solid var(--navy);
+    outline-offset: 3px;
+    border-radius: var(--radius-card);
   }
 }
 

@@ -1,4 +1,11 @@
-import { formatAmount, formatQuantity, recipeArt } from './recipe-format';
+import {
+  formatAmount,
+  formatGrams,
+  formatQuantity,
+  macroSplit,
+  proteinMeter,
+  recipeArt,
+} from './recipe-format';
 
 describe('formatQuantity', () => {
   it.each([
@@ -64,5 +71,51 @@ describe('recipeArt', () => {
   it('falls back to a type default', () => {
     expect(recipeArt({ type: 'smoothie', mainIngredients: ['Mystery'] }).emoji).toBe('🥤');
     expect(recipeArt({ type: 'juice', ingredients: [] }).emoji).toBe('🧃');
+  });
+});
+
+describe('formatGrams', () => {
+  it.each([
+    [16, '16'],
+    [16.04, '16'],
+    [2.5, '2.5'],
+    [0, '0'],
+  ])('%s -> %s', (input, expected) => {
+    expect(formatGrams(input)).toBe(expected);
+  });
+
+  it('is null for missing values', () => {
+    expect(formatGrams(null)).toBeNull();
+    expect(formatGrams(undefined)).toBeNull();
+  });
+});
+
+describe('proteinMeter', () => {
+  it('scales to the meter maximum and caps at 100', () => {
+    expect(proteinMeter(20)).toBe(50);
+    expect(proteinMeter(40)).toBe(100);
+    expect(proteinMeter(65)).toBe(100);
+  });
+
+  it('is empty without protein', () => {
+    expect(proteinMeter(null)).toBe(0);
+    expect(proteinMeter(0)).toBe(0);
+  });
+});
+
+describe('macroSplit', () => {
+  it('weights calories per gram: 4 for protein and carbs, 9 for fat', () => {
+    const split = macroSplit({ proteinG: 25, carbsG: 30, fatG: 10 });
+    // 100 + 120 + 90 = 310 kcal
+    expect(split.map((s) => [s.key, s.percent])).toEqual([
+      ['protein', 32],
+      ['carbs', 39],
+      ['fat', 29],
+    ]);
+  });
+
+  it('is empty when a macro is unknown or everything is zero', () => {
+    expect(macroSplit({ proteinG: 10, carbsG: null, fatG: 2 })).toEqual([]);
+    expect(macroSplit({ proteinG: 0, carbsG: 0, fatG: 0 })).toEqual([]);
   });
 });

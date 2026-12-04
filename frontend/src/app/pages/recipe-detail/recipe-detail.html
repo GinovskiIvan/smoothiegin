@@ -45,6 +45,39 @@
       </ul>
     }
 
+    @if (r.nutrition; as n) {
+      <section class="macros" aria-label="Nutrition per serving">
+        <div class="headline">
+          @if (grams(n.proteinG); as protein) {
+            <p class="stat protein">
+              <span class="num">{{ protein }}<small>g</small></span>
+              <span class="label">Protein</span>
+            </p>
+          }
+          <p class="stat kcal">
+            <span class="num">{{ n.calories }}</span>
+            <span class="label">Calories</span>
+          </p>
+        </div>
+
+        @if (split().length) {
+          <div class="split">
+            <div class="bar" role="img" [attr.aria-label]="splitLabel()">
+              @for (m of split(); track m.key) {
+                <span [class]="m.key" [style.flex-grow]="m.percent"></span>
+              }
+            </div>
+            <ul class="legend" aria-hidden="true">
+              @for (m of split(); track m.key) {
+                <li [class]="m.key"><span class="swatch"></span>{{ m.label }} {{ m.percent }}%</li>
+              }
+            </ul>
+            <p class="split-note">Share of calories from each macro.</p>
+          </div>
+        }
+      </section>
+    }
+
     <dl class="facts">
       <div>
         <dt>Prep time</dt>
@@ -55,38 +88,28 @@
         <dd>{{ r.servings }}</dd>
       </div>
       @if (r.nutrition; as n) {
-        <div>
-          <dt>Calories</dt>
-          <dd>{{ n.calories }}</dd>
-        </div>
-        @if (n.proteinG !== null) {
-          <div>
-            <dt>Protein</dt>
-            <dd>{{ n.proteinG }} g</dd>
-          </div>
-        }
-        @if (n.carbsG !== null) {
+        @if (grams(n.carbsG); as carbs) {
           <div>
             <dt>Carbs</dt>
-            <dd>{{ n.carbsG }} g</dd>
+            <dd>{{ carbs }} g</dd>
           </div>
         }
-        @if (n.fatG !== null) {
+        @if (grams(n.fatG); as fat) {
           <div>
             <dt>Fat</dt>
-            <dd>{{ n.fatG }} g</dd>
+            <dd>{{ fat }} g</dd>
           </div>
         }
-        @if (n.fiberG !== null) {
+        @if (grams(n.fiberG); as fiber) {
           <div>
             <dt>Fiber</dt>
-            <dd>{{ n.fiberG }} g</dd>
+            <dd>{{ fiber }} g</dd>
           </div>
         }
-        @if (n.sugarG !== null) {
+        @if (grams(n.sugarG); as sugar) {
           <div>
             <dt>Sugar</dt>
-            <dd>{{ n.sugarG }} g</dd>
+            <dd>{{ sugar }} g</dd>
           </div>
         }
       }

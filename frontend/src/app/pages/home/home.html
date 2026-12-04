@@ -1,44 +1,89 @@
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Fresh · Whole-food · Simple</p>
-    <h1>Fresh blends for<br /><span>a brighter you.</span></h1>
+    <p class="eyebrow">Train · Refuel · Recover</p>
+    <h1>Fuel the work.<br /><span>Own the recovery.</span></h1>
     <p class="lead">
-      SmoothieGin is built for people who treat fitness as a fundamental part of life — healthy
-      juices and smoothies made from whole ingredients, and a clear path to the 1000-pound club.
+      Protein-first juices and smoothies for before, after and between sessions. Every recipe shows
+      protein and calories per serving, so you can hit your numbers without guessing.
     </p>
     <div class="hero-actions">
       <a routerLink="/recipes" class="btn btn-primary">Browse recipes</a>
       <a routerLink="/thousand" class="btn btn-ghost">1000-lb Club</a>
     </div>
   </div>
-  <div class="hero-art" aria-hidden="true">
-    <span class="blob"></span>
-    <span class="fruit f1">🍊</span>
-    <span class="fruit f2">🥬</span>
-    <span class="fruit f3">🍓</span>
-    <span class="fruit f4">🍋</span>
-    <span class="fruit f5">🥭</span>
+
+  <nav class="goals" aria-label="Shop recipes by goal">
+    <p class="goals-title">Pick your goal</p>
+    <ul>
+      <li>
+        <a routerLink="/recipes" [queryParams]="{ dietary: 'high-protein' }">
+          <span class="emoji" aria-hidden="true">💪</span>
+          <span class="name">High protein</span>
+          <span class="hint">Build and repair</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/recipes" [queryParams]="{ goal: 'pre-workout' }">
+          <span class="emoji" aria-hidden="true">⚡</span>
+          <span class="name">Pre-workout</span>
+          <span class="hint">Fast, light energy</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/recipes" [queryParams]="{ goal: 'post-workout' }">
+          <span class="emoji" aria-hidden="true">🔁</span>
+          <span class="name">Post-workout</span>
+          <span class="hint">Refuel and recover</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/recipes" [queryParams]="{ goal: 'anti-inflammatory' }">
+          <span class="emoji" aria-hidden="true">🌿</span>
+          <span class="name">Recovery</span>
+          <span class="hint">Calm sore muscles</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</section>
+
+<section class="macro-strip" aria-label="What every recipe shows">
+  <div class="protein">
+    <strong>Protein</strong>
+    <span>Grams per serving, front and center on every card.</span>
+  </div>
+  <div class="kcal">
+    <strong>Calories</strong>
+    <span>Know the cost of the fuel before you blend it.</span>
+  </div>
+  <div class="split">
+    <strong>Macro split</strong>
+    <span>Protein, carbs and fat as a share of calories on each recipe page.</span>
   </div>
 </section>
 
 <section class="pillars">
-  <article class="pillar-card juice">
+  <article class="pillar-card recipes">
     <span class="pillar-num">01</span>
-    <h2>Juice &amp; smoothie recipes</h2>
+    <h2>
+      <a class="stretched" routerLink="/recipes">Juice &amp; smoothie recipes</a>
+    </h2>
     <p>
-      Healthy juices and smoothies with exact quantities, clear steps and a nutrition note — search
-      by ingredient or filter by juice vs. smoothie.
+      Exact quantities, clear steps and a nutrition note. Search by ingredient, or filter by type,
+      diet, goal, prep time and calories.
     </p>
-    <a routerLink="/recipes" class="text-link">See the recipes →</a>
+    <span class="go" aria-hidden="true">See the recipes →</span>
   </article>
-  <article class="pillar-card green">
+  <article class="pillar-card club">
     <span class="pillar-num">02</span>
-    <h2>1000-pound club guide</h2>
+    <h2>
+      <a class="stretched" routerLink="/thousand">1000-pound club guide</a>
+    </h2>
     <p>
       Squat + bench + deadlift. Know where you stand, chase the total, and celebrate when you break
       four digits.
     </p>
-    <a routerLink="/thousand" class="text-link">Open the calculator →</a>
+    <span class="go" aria-hidden="true">Open the calculator →</span>
   </article>
 </section>
 

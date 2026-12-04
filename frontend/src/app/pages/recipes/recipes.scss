@@ -5,15 +5,16 @@ $desktop: 960px;
   padding: 2rem 0 1.25rem;
 
   h1 {
-    font-size: clamp(2rem, 5vw, 2.8rem);
-    line-height: 1.1;
-    margin: 0 0 0.5rem;
+    font-size: clamp(3rem, 9vw, 5rem);
+    line-height: 0.95;
+    margin: 0 0 0.6rem;
   }
 
   .sub {
     margin: 0;
     max-width: 44rem;
-    color: var(--ink-muted);
+    color: var(--navy-muted);
+    font-size: 1.1rem;
   }
 }
 
@@ -28,12 +29,17 @@ $desktop: 960px;
 }
 
 .results-head {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 
   .count {
     margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.9rem;
+    color: var(--navy-muted);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -51,41 +57,38 @@ $desktop: 960px;
 .text-button {
   padding: 0.4rem;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--green-700);
+  color: var(--navy);
   background: none;
   border: 0;
   cursor: pointer;
   text-decoration: underline;
-  text-underline-offset: 3px;
-
-  &:hover {
-    color: var(--green-800);
-  }
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
 
 .notice {
   padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--stage);
+  border: 2px solid var(--navy);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
 
   h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.4rem;
+    font-size: 2rem;
   }
 
   p {
     margin: 0 0 1rem;
-    color: var(--ink-muted);
+    color: var(--navy-muted);
   }
 }
 
 .recipe-grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   transition: opacity 0.15s;
 
   grid-template-columns: 1fr;
@@ -99,7 +102,7 @@ $desktop: 960px;
   }
 
   > * {
-    animation: rise 0.45s var(--ease) both;
+    animation: rise 0.4s var(--ease) both;
   }
 
   @for $i from 2 through 9 {
@@ -117,10 +120,10 @@ $desktop: 960px;
 }
 
 .skeleton {
-  height: 320px;
-  background: linear-gradient(100deg, var(--sand) 40%, #fff 50%, var(--sand) 60%);
+  height: 380px;
+  background: linear-gradient(100deg, var(--stage) 40%, #fff 50%, var(--stage) 60%);
   background-size: 200% 100%;
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: var(--radius-card);
   animation: shimmer 1.2s infinite linear;
 }
@@ -136,9 +139,9 @@ $desktop: 960px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.5rem;
-  color: var(--ink-muted);
-  font-size: 0.9rem;
+  margin-top: 1.75rem;
+  color: var(--navy-muted);
+  font-weight: 600;
 
   .btn:disabled {
     opacity: 0.4;

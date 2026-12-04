@@ -152,7 +152,7 @@ export class Recipes {
 
   clearAll(): void {
     this.searchText.set('');
-    this.apply({ ...DEFAULT_QUERY, sort: this.query().sort });
+    this.apply(DEFAULT_QUERY);
   }
 
   reload(): void {

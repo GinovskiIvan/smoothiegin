@@ -11,6 +11,7 @@
 /* Desktop bar: one quiet white card holding search, the type switch and dropdowns. */
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   padding: 0.6rem;
@@ -20,7 +21,8 @@
   box-shadow: var(--shadow-card);
 
   .search {
-    min-width: 14rem;
+    flex: 1 1 10rem;
+    min-width: 10rem;
   }
 }
 
@@ -56,6 +58,73 @@
       font-weight: 600;
       box-shadow: var(--shadow-card);
     }
+  }
+}
+
+/* Sort select: a quiet pill that matches the dropdown triggers. */
+.sort {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sort-label {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.select-wrap {
+  position: relative;
+  display: inline-flex;
+
+  &::after {
+    position: absolute;
+    top: calc(50% - 0.35rem);
+    right: 1rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid var(--ink-muted);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.select {
+  min-width: 9.5rem;
+  height: 2.75rem;
+  padding: 0 2.4rem 0 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  appearance: none;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+
+  &:hover {
+    border-color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px var(--berry-100);
+  }
+
+  &.has-value {
+    background: var(--berry-100);
+    border-color: var(--berry);
+    color: var(--berry-800);
   }
 }
 
@@ -334,6 +403,24 @@ legend {
 
   .checks {
     grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+
+  .sort,
+  .select-wrap {
+    display: flex;
+    width: 100%;
+  }
+
+  .sort-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .select {
+    width: 100%;
   }
 }
 

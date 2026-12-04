@@ -2,6 +2,7 @@ import { convertToParamMap } from '@angular/router';
 import {
   DEFAULT_QUERY,
   RecipeQuery,
+  SORT_OPTIONS,
   activeFilterChips,
   addIngredient,
   countActiveFilters,
@@ -74,6 +75,19 @@ describe('parseQuery', () => {
     expect(q.include).toEqual(['banana']);
   });
 
+  it('defaults to most protein and reads every sort option', () => {
+    expect(DEFAULT_QUERY.sort).toBe('protein');
+    expect(parse({}).sort).toBe('protein');
+    for (const sort of SORT_OPTIONS.map((o) => o.value)) {
+      expect(parse({ sort }).sort).toBe(sort);
+    }
+  });
+
+  it('maps the old prepTime link to prep-time and ignores unknown sorts', () => {
+    expect(parse({ sort: 'prepTime' }).sort).toBe('prep-time');
+    expect(parse({ sort: 'popular' }).sort).toBe('protein');
+  });
+
   it('swaps a reversed calorie range', () => {
     const q = parse({ minCalories: '400', maxCalories: '100' });
     expect([q.minCalories, q.maxCalories]).toEqual([100, 400]);
@@ -110,6 +124,12 @@ describe('toQueryParams', () => {
     );
   });
 
+  it('leaves the default sort out of the URL and keeps any other', () => {
+    expect(toQueryParams({ ...DEFAULT_QUERY, sort: 'protein' })['sort']).toBeNull();
+    expect(toQueryParams({ ...DEFAULT_QUERY, sort: 'prep-time' })['sort']).toBe('prep-time');
+    expect(toQueryParams({ ...DEFAULT_QUERY, sort: 'newest' })['sort']).toBe('newest');
+  });
+
   it('joins lists with commas', () => {
     expect(toQueryParams(FULL)['dietary']).toBe('vegan,nut-free');
     expect(toQueryParams(FULL)['goal']).toBe('energy,immunity');
@@ -123,6 +143,11 @@ describe('toApiParams', () => {
       page: '1',
       size: '12',
     });
+  });
+
+  it('omits the default sort so the API applies its own default (protein)', () => {
+    expect(toApiParams(DEFAULT_QUERY, 12)).toEqual({ page: '1', size: '12' });
+    expect(toApiParams({ ...DEFAULT_QUERY, sort: 'name' }, 12)['sort']).toBe('name');
   });
 
   it('uses the API parameter names', () => {
@@ -187,6 +212,7 @@ describe('active filters', () => {
     expect(hasAnyFilter(DEFAULT_QUERY)).toBe(false);
     expect(hasAnyFilter({ ...DEFAULT_QUERY, q: 'kale' })).toBe(true);
     expect(hasAnyFilter({ ...DEFAULT_QUERY, maxCalories: 200 })).toBe(true);
+    expect(hasAnyFilter({ ...DEFAULT_QUERY, sort: 'name' })).toBe(false);
   });
 
   it('labels a chip per filter using tag labels when known', () => {

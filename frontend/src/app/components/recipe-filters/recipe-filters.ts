@@ -14,9 +14,9 @@ import { IngredientOption, TagOption } from '../../models/recipe';
 import {
   CALORIE_PRESETS,
   CaloriePreset,
+  DEFAULT_QUERY,
   PREP_OPTIONS,
   RecipeQuery,
-  RecipeSort,
   SORT_OPTIONS,
   TypeFilter,
   addIngredient,
@@ -66,6 +66,7 @@ export class RecipeFilters {
   readonly prepOptions = PREP_OPTIONS;
   readonly caloriePresets = CALORIE_PRESETS;
   readonly sortOptions = SORT_OPTIONS;
+  readonly sortChanged = computed(() => this.query().sort !== DEFAULT_QUERY.sort);
 
   readonly openMenu = signal<Menu | null>(null);
   readonly sheetOpen = signal(false);
@@ -84,8 +85,7 @@ export class RecipeFilters {
       q.exclude.length +
       q.tags.length +
       (q.maxPrepMinutes === null ? 0 : 1) +
-      (q.minCalories === null && q.maxCalories === null ? 0 : 1) +
-      (q.sort === 'newest' ? 0 : 1)
+      (q.minCalories === null && q.maxCalories === null ? 0 : 1)
     );
   });
   readonly totalCount = computed(() => {
@@ -126,8 +126,11 @@ export class RecipeFilters {
     return this.query()[field].includes(slug);
   }
 
-  setSort(sort: RecipeSort): void {
-    this.set({ sort });
+  setSort(value: string): void {
+    const sort = this.sortOptions.find((o) => o.value === value)?.value;
+    if (sort) {
+      this.set({ sort });
+    }
   }
 
   toggleMenu(menu: Menu): void {

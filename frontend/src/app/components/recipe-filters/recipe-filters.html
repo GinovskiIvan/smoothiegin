@@ -14,6 +14,25 @@
   </div>
 </ng-template>
 
+<ng-template #sortSelect let-id="id">
+  <label class="sort" [attr.for]="id">
+    <span class="sort-label">Sort by</span>
+    <span class="select-wrap">
+      <select
+        [id]="id"
+        class="select"
+        [class.has-value]="sortChanged()"
+        [value]="q.sort"
+        (change)="setSort($any($event.target).value)"
+      >
+        @for (o of sortOptions; track o.value) {
+          <option [value]="o.value" [selected]="q.sort === o.value">{{ o.label }}</option>
+        }
+      </select>
+    </span>
+  </label>
+</ng-template>
+
 <ng-template #checkList let-options let-field="field">
   <div class="checks">
     @for (tag of options; track tag.slug) {
@@ -173,22 +192,6 @@
         </div>
       </fieldset>
     }
-
-    <fieldset>
-      <legend>Sort by</legend>
-      <div class="chips">
-        @for (o of sortOptions; track o.value) {
-          <button
-            type="button"
-            class="chip"
-            [attr.aria-pressed]="q.sort === o.value"
-            (click)="setSort(o.value)"
-          >
-            {{ o.label }}
-          </button>
-        }
-      </div>
-    </fieldset>
   </div>
 </ng-template>
 
@@ -264,6 +267,8 @@
       </div>
     }
 
+    <ng-container *ngTemplateOutlet="sortSelect; context: { id: 'sort-desktop' }" />
+
     <div class="dropdown">
       <button
         type="button"
@@ -314,6 +319,10 @@
           <legend>Type</legend>
           <ng-container *ngTemplateOutlet="typeSwitch" />
         </fieldset>
+        <fieldset>
+          <legend>Sort</legend>
+          <ng-container *ngTemplateOutlet="sortSelect; context: { id: 'sort-sheet' }" />
+        </fieldset>
         @if (dietary().length) {
           <fieldset>
             <legend>Dietary <span class="hint">matches all</span></legend>
@@ -333,7 +342,7 @@
         <ng-container *ngTemplateOutlet="moreFilters" />
       </div>
       <div class="sheet-foot">
-        @if (totalCount() || searchText()) {
+        @if (totalCount() || searchText() || sortChanged()) {
           <button type="button" class="btn btn-ghost" (click)="clearAll.emit()">Clear</button>
         }
         <button type="button" class="btn btn-primary" (click)="sheetOpen.set(false)">

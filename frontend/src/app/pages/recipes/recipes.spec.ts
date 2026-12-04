@@ -160,22 +160,119 @@ describe('Recipes page', () => {
     expect(TestBed.inject(Router).url).toBe('/recipes?type=juice');
   });
 
-  it('keeps sort, prep time and calories behind "More filters"', async () => {
+  it('keeps prep time and calories behind "More filters"', async () => {
     const harness = await open('/recipes?sort=name&maxPrepMinutes=5');
     http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
     await settle(harness);
     const el: HTMLElement = harness.routeNativeElement!;
 
-    expect(trigger(el, 'More filters').querySelector('.badge')?.textContent).toBe('2');
+    expect(trigger(el, 'More filters').querySelector('.badge')?.textContent).toBe('1');
     trigger(el, 'More filters').click();
     await settle(harness);
     const panel = el.querySelector('.panel')!;
     expect(panel.querySelector('#include-ingredient')).not.toBeNull();
     expect(panel.querySelector('#exclude-ingredient')).not.toBeNull();
+    expect(panel.querySelector('select')).toBeNull();
     const pressed = [...panel.querySelectorAll('[aria-pressed="true"]')].map((b) =>
       b.textContent?.trim(),
     );
-    expect(pressed).toEqual(['≤ 5 min', 'Name (A–Z)']);
+    expect(pressed).toEqual(['≤ 5 min']);
+  });
+
+  describe('sorting', () => {
+    function sortSelect(el: HTMLElement): HTMLSelectElement {
+      return el.querySelector<HTMLSelectElement>('.bar select')!;
+    }
+
+    it('shows a labelled sort select defaulting to "Most protein"', async () => {
+      const harness = await open('/recipes');
+      const req = http.expectOne((r) => r.url === '/api/recipes');
+      expect(req.request.params.has('sort')).toBe(false);
+      req.flush(page([RECIPE]));
+      await settle(harness);
+      const el: HTMLElement = harness.routeNativeElement!;
+
+      const select = sortSelect(el);
+      expect(el.querySelector(`label[for="${select.id}"]`)?.textContent).toContain('Sort by');
+      expect(select.value).toBe('protein');
+      expect(select.selectedOptions[0].textContent?.trim()).toBe('Most protein');
+      expect([...select.options].map((o) => o.textContent?.trim())).toEqual([
+        'Most protein',
+        'Fewest calories',
+        'Most calories',
+        'Shortest prep',
+        'Newest',
+        'A to Z',
+      ]);
+      expect(el.querySelector('.active')).toBeNull();
+    });
+
+    it('puts a chosen sort in the URL and the API call, and drops it again for the default', async () => {
+      const harness = await open('/recipes');
+      http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+      await settle(harness);
+      const el: HTMLElement = harness.routeNativeElement!;
+
+      const select = sortSelect(el);
+      select.value = 'prep-time';
+      select.dispatchEvent(new Event('change'));
+      await settle(harness);
+      const req = http.expectOne((r) => r.url === '/api/recipes');
+      expect(req.request.params.get('sort')).toBe('prep-time');
+      req.flush(page([RECIPE]));
+      await settle(harness);
+      expect(TestBed.inject(Router).url).toBe('/recipes?sort=prep-time');
+      expect(el.querySelector('.active')).toBeNull();
+      expect(trigger(el, 'More filters').querySelector('.badge')).toBeNull();
+
+      select.value = 'protein';
+      select.dispatchEvent(new Event('change'));
+      await settle(harness);
+      const back = http.expectOne((r) => r.url === '/api/recipes');
+      expect(back.request.params.has('sort')).toBe(false);
+      back.flush(page([RECIPE]));
+      await settle(harness);
+      expect(TestBed.inject(Router).url).toBe('/recipes');
+    });
+
+    it('reads the sort from the URL and sends it to the API', async () => {
+      const harness = await open('/recipes?sort=calories');
+      const req = http.expectOne((r) => r.url === '/api/recipes');
+      expect(req.request.params.get('sort')).toBe('calories');
+      req.flush(page([RECIPE]));
+      await settle(harness);
+      expect(sortSelect(harness.routeNativeElement!).value).toBe('calories');
+    });
+
+    it('resets the sort to the default with "Clear all", without counting it as a filter', async () => {
+      const harness = await open('/recipes?dietary=vegan&sort=name');
+      http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+      await settle(harness);
+      const el: HTMLElement = harness.routeNativeElement!;
+
+      expect([...el.querySelectorAll('.active .chip')].map((c) => c.textContent?.trim())).toEqual([
+        'Remove filter Vegan',
+      ]);
+      expect(trigger(el, 'Dietary').querySelector('.badge')?.textContent).toBe('1');
+
+      (el.querySelector('.active .text-button') as HTMLButtonElement).click();
+      await settle(harness);
+      const req = http.expectOne((r) => r.url === '/api/recipes');
+      expect(req.request.params.has('sort')).toBe(false);
+      req.flush(page([RECIPE]));
+      await settle(harness);
+
+      expect(TestBed.inject(Router).url).toBe('/recipes');
+      expect(sortSelect(el).value).toBe('protein');
+    });
+
+    it('keeps the whole-card link on the sorted list', async () => {
+      const harness = await open('/recipes?sort=name');
+      http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+      await settle(harness);
+      const link = harness.routeNativeElement!.querySelector('app-recipe-card a');
+      expect(link?.getAttribute('href')).toBe('/recipes/beet-reset');
+    });
   });
 
   it('suggests which filter to remove when nothing matches', async () => {

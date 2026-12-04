@@ -82,7 +82,8 @@ The validator checks:
 4. Nutrition estimate flag (`isEstimate: true`), non-negative bounds, `sugarG <= carbsG`, `fiberG <= carbsG`, and Atwater calorie-to-macro consistency.
 5. `healthNote` absence of medical-claim language.
 6. Consistency between `dietary` flags and actual ingredients / nutrition numbers.
-7. Valid `https://` `sources` URLs on every recipe.
+7. The same ingredient name (case-insensitive) always uses one `category` across every recipe.
+8. Valid `https://` `sources` URLs on every recipe.
 
 ## Assumptions & Notes
 

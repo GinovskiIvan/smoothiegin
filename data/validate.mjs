@@ -133,6 +133,7 @@ function main() {
   const typeCounts = { smoothie: 0, juice: 0 };
   const tagCounts = {};
   const dietaryCounts = {};
+  const ingredientCategories = new Map();
 
   recipes.forEach((r, idx) => {
     const label = `[#${idx} ${r?.slug || r?.name || 'unknown'}]`;
@@ -206,6 +207,16 @@ function main() {
         }
         if (typeof ing.category !== 'string' || !ALLOWED_CATEGORIES.has(ing.category)) {
           errors.push(`${iLabel} (${ing.name}) invalid category "${ing.category}"`);
+        } else if (typeof ing.name === 'string' && ing.name.trim().length > 0) {
+          const key = ing.name.trim().toLowerCase();
+          if (!ingredientCategories.has(key)) {
+            ingredientCategories.set(key, { display: ing.name.trim(), categories: new Map() });
+          }
+          const entry = ingredientCategories.get(key);
+          if (!entry.categories.has(ing.category)) {
+            entry.categories.set(ing.category, []);
+          }
+          entry.categories.get(ing.category).push(r.slug);
         }
       });
     }
@@ -350,6 +361,15 @@ function main() {
       }
     }
   });
+
+  for (const { display, categories } of ingredientCategories.values()) {
+    if (categories.size > 1) {
+      const detail = [...categories.entries()]
+        .map(([category, slugs]) => `${category} (${slugs.join(', ')})`)
+        .join('; ');
+      errors.push(`Ingredient "${display}" uses different categories across recipes: ${detail}`);
+    }
+  }
 
   // Verify existing 12 frontend slugs are all reused
   if (fs.existsSync(EXISTING_FRONTEND_PATH)) {

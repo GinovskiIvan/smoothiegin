@@ -1,0 +1,195 @@
+@let q = query();
+
+<fieldset>
+  <legend>Type</legend>
+  <div class="chips">
+    @for (t of types; track t.value) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="q.type === t.value"
+        (click)="set({ type: t.value })"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </div>
+</fieldset>
+
+@if (dietary().length) {
+  <fieldset>
+    <legend>Dietary <span class="hint">matches all</span></legend>
+    <div class="chips">
+      @for (tag of dietary(); track tag.slug) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="q.dietary.includes(tag.slug)"
+          (click)="toggle('dietary', tag.slug)"
+        >
+          {{ tag.label }} <span class="count">{{ tag.recipeCount }}</span>
+        </button>
+      }
+    </div>
+  </fieldset>
+}
+
+@if (goals().length) {
+  <fieldset>
+    <legend>Health goal <span class="hint">matches any</span></legend>
+    <div class="chips">
+      @for (tag of goals(); track tag.slug) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="q.goals.includes(tag.slug)"
+          (click)="toggle('goals', tag.slug)"
+        >
+          {{ tag.label }} <span class="count">{{ tag.recipeCount }}</span>
+        </button>
+      }
+    </div>
+  </fieldset>
+}
+
+<fieldset>
+  <legend>Ingredients</legend>
+  <datalist id="ingredient-options">
+    @for (ing of ingredients(); track ing.slug) {
+      <option [value]="ing.name.toLowerCase()"></option>
+    }
+  </datalist>
+  <form class="add" (submit)="$event.preventDefault(); addIngredient('include', includeInput)">
+    <label class="sr-only" for="include-ingredient">Must include ingredient</label>
+    <input
+      #includeInput
+      id="include-ingredient"
+      class="field"
+      list="ingredient-options"
+      placeholder="Must include… e.g. banana"
+      autocomplete="off"
+    />
+    <button type="submit" class="chip">Add</button>
+  </form>
+  <form class="add" (submit)="$event.preventDefault(); addIngredient('exclude', excludeInput)">
+    <label class="sr-only" for="exclude-ingredient">Leave out ingredient</label>
+    <input
+      #excludeInput
+      id="exclude-ingredient"
+      class="field"
+      list="ingredient-options"
+      placeholder="Leave out… e.g. yogurt"
+      autocomplete="off"
+    />
+    <button type="submit" class="chip">Add</button>
+  </form>
+  @if (q.include.length || q.exclude.length) {
+    <div class="chips">
+      @for (name of q.include; track name) {
+        <button
+          type="button"
+          class="chip active removable"
+          (click)="removeIngredient('include', name)"
+        >
+          <span class="sr-only">Remove</span> With {{ name }}
+        </button>
+      }
+      @for (name of q.exclude; track name) {
+        <button
+          type="button"
+          class="chip danger removable"
+          (click)="removeIngredient('exclude', name)"
+        >
+          <span class="sr-only">Remove</span> No {{ name }}
+        </button>
+      }
+    </div>
+  }
+</fieldset>
+
+<fieldset>
+  <legend>Prep time</legend>
+  <div class="chips">
+    <button
+      type="button"
+      class="chip"
+      [attr.aria-pressed]="q.maxPrepMinutes === null"
+      (click)="set({ maxPrepMinutes: null })"
+    >
+      Any
+    </button>
+    @for (minutes of prepOptions; track minutes) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="q.maxPrepMinutes === minutes"
+        (click)="set({ maxPrepMinutes: minutes })"
+      >
+        ≤ {{ minutes }} min
+      </button>
+    }
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Calories per serving</legend>
+  <div class="chips">
+    @for (preset of caloriePresets; track preset.label) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="isPreset(preset)"
+        (click)="togglePreset(preset)"
+      >
+        {{ preset.label }}
+      </button>
+    }
+  </div>
+  <div class="range">
+    <label>
+      <span>Min</span>
+      <input
+        class="field"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        step="10"
+        placeholder="0"
+        [value]="q.minCalories ?? ''"
+        (change)="setCalories('minCalories', $any($event.target).value)"
+      />
+    </label>
+    <span aria-hidden="true">–</span>
+    <label>
+      <span>Max</span>
+      <input
+        class="field"
+        type="number"
+        inputmode="numeric"
+        min="0"
+        step="10"
+        placeholder="any"
+        [value]="q.maxCalories ?? ''"
+        (change)="setCalories('maxCalories', $any($event.target).value)"
+      />
+    </label>
+  </div>
+</fieldset>
+
+@if (generalTags().length) {
+  <fieldset>
+    <legend>More <span class="hint">matches all</span></legend>
+    <div class="chips">
+      @for (tag of generalTags(); track tag.slug) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="q.tags.includes(tag.slug)"
+          (click)="toggle('tags', tag.slug)"
+        >
+          {{ tag.label }} <span class="count">{{ tag.recipeCount }}</span>
+        </button>
+      }
+    </div>
+  </fieldset>
+}

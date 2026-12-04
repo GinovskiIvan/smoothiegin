@@ -1,66 +1,184 @@
+@let r = results();
+@let page = r.page;
+
 <section class="page-head">
   <p class="eyebrow">Juices &amp; smoothies</p>
   <h1>Healthy recipes</h1>
-  <p class="sub">{{ total }} simple, whole-food blends. Search by name or ingredient, or filter by type.</p>
+  <p class="sub">
+    Whole-food blends with estimated nutrition. Search by name or ingredient, then narrow by diet,
+    health goal, prep time or calories.
+  </p>
 </section>
 
-<section class="controls" aria-label="Filter recipes">
+<section class="toolbar" aria-label="Search recipes">
   <label class="search">
     <span class="sr-only">Search recipes or ingredients</span>
     <input
+      class="field"
       type="search"
       placeholder="Search recipes or ingredients"
-      [value]="query()"
-      (input)="setQuery($any($event.target).value)"
+      [value]="searchText()"
+      (input)="onSearch($any($event.target).value)"
     />
   </label>
-  <div class="chips" role="group" aria-label="Recipe type">
-    @for (t of types; track t.value) {
-      <button
-        type="button"
-        class="chip"
-        [class.active]="type() === t.value"
-        [attr.aria-pressed]="type() === t.value"
-        (click)="setType(t.value)"
-      >
-        {{ t.label }}
-      </button>
+  <button
+    type="button"
+    class="btn btn-ghost filters-toggle"
+    aria-controls="recipe-filters"
+    [attr.aria-expanded]="filtersOpen()"
+    (click)="filtersOpen.set(true)"
+  >
+    Filters
+    @if (activeCount()) {
+      <span class="badge">{{ activeCount() }}</span>
     }
-  </div>
+  </button>
 </section>
 
-<p class="count" aria-live="polite">
-  {{ recipes().length }} {{ recipes().length === 1 ? 'recipe' : 'recipes' }}
-</p>
+<div class="layout">
+  <aside
+    id="recipe-filters"
+    class="filters"
+    [class.open]="filtersOpen()"
+    aria-label="Filter recipes"
+  >
+    <div class="sheet-head">
+      <h2>Filters</h2>
+      <button type="button" class="chip" (click)="filtersOpen.set(false)">Close</button>
+    </div>
+    <app-recipe-filters
+      [query]="query()"
+      [tags]="options().tags"
+      [ingredients]="options().ingredients"
+      (queryChange)="apply($event)"
+    />
+    <div class="sheet-foot">
+      @if (activeCount()) {
+        <button type="button" class="btn btn-ghost" (click)="clearAll()">Clear</button>
+      }
+      <button type="button" class="btn btn-primary" (click)="filtersOpen.set(false)">
+        Show {{ page?.totalItems ?? '' }} recipes
+      </button>
+    </div>
+  </aside>
+  @if (filtersOpen()) {
+    <div class="backdrop" (click)="filtersOpen.set(false)" aria-hidden="true"></div>
+  }
 
-@if (recipes().length === 0) {
-  <section class="empty">
-    <h2>No recipes match</h2>
-    <p>Try a different ingredient or clear the filters.</p>
-    <button type="button" class="btn btn-primary" (click)="reset()">Clear filters</button>
-  </section>
-} @else {
-  <div class="recipe-grid">
-    @for (recipe of recipes(); track recipe.slug) {
-      <a class="recipe-card" [routerLink]="['/recipes', recipe.slug]">
-        <div
-          class="art"
-          [style.background]="'linear-gradient(135deg, ' + recipe.accent[0] + ', ' + recipe.accent[1] + ')'"
-        >
-          <span class="emoji" aria-hidden="true">{{ recipe.emoji }}</span>
-          <span class="badge">{{ recipe.type }}</span>
-          <span class="time">{{ recipe.prepMinutes }} min</span>
-        </div>
-        <div class="body">
-          <h2>{{ recipe.name }}</h2>
-          <p class="desc">{{ recipe.description }}</p>
-          <ul class="ingredients" aria-label="Main ingredients">
-            @for (ing of recipe.mainIngredients; track ing) {
-              <li>{{ ing }}</li>
-            }
-          </ul>
-        </div>
-      </a>
+  <section class="results" [class.loading]="r.loading" [attr.aria-busy]="r.loading">
+    <div class="results-head">
+      <p class="count" aria-live="polite">
+        @if (page) {
+          {{ page.totalItems }} {{ page.totalItems === 1 ? 'recipe' : 'recipes' }}
+        } @else if (r.loading) {
+          Loading recipes…
+        }
+      </p>
+      <label class="sort">
+        <span>Sort</span>
+        <select class="field" [value]="query().sort" (change)="setSort($any($event.target).value)">
+          @for (o of sortOptions; track o.value) {
+            <option [value]="o.value" [selected]="o.value === query().sort">{{ o.label }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    @if (chips().length) {
+      <div class="active" aria-label="Active filters">
+        @for (chip of chips(); track chip.id) {
+          <button type="button" class="chip active removable" (click)="change(chip.remove)">
+            <span class="sr-only">Remove filter</span> {{ chip.label }}
+          </button>
+        }
+        <button type="button" class="text-button" (click)="clearAll()">Clear all</button>
+      </div>
     }
-  </div>
-}
+
+    @if (r.error) {
+      <div class="notice" role="alert">
+        <h2>Could not load recipes</h2>
+        <p>
+          The recipe API did not respond. Make sure the backend is running on port 8080, then try
+          again.
+        </p>
+        <button type="button" class="btn btn-primary" (click)="reload()">Try again</button>
+      </div>
+    } @else if (!page) {
+      <div class="recipe-grid" aria-hidden="true">
+        @for (i of skeletons; track i) {
+          <div class="skeleton"></div>
+        }
+      </div>
+    } @else if (page.totalItems === 0) {
+      <div class="notice empty">
+        <h2>No recipes match</h2>
+        @if (filtered()) {
+          @if (suggestions().length) {
+            <p>Nothing fits every filter at once. Loosen one of them:</p>
+            <ul class="suggestions">
+              @for (s of suggestions(); track s.chip.id) {
+                <li>
+                  <button type="button" class="chip" (click)="change(s.chip.remove)">
+                    Remove {{ s.chip.label }}
+                    <span class="count"
+                      >→ {{ s.count }} {{ s.count === 1 ? 'recipe' : 'recipes' }}</span
+                    >
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else if (query().q) {
+            <p>
+              No recipe mentions “{{ query().q }}”. Check the spelling or search for a single
+              ingredient.
+            </p>
+          } @else {
+            <p>Try fewer filters, a wider calorie range or a longer prep time.</p>
+          }
+          <button type="button" class="btn btn-primary" (click)="clearAll()">
+            Clear all filters
+          </button>
+        } @else {
+          <p>
+            The recipe catalogue is empty. Import <code>data/recipes.json</code> by restarting the
+            backend.
+          </p>
+        }
+      </div>
+    } @else if (page.items.length === 0) {
+      <div class="notice">
+        <p>Page {{ page.page }} is past the end of these results.</p>
+        <button type="button" class="btn btn-primary" (click)="goToPage(1)">Back to page 1</button>
+      </div>
+    } @else {
+      <div class="recipe-grid">
+        @for (recipe of page.items; track recipe.slug) {
+          <app-recipe-card [recipe]="recipe" />
+        }
+      </div>
+
+      @if (page.totalPages > 1) {
+        <nav class="pager" aria-label="Pagination">
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="page.page <= 1"
+            (click)="goToPage(page.page - 1)"
+          >
+            ← Previous
+          </button>
+          <span>Page {{ page.page }} of {{ page.totalPages }}</span>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="page.page >= page.totalPages"
+            (click)="goToPage(page.page + 1)"
+          >
+            Next →
+          </button>
+        </nav>
+      }
+    }
+  </section>
+</div>

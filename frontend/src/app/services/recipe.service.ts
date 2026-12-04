@@ -1,19 +1,14 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { RECIPES } from '../data/recipes';
 import { Recipe } from '../models/recipe';
-import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class RecipeService {
-  private readonly http = inject(HttpClient);
-  private readonly base = `${environment.apiBase}/api/recipes`;
-
-  getRecipes(): Observable<Recipe[]> {
-    return this.http.get<Recipe[]>(this.base);
+  getRecipes(): Recipe[] {
+    return RECIPES;
   }
 
-  getRecipe(id: number): Observable<Recipe> {
-    return this.http.get<Recipe>(`${this.base}/${id}`);
+  getRecipe(slug: string): Recipe | undefined {
+    return RECIPES.find((r) => r.slug === slug);
   }
 }

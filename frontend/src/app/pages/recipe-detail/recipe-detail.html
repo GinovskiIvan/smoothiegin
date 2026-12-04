@@ -1,43 +1,60 @@
 <p class="back"><a routerLink="/recipes">← All recipes</a></p>
 
-@if (loading) {
-  <p class="status">Loading…</p>
-} @else if (notFound) {
-  <section class="empty">
-    <h1>Recipe not found</h1>
-    <p>That blend is not on the board.</p>
-    <a routerLink="/recipes" class="btn btn-primary">Back to recipes</a>
-  </section>
-} @else if (error) {
-  <p class="status error">{{ error }}</p>
-} @else if (recipe) {
+@if (recipe; as r) {
   <article class="detail">
-    <header>
-      <p class="tagline">{{ recipe.tagline }}</p>
-      <h1>{{ recipe.name }}</h1>
-      <div class="stats">
-        <span><strong>{{ recipe.calories }}</strong> kcal</span>
-        <span><strong>{{ recipe.proteinG }}g</strong> protein</span>
+    <header
+      class="hero"
+      [style.background]="'linear-gradient(135deg, ' + r.accent[0] + ', ' + r.accent[1] + ')'"
+    >
+      <span class="emoji" aria-hidden="true">{{ r.emoji }}</span>
+      <div class="hero-text">
+        <p class="kind">{{ r.type }}</p>
+        <h1>{{ r.name }}</h1>
+        <p class="lead">{{ r.description }}</p>
       </div>
     </header>
+
+    <dl class="facts">
+      <div><dt>Prep time</dt><dd>{{ r.prepMinutes }} min</dd></div>
+      <div><dt>Serves</dt><dd>{{ r.servings }}</dd></div>
+      <div><dt>Calories</dt><dd>{{ r.nutrition.calories }}</dd></div>
+      <div><dt>Protein</dt><dd>{{ r.nutrition.proteinG }} g</dd></div>
+      <div><dt>Fiber</dt><dd>{{ r.nutrition.fiberG }} g</dd></div>
+      <div><dt>Sugar</dt><dd>{{ r.nutrition.sugarG }} g</dd></div>
+    </dl>
+    <p class="fine">Nutrition values are approximate, per serving.</p>
 
     <div class="cols">
       <section>
         <h2>Ingredients</h2>
-        <ul>
-          @for (item of recipe.ingredients; track item) {
-            <li>{{ item }}</li>
+        <ul class="ingredients">
+          @for (item of r.ingredients; track item.name) {
+            <li>
+              <span class="name">{{ item.name }}</span>
+              <span class="qty">{{ item.quantity }}</span>
+            </li>
           }
         </ul>
       </section>
       <section>
-        <h2>Steps</h2>
-        <ol>
-          @for (step of recipe.steps; track step) {
+        <h2>Instructions</h2>
+        <ol class="steps">
+          @for (step of r.steps; track step) {
             <li>{{ step }}</li>
           }
         </ol>
       </section>
     </div>
+
+    <aside class="note">
+      <h2>Why it is good for you</h2>
+      <p>{{ r.healthNote }}</p>
+    </aside>
   </article>
+} @else {
+  <section class="empty">
+    <h1>Recipe not found</h1>
+    <p>We could not find that recipe.</p>
+    <a routerLink="/recipes" class="btn btn-primary">Back to recipes</a>
+  </section>
 }

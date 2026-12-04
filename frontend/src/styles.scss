@@ -55,7 +55,10 @@ a {
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .btn-primary {
@@ -76,6 +79,120 @@ a {
   &:hover {
     border-color: var(--lime);
     color: var(--lime);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Toggle buttons used by the recipe filters. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    border-color: var(--lime);
+    color: var(--text);
+  }
+
+  &.active,
+  &[aria-pressed='true'] {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #0a0c0a;
+  }
+
+  &.removable::after {
+    content: '×';
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  &.danger {
+    border-color: rgba(255, 107, 107, 0.6);
+    color: #ffa8a8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+  }
+
+  .count {
+    font-weight: 600;
+    opacity: 0.7;
+  }
+}
+
+/* Read-only label pills on cards and detail pages. */
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  &.dietary {
+    border-color: rgba(200, 255, 0, 0.45);
+    color: var(--lime);
+  }
+
+  &.health_goal {
+    border-color: rgba(116, 192, 252, 0.5);
+    color: #a5d8ff;
+  }
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  &::placeholder {
+    color: var(--text-dim);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 1px;
   }
 }
 

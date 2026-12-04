@@ -1,0 +1,11 @@
+# In-memory dev database: `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`.
+# The same Flyway migrations run here as on Postgres; data is re-seeded on every start.
+spring:
+  datasource:
+    url: jdbc:h2:mem:smoothiegin;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console

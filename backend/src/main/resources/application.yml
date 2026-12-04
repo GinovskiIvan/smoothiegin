@@ -8,7 +8,6 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/smoothiegin}
     username: ${SPRING_DATASOURCE_USERNAME:smoothiegin}
     password: ${SPRING_DATASOURCE_PASSWORD:smoothiegin}
-    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: validate
@@ -17,6 +16,22 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+        default_batch_fetch_size: 64
   flyway:
     enabled: true
     locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    generator:
+      write-bigdecimal-as-plain: true
+
+smoothiegin:
+  dataset:
+    # The build copies ../data/recipes.json here. Point at file:/path/to/recipes.json to import another file.
+    location: ${SMOOTHIEGIN_DATASET:classpath:seed/recipes.json}
+    # sync: import when the file changed since the last import; if-empty; always; off
+    mode: sync
+    # Stop after the startup import, for one-off imports from the command line.
+    exit-after-import: false

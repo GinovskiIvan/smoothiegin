@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "green-start-juice",
+    "name": "Green Start Juice",
+    "type": "juice",
+    "description": "Cucumber, celery and spinach with lemon.",
+    "prepMinutes": 5,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Cucumber", "quantity": 1, "unit": "large", "notes": "", "category": "vegetable" },
+      { "name": "Celery", "quantity": 4, "unit": "stalk", "notes": "trimmed", "category": "vegetable" },
+      { "name": "Fresh spinach", "quantity": 2, "unit": "handful", "notes": "", "category": "leafy-green" },
+      { "name": "Lemon", "quantity": 1, "unit": "whole", "notes": "peeled", "category": "fruit" }
+    ],
+    "steps": ["Wash and chop the produce.", "Juice everything and serve over ice."],
+    "nutrition": { "calories": 90, "proteinG": 3, "carbsG": 18, "fatG": 0.5, "fiberG": 3, "sugarG": 9, "isEstimate": true },
+    "healthNote": "Mostly water, with folate and vitamin K from spinach.",
+    "tags": ["green", "hydration", "digestion"],
+    "dietary": ["vegan", "dairy-free", "gluten-free", "nut-free", "low-sugar", "no-added-sugar"],
+    "sources": ["https://fdc.nal.usda.gov/"]
+  },
+  {
+    "slug": "citrus-immunity-juice",
+    "name": "Citrus Immunity Juice",
+    "type": "juice",
+    "description": "Orange and grapefruit with a ginger kick.",
+    "prepMinutes": 8,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Oranges", "quantity": 4, "unit": "medium", "notes": "peeled", "category": "fruit" },
+      { "name": "Pink grapefruit", "quantity": 1, "unit": "whole", "notes": "peeled", "category": "fruit" },
+      { "name": "Fresh ginger", "quantity": 2, "unit": "cm", "notes": "", "category": "spice-herb" }
+    ],
+    "steps": ["Peel the citrus.", "Juice the citrus and ginger together."],
+    "nutrition": { "calories": 130, "proteinG": 2, "carbsG": 31, "fatG": 0.5, "fiberG": 1, "sugarG": 26, "isEstimate": true },
+    "healthNote": "A glass covers a day of vitamin C.",
+    "tags": ["fruit", "immunity", "skin"],
+    "dietary": ["vegan", "dairy-free", "gluten-free", "nut-free", "no-added-sugar"],
+    "sources": ["https://www.healthline.com/nutrition/vitamin-c-foods", "https://fdc.nal.usda.gov/"]
+  },
+  {
+    "slug": "peanut-power-smoothie",
+    "name": "Peanut Power Smoothie",
+    "type": "smoothie",
+    "description": "Banana, peanut butter and whey for recovery.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      { "name": "Frozen banana", "quantity": 1, "unit": "medium", "notes": "", "category": "fruit" },
+      { "name": "Natural peanut butter", "quantity": 1, "unit": "tbsp", "notes": "", "category": "healthy-fat" },
+      { "name": "Whey protein powder", "quantity": 1, "unit": "scoop", "notes": "vanilla", "category": "protein" },
+      { "name": "Milk", "quantity": 1, "unit": "cup", "notes": "", "category": "liquid" }
+    ],
+    "steps": ["Add everything to the blender.", "Blend until smooth."],
+    "nutrition": { "calories": 420, "proteinG": 35, "carbsG": 45, "fatG": 12, "fiberG": 4, "sugarG": 28, "isEstimate": true },
+    "healthNote": "Protein and carbohydrate for after training.",
+    "tags": ["protein", "breakfast", "post-workout", "energy"],
+    "dietary": ["gluten-free", "high-protein", "no-added-sugar"],
+    "sources": ["https://www.eatingwell.com/"]
+  },
+  {
+    "slug": "berry-oat-smoothie",
+    "name": "Berry Oat Smoothie",
+    "type": "smoothie",
+    "description": "Mixed berries and oats sweetened with maple.",
+    "prepMinutes": 7,
+    "servings": 1,
+    "ingredients": [
+      { "name": "Mixed berries", "quantity": 1, "unit": "cup", "notes": "frozen", "category": "fruit" },
+      { "name": "Rolled oats", "quantity": 0.25, "unit": "cup", "notes": "certified gluten-free if needed", "category": "grain" },
+      { "name": "Ripe banana", "quantity": 0.5, "unit": "medium", "notes": "", "category": "fruit" },
+      { "name": "Oat milk", "quantity": 1, "unit": "cup", "notes": "unsweetened", "category": "liquid" },
+      { "name": "Maple syrup", "quantity": 1, "unit": "tsp", "notes": "", "category": "sweetener" }
+    ],
+    "steps": ["Blend the oats with the milk.", "Add the rest and blend again."],
+    "nutrition": { "calories": 300, "proteinG": 7, "carbsG": 58, "fatG": 5, "fiberG": 8, "sugarG": 24, "isEstimate": true },
+    "healthNote": "Oats bring soluble fibre and berries bring polyphenols.",
+    "tags": ["breakfast", "antioxidant", "energy", "heart-health"],
+    "dietary": ["vegan", "dairy-free", "nut-free"],
+    "sources": ["https://www.eatingwell.com/"]
+  },
+  {
+    "slug": "mango-turmeric-smoothie",
+    "name": "Mango Turmeric Smoothie",
+    "type": "smoothie",
+    "description": "Tropical mango and pineapple with golden turmeric.",
+    "prepMinutes": 10,
+    "servings": 1,
+    "emoji": "🥭",
+    "accent": ["#f59f00", "#ffe066"],
+    "ingredients": [
+      { "name": "Frozen mango chunks", "quantity": "1/2", "unit": "cup", "notes": "", "category": "fruit" },
+      { "name": "Pineapple", "quantity": "1 1/2", "unit": "cup", "notes": "chunks", "category": "fruit" },
+      { "name": "Ground turmeric", "quantity": 0.5, "unit": "tsp", "notes": "", "category": "spice-herb" },
+      { "name": "Coconut water", "quantity": 1, "unit": "cup", "notes": "", "category": "liquid" }
+    ],
+    "steps": ["Pour in the coconut water.", "Add the fruit and turmeric.", "Blend for a minute."],
+    "nutrition": { "calories": 210, "proteinG": 3, "carbsG": 50, "fatG": 1, "fiberG": 5, "sugarG": 40, "isEstimate": false },
+    "healthNote": "Turmeric contains curcumin; coconut water adds potassium.",
+    "tags": ["anti-inflammatory", "immunity"],
+    "dietary": ["vegan", "dairy-free", "gluten-free", "nut-free", "no-added-sugar"],
+    "sources": [{ "title": "Turmeric fact sheet", "url": "https://www.nccih.nih.gov/health/turmeric" }]
+  },
+  {
+    "slug": "almond-cacao-smoothie",
+    "name": "Almond Cacao Smoothie",
+    "type": "smoothie",
+    "description": "Avocado and cacao blended with almond milk.",
+    "prepMinutes": 15,
+    "servings": 1,
+    "ingredients": [
+      { "name": "Unsweetened almond milk", "quantity": 1, "unit": "cup", "notes": "", "category": "liquid" },
+      { "name": "Avocado", "quantity": 0.5, "unit": "medium", "notes": "", "category": "healthy-fat" },
+      { "name": "Cacao powder", "quantity": 1, "unit": "tbsp", "notes": "", "category": "booster" },
+      { "name": "Almond butter", "quantity": 1, "unit": "tbsp", "notes": "", "category": "healthy-fat" }
+    ],
+    "steps": ["Blend the milk and avocado.", "Add the cacao and almond butter and blend again."],
+    "nutrition": { "calories": 350, "proteinG": 8, "carbsG": 16, "fatG": 29, "fiberG": 10, "sugarG": 3, "isEstimate": true },
+    "healthNote": "Monounsaturated fats from avocado and almonds.",
+    "tags": ["weight-management"],
+    "dietary": ["vegan", "dairy-free", "gluten-free", "low-sugar", "no-added-sugar"],
+    "sources": []
+  }
+]

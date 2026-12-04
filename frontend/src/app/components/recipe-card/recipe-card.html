@@ -1,0 +1,25 @@
+@let r = recipe();
+<a class="recipe-card" [routerLink]="['/recipes', r.slug]">
+  <div class="art" [style.background]="background()">
+    <span class="emoji" aria-hidden="true">{{ art().emoji }}</span>
+    <span class="badge">{{ r.type }}</span>
+    <span class="time">{{ r.prepMinutes }} min</span>
+  </div>
+  <div class="body">
+    <h2>{{ r.name }}</h2>
+    <p class="desc">{{ r.description }}</p>
+    <ul class="ingredients" aria-label="Main ingredients">
+      @for (ing of r.mainIngredients; track ing) {
+        <li>{{ ing }}</li>
+      }
+    </ul>
+    <div class="meta">
+      @if (r.calories !== null) {
+        <span class="kcal">{{ r.calories }} kcal</span>
+      }
+      @for (tag of pills(); track tag.slug) {
+        <span class="pill" [class]="tag.kind">{{ tag.label }}</span>
+      }
+    </div>
+  </div>
+</a>

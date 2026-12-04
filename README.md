@@ -8,7 +8,7 @@ A local monorepo with an Angular frontend and a Spring Boot + PostgreSQL API.
 
 In scope today:
 
-1. **Juice and smoothie recipes**: 104 recipes in Postgres, with search, filters (type, dietary
+1. **Juice and smoothie recipes**: 155 recipes in Postgres, including a protein and fitness collection, with search, filters (type, dietary
    flags, health goals, include/exclude ingredients, prep time, calories), sorting, pagination and
    detail pages
 2. 1000-pound club explainer + live calculator
@@ -50,7 +50,7 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-Look for `Imported recipe dataset ... 104 created` in the log. Later starts print `Skipping ...
+Look for `Imported recipe dataset ... 155 created` in the log. Later starts print `Skipping ...
 unchanged` until `data/recipes.json` changes.
 
 **3. Frontend** (port 4200, proxies `/api` to 8080):
@@ -128,7 +128,7 @@ commas (`dietary=vegan,nut-free`):
 | `q` | `ginger turmeric` | Every word must appear in the name, description, an ingredient or a tag |
 | `type` | `juice`, `smoothie`, `all` | Drink type |
 | `dietary` | `vegan,nut-free` | All must match: `vegan`, `dairy-free`, `gluten-free`, `nut-free`, `low-sugar`, `no-added-sugar`, `high-protein` |
-| `goal` | `energy,immunity` | Any may match: `energy`, `immunity`, `digestion`, `skin`, `heart-health`, `hydration`, `anti-inflammatory`, `pre-workout`, `post-workout`, `weight-management` |
+| `goal` | `energy,immunity` | Any may match: `energy`, `immunity`, `digestion`, `skin`, `heart-health`, `hydration`, `anti-inflammatory`, `pre-workout`, `post-workout`, `weight-management`, `muscle-gain`, `recovery`, `meal-replacement`, `cutting` |
 | `tag` | `breakfast` | All must match: `green`, `fruit`, `antioxidant`, `protein`, `breakfast`, `seasonal` |
 | `include` | `banana,spinach` | Every ingredient must be present (case-insensitive name match) |
 | `exclude` | `yogurt` | No listed ingredient may be present |

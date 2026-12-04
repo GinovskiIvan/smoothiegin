@@ -2,7 +2,7 @@
 
 The recipe catalogue lives in PostgreSQL 16, with the schema managed by Flyway
 (`backend/src/main/resources/db/migration`). The source of truth for content is
-`data/recipes.json` (104 recipes, documented in `data/README.md`). The backend imports it on
+`data/recipes.json` (155 recipes, documented in `data/README.md`). The backend imports it on
 startup; see [Loading data](#loading-data).
 
 ## Entity-relationship diagram
@@ -99,6 +99,7 @@ erDiagram
 | V1 | `V1__recipe_schema.sql` | All catalogue tables, constraints and indexes |
 | V2 | `V2__reference_tags.sql` | Controlled vocabularies: 7 dietary flags, 10 health goals, 6 general tags |
 | V3 | `V3__dataset_imports.sql` | Import audit table used by the startup sync |
+| V4 | `V4__fitness_tags.sql` | Four fitness health goals: `muscle-gain`, `recovery`, `meal-replacement`, `cutting` |
 
 These replace the v0 skeleton's `V1__create_recipes.sql` and `V2__seed_recipes.sql`, which no code
 used. If you ran the skeleton locally, Flyway will report a checksum mismatch. Reset the volume
@@ -130,7 +131,7 @@ same (many-to-many labels used as filters), so they share a table and a join. `k
 filter semantics: dietary flags are constraints and must *all* match, health goals are interests
 and match *any*, general tags must all match. Adding a goal or flag is an `INSERT`, not a
 migration. The importer maps dataset values onto existing slugs; an unknown value is created as a
-new tag and reported as a warning. V2 seeds exactly the vocabularies in `data/README.md`.
+new tag and reported as a warning. V2 and V4 seed exactly the vocabularies in `data/README.md`.
 
 **Dietary flags are curated, not computed.** They come from the dataset rather than being derived
 from ingredients at query time, because ingredient names are free text ("milk of choice") and the

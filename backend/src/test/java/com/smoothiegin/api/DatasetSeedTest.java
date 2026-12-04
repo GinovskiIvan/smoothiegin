@@ -67,6 +67,7 @@ class DatasetSeedTest {
             "dietary=no-added-sugar", "dietary=high-protein",
             "goal=energy", "goal=immunity", "goal=digestion", "goal=skin", "goal=heart-health", "goal=hydration",
             "goal=anti-inflammatory", "goal=pre-workout", "goal=post-workout", "goal=weight-management",
+            "goal=muscle-gain", "goal=recovery", "goal=meal-replacement", "goal=cutting",
             "tag=green", "tag=fruit", "tag=antioxidant", "tag=protein", "tag=breakfast", "tag=seasonal",
             "type=juice", "type=smoothie", "include=banana", "exclude=banana", "maxPrepMinutes=5",
             "minCalories=100&maxCalories=200"})
@@ -79,7 +80,7 @@ class DatasetSeedTest {
     void everyTagInTheDatasetIsAKnownTag() throws Exception {
         mvc.perform(get("/api/tags")).andExpect(status().isOk());
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM tags", Integer.class))
-                .as("V2 reference tags only; the importer created none")
-                .isEqualTo(23);
+                .as("V2 + V4 reference tags only; the importer created none")
+                .isEqualTo(27);
     }
 }

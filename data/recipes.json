@@ -8453,5 +8453,4078 @@
       "https://www.bbcgoodfood.com/recipes/collection/juice-recipes",
       "https://www.bbcgoodfood.com/recipes/pear-pumpkin-ginger-juice-mocktail"
     ]
+  },
+  {
+    "slug": "post-workout-berry-whey-greek-shake",
+    "name": "Post-Workout Berry Whey and Greek Yogurt Shake",
+    "type": "smoothie",
+    "description": "Thick berry shake that pairs a scoop of whey with Greek yogurt and nonfat milk for a quick drink after lifting.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Nonfat milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Pour the milk into the blender first, then add the Greek yogurt and whey protein powder.",
+      "Add the frozen berries and blend for 45 seconds until thick and completely smooth.",
+      "Drink within an hour of training, adding a splash more milk if you prefer a thinner shake."
+    ],
+    "nutrition": {
+      "calories": 290,
+      "proteinG": 37,
+      "carbsG": 31,
+      "fatG": 3,
+      "fiberG": 4,
+      "sugarG": 25,
+      "isEstimate": true
+    },
+    "healthNote": "About 37 g of dairy protein plus fruit carbohydrate makes a practical post-training drink; sports nutrition guidance suggests 20 to 40 g of protein per serving after resistance exercise.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "antioxidant"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://therealfooddietitians.com/post-workout-smoothie/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+      "https://www.eatingwell.com/high-protein-smoothie-upgrade-greek-yogurt-11779006"
+    ]
+  },
+  {
+    "slug": "banana-oat-whey-recovery-smoothie",
+    "name": "Banana Oat Whey Recovery Smoothie",
+    "type": "smoothie",
+    "description": "Banana, rolled oats, whey, and low-fat milk blend into a cinnamon-scented recovery smoothie with carbs and protein in balance.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Blend the oats and milk for 30 seconds so the oats break down before the other ingredients go in.",
+      "Add the banana, whey protein powder, and cinnamon and blend until silky.",
+      "Pour into a shaker bottle for the gym bag or drink straight away."
+    ],
+    "nutrition": {
+      "calories": 410,
+      "proteinG": 36,
+      "carbsG": 56,
+      "fatG": 6,
+      "fiberG": 6,
+      "sugarG": 28,
+      "isEstimate": true
+    },
+    "healthNote": "About 1.5 g of carbohydrate for every gram of protein suits a strength session; oats add slower-digesting carbs and fiber on top of the banana.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+      "https://www.nutritiontwins.com/335-post-workout-smoothie/"
+    ]
+  },
+  {
+    "slug": "chocolate-peanut-butter-whey-shake",
+    "name": "Chocolate Peanut Butter Whey Shake",
+    "type": "smoothie",
+    "description": "Dessert-style shake of chocolate whey, peanut butter, and frozen banana that tastes indulgent but delivers about 37 g of protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Chocolate whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the milk, whey protein powder, and peanut butter to the blender and mix for 15 seconds.",
+      "Add the frozen banana and ice and blend on high until thick and frosty."
+    ],
+    "nutrition": {
+      "calories": 370,
+      "proteinG": 37,
+      "carbsG": 32,
+      "fatG": 13,
+      "fiberG": 4,
+      "sugarG": 22,
+      "isEstimate": true
+    },
+    "healthNote": "Peanut butter adds fat and a few extra grams of protein, keeping the shake filling when your next meal is a couple of hours away.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/recipe/251254/almond-butter-banana-protein-smoothie/",
+      "https://www.eatingwell.com/recipe/251039/peanut-butter-jelly-smoothie/",
+      "https://www.nutritiontwins.com/335-post-workout-smoothie/"
+    ]
+  },
+  {
+    "slug": "mango-pineapple-whey-coconut-refuel",
+    "name": "Mango Pineapple Whey Coconut Refuel",
+    "type": "smoothie",
+    "description": "Tropical, low-fat refuel blend of mango, pineapple, coconut water, and unflavored whey with a squeeze of lime.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unflavored whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen pineapple chunks",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened coconut water",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Fresh lime juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Pour the coconut water into the blender and add the whey protein powder.",
+      "Add the frozen mango, pineapple, and lime juice and blend until completely smooth."
+    ],
+    "nutrition": {
+      "calories": 280,
+      "proteinG": 26,
+      "carbsG": 42,
+      "fatG": 3,
+      "fiberG": 6,
+      "sugarG": 33,
+      "isEstimate": true
+    },
+    "healthNote": "Coconut water and tropical fruit supply fluid, potassium, and quick carbohydrate while the whey provides about 25 g of protein, a handy combination after sweaty sessions.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "hydration",
+      "protein"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://danawhitenutrition.com/recipe/simple-post-workout-smoothie/",
+      "https://ohsnapmacros.com/cottage-cheese-smoothie/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    ]
+  },
+  {
+    "slug": "greek-yogurt-peanut-butter-banana-power-smoothie",
+    "name": "Greek Yogurt Peanut Butter Banana Power Smoothie",
+    "type": "smoothie",
+    "description": "Protein-forward peanut butter banana smoothie built on Greek yogurt and milk, with no powder required.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Add the milk, Greek yogurt, and peanut butter to the blender.",
+      "Add the frozen banana and cinnamon and blend until smooth and creamy."
+    ],
+    "nutrition": {
+      "calories": 385,
+      "proteinG": 30,
+      "carbsG": 47,
+      "fatG": 11,
+      "fiberG": 4,
+      "sugarG": 31,
+      "isEstimate": true
+    },
+    "healthNote": "Three dairy-based protein sources and peanut butter bring this to roughly 30 g protein without any supplement, as dietitians suggest for a whole-food option.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "breakfast",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-smoothie-upgrade-greek-yogurt-11779006",
+      "https://www.eatingwell.com/recipe/251039/peanut-butter-jelly-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "strawberry-shortcake-greek-yogurt-protein-smoothie",
+    "name": "Strawberry Shortcake Greek Yogurt Protein Smoothie",
+    "type": "smoothie",
+    "description": "Dessert-inspired breakfast smoothie with strawberries, vanilla, oats, and a full cup of Greek yogurt for 30 g protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen strawberries",
+        "quantity": 1.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla extract",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "pure",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Blend the oats and milk for 20 seconds until the oats are mostly broken down.",
+      "Add the Greek yogurt, strawberries, and vanilla and blend until thick and creamy."
+    ],
+    "nutrition": {
+      "calories": 350,
+      "proteinG": 32,
+      "carbsG": 48,
+      "fatG": 4,
+      "fiberG": 6,
+      "sugarG": 26,
+      "isEstimate": true
+    },
+    "healthNote": "One cup of nonfat Greek yogurt provides about 24 g of protein, and oats add fiber that slows digestion for steady energy through the morning.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "breakfast",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-smoothie-upgrade-greek-yogurt-11779006",
+      "https://www.eatingwell.com/recipe/251179/strawberry-banana-protein-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "blueberry-oat-greek-yogurt-power-smoothie",
+    "name": "Blueberry Oat Greek Yogurt Power Smoothie",
+    "type": "smoothie",
+    "description": "Purple, spoonable smoothie of blueberries, oats, chia, and Greek yogurt that works as a filling post-gym breakfast.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen blueberries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the soy milk, oats, and chia seeds to the blender and let them sit for two minutes to soften.",
+      "Add the Greek yogurt and blueberries and blend until creamy."
+    ],
+    "nutrition": {
+      "calories": 380,
+      "proteinG": 29,
+      "carbsG": 47,
+      "fatG": 10,
+      "fiberG": 11,
+      "sugarG": 20,
+      "isEstimate": true
+    },
+    "healthNote": "Greek yogurt and soy milk together supply about 29 g of protein, while chia and oats help bring the fiber to about 11 g.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "breakfast",
+      "antioxidant"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900",
+      "https://thebalancednutritionist.com/high-fiber-smoothie/",
+      "https://therealfooddietitians.com/post-workout-smoothie/"
+    ]
+  },
+  {
+    "slug": "mango-lassi-protein-smoothie",
+    "name": "Mango Lassi Protein Smoothie",
+    "type": "smoothie",
+    "description": "Cardamom-spiced mango lassi made extra thick with Greek yogurt and milk for a refreshing post-run protein hit.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Ground cardamom",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tsp",
+        "notes": "",
+        "category": "sweetener"
+      }
+    ],
+    "steps": [
+      "Add the milk, Greek yogurt, cardamom, and honey to the blender.",
+      "Add the frozen mango and blend for 40 seconds until thick and lassi-smooth."
+    ],
+    "nutrition": {
+      "calories": 315,
+      "proteinG": 30,
+      "carbsG": 46,
+      "fatG": 3,
+      "fiberG": 3,
+      "sugarG": 43,
+      "isEstimate": true
+    },
+    "healthNote": "Mango supplies carbohydrate and vitamin C while a full cup of Greek yogurt brings roughly 30 g of protein in total.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-orange-mango-smoothie-11713716",
+      "https://www.eatingwell.com/high-protein-smoothie-upgrade-greek-yogurt-11779006"
+    ]
+  },
+  {
+    "slug": "skyr-strawberry-oat-protein-smoothie",
+    "name": "Skyr Strawberry Oat Protein Smoothie",
+    "type": "smoothie",
+    "description": "No-powder protein smoothie that uses thick Icelandic-style skyr, milk, oats, strawberries, and banana.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain skyr",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "about 170 g",
+        "category": "protein"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.67,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.33,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Frozen strawberries",
+        "quantity": 0.67,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Blend the oats with the milk for 30 seconds to soften them.",
+      "Add the skyr, strawberries, and banana and blend until smooth, thinning with a splash of milk if needed."
+    ],
+    "nutrition": {
+      "calories": 365,
+      "proteinG": 29,
+      "carbsG": 55,
+      "fatG": 4,
+      "fiberG": 6,
+      "sugarG": 27,
+      "isEstimate": true
+    },
+    "healthNote": "Skyr is strained further than most yogurt, so three-quarters of a cup supplies about 19 g of protein before the milk and oats add more.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "breakfast",
+      "recovery"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.arlafoods.co.uk/recipes/banana-protein-smoothie-with-vanilla-skyr/",
+      "https://www.arlafoods.co.uk/recipes/high-protein-breakfast-smoothie-with-skyr-and-berries/"
+    ]
+  },
+  {
+    "slug": "skyr-peanut-butter-banana-smoothie",
+    "name": "Skyr Peanut Butter Banana Smoothie",
+    "type": "smoothie",
+    "description": "Creamy peanut butter banana smoothie made with skyr and whole milk for about 30 g of protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain skyr",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Whole milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Add the milk, skyr, and peanut butter to the blender.",
+      "Add the frozen banana and cinnamon and blend until thick and silky."
+    ],
+    "nutrition": {
+      "calories": 425,
+      "proteinG": 30,
+      "carbsG": 47,
+      "fatG": 15,
+      "fiberG": 4,
+      "sugarG": 31,
+      "isEstimate": true
+    },
+    "healthNote": "A thicker, higher-calorie post-training option that brings around 30 g of protein from skyr, milk, and peanut butter.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "muscle-gain",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.arlafoods.co.uk/recipes/banana-protein-smoothie-with-vanilla-skyr/",
+      "https://www.eatingwell.com/recipe/251039/peanut-butter-jelly-smoothie/"
+    ]
+  },
+  {
+    "slug": "skyr-tropical-chia-protein-smoothie",
+    "name": "Skyr Tropical Chia Protein Smoothie",
+    "type": "smoothie",
+    "description": "Sunny blend of banana, mango, pineapple, and skyr with chia seeds, finished with milk to loosen it.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain skyr",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen pineapple chunks",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Pour the milk into the blender and add the skyr and chia seeds.",
+      "Add the frozen fruit and blend until thick and smooth, then drink right away."
+    ],
+    "nutrition": {
+      "calories": 400,
+      "proteinG": 33,
+      "carbsG": 57,
+      "fatG": 6,
+      "fiberG": 8,
+      "sugarG": 40,
+      "isEstimate": true
+    },
+    "healthNote": "Skyr and milk provide about 30 g of protein while the tropical fruit refills carbohydrate and chia adds fiber.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.arlafoods.co.uk/recipes/banana-protein-smoothie-with-vanilla-skyr/",
+      "https://anyascookbook.com/icelandic-blueberry-skyr-smoothie/"
+    ]
+  },
+  {
+    "slug": "cottage-cheese-blueberry-oat-protein-smoothie",
+    "name": "Cottage Cheese Blueberry Oat Protein Smoothie",
+    "type": "smoothie",
+    "description": "Blueberry smoothie with a cup of cottage cheese blended silky, sweetened with dates and warmed with cinnamon.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Low-fat cottage cheese",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen blueberries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Medjool date",
+        "quantity": 2,
+        "unit": "whole",
+        "notes": "pitted",
+        "category": "sweetener"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the almond milk and cottage cheese to the blender and blend until completely smooth.",
+      "Add the blueberries, oats, dates, cinnamon, and chia seeds and blend again until creamy."
+    ],
+    "nutrition": {
+      "calories": 455,
+      "proteinG": 32,
+      "carbsG": 71,
+      "fatG": 6,
+      "fiberG": 10,
+      "sugarG": 50,
+      "isEstimate": true
+    },
+    "healthNote": "Blended cottage cheese is a whole-food route to roughly 30 g of protein with a smooth texture; it also contributes sodium, so keep the rest of your day in mind.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "muscle-gain",
+      "antioxidant"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://abraskitchen.com/cottage-cheese-smoothie/",
+      "https://www.eatingwell.com/ways-to-use-cottage-cheese-for-a-protein-boost-11808528",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "tropical-cottage-cheese-whey-smoothie",
+    "name": "Tropical Cottage Cheese Whey Smoothie",
+    "type": "smoothie",
+    "description": "Mango and pineapple smoothie with cottage cheese and vanilla whey for a thick, lightly sweet 40 g protein drink.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Low-fat cottage cheese",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh pineapple",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the almond milk and cottage cheese until no curds remain.",
+      "Add the whey protein powder, mango, and pineapple and blend until thick and smooth."
+    ],
+    "nutrition": {
+      "calories": 365,
+      "proteinG": 40,
+      "carbsG": 42,
+      "fatG": 6,
+      "fiberG": 4,
+      "sugarG": 34,
+      "isEstimate": true
+    },
+    "healthNote": "Cottage cheese and whey together bring around 40 g of protein, at the upper end of the 20 to 40 g per-serving range used in sports nutrition guidance.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://ohsnapmacros.com/cottage-cheese-smoothie/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    ]
+  },
+  {
+    "slug": "cherry-cheesecake-cottage-cheese-smoothie",
+    "name": "Cherry Cheesecake Cottage Cheese Smoothie",
+    "type": "smoothie",
+    "description": "Tangy cherry smoothie that tastes like cheesecake, built from cottage cheese, frozen cherries, and a little vanilla.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Low-fat cottage cheese",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen dark sweet cherries",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla extract",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "pure",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tsp",
+        "notes": "",
+        "category": "sweetener"
+      }
+    ],
+    "steps": [
+      "Blend the milk, cottage cheese, vanilla, and honey until smooth.",
+      "Add the frozen cherries and blend until thick and pink."
+    ],
+    "nutrition": {
+      "calories": 295,
+      "proteinG": 28,
+      "carbsG": 36,
+      "fatG": 4,
+      "fiberG": 2,
+      "sugarG": 31,
+      "isEstimate": true
+    },
+    "healthNote": "About three-quarters of a cup of low-fat cottage cheese provides roughly 21 g of protein with relatively few calories.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "protein",
+      "cutting"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900",
+      "https://www.eatingwell.com/ways-to-use-cottage-cheese-for-a-protein-boost-11808528"
+    ]
+  },
+  {
+    "slug": "kefir-greek-yogurt-triple-berry-smoothie",
+    "name": "Kefir Greek Yogurt Triple Berry Smoothie",
+    "type": "smoothie",
+    "description": "Tangy kefir and Greek yogurt with frozen berries and banana make a probiotic-friendly smoothie with 30 g protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain unsweetened kefir",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Pour the kefir into the blender first, then add the Greek yogurt.",
+      "Add the berries and banana last so the blades start in liquid, and blend for a minute until smooth."
+    ],
+    "nutrition": {
+      "calories": 330,
+      "proteinG": 30,
+      "carbsG": 49,
+      "fatG": 4,
+      "fiberG": 6,
+      "sugarG": 37,
+      "isEstimate": true
+    },
+    "healthNote": "Kefir contributes live cultures and about 10 g of protein per cup, and the Greek yogurt lifts the total near 28 g.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "digestion",
+      "recovery"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://smoothie.guide/recipes/triple-berry-kefir/",
+      "https://www.eatingwell.com/recipe/257793/berry-kefir-smoothie/"
+    ]
+  },
+  {
+    "slug": "kefir-whey-coconut-berry-smoothie",
+    "name": "Kefir Whey Coconut Berry Smoothie",
+    "type": "smoothie",
+    "description": "Light, fizzy-tangy smoothie of kefir, coconut water, berries, and a scoop of whey.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain unsweetened kefir",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen blueberries",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen strawberries",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened coconut water",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Pour the coconut water and kefir into the blender and add the whey.",
+      "Add the berries and blend for one to two minutes until smooth."
+    ],
+    "nutrition": {
+      "calories": 240,
+      "proteinG": 30,
+      "carbsG": 24,
+      "fatG": 3,
+      "fiberG": 4,
+      "sugarG": 18,
+      "isEstimate": true
+    },
+    "healthNote": "A lighter 30 g protein option with fluid and potassium from coconut water, easy to drink when your appetite is low after training.",
+    "tags": [
+      "post-workout",
+      "recovery",
+      "hydration",
+      "protein"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://fedandfit.com/probiotic-kefir-smoothie/",
+      "https://www.eatingwell.com/recipe/257793/berry-kefir-smoothie/"
+    ]
+  },
+  {
+    "slug": "lemon-berry-kefir-protein-smoothie",
+    "name": "Lemon Berry Kefir Protein Smoothie",
+    "type": "smoothie",
+    "description": "Thick, soft-serve style smoothie with kefir, lemon, mixed berries, chia, and whey, topped with walnuts if you like.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain unsweetened kefir",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Chopped walnuts",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "for topping",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the kefir, lemon juice, whey, and chia seeds until smooth.",
+      "Add the berries and ice and pulse until thick, then top with the chopped walnuts."
+    ],
+    "nutrition": {
+      "calories": 355,
+      "proteinG": 33,
+      "carbsG": 33,
+      "fatG": 12,
+      "fiberG": 9,
+      "sugarG": 21,
+      "isEstimate": true
+    },
+    "healthNote": "Whey, kefir, and chia combine for roughly 33 g of protein and 9 g of fiber in a single bowl-thick glass.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "antioxidant"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://moderatelymessyrd.com/kefir-smoothie-bowl/",
+      "https://www.eatingwell.com/recipe/257793/berry-kefir-smoothie/"
+    ]
+  },
+  {
+    "slug": "chocolate-peanut-butter-tofu-protein-smoothie",
+    "name": "Chocolate Peanut Butter Tofu Protein Smoothie",
+    "type": "smoothie",
+    "description": "Powder-free vegan shake that blends silken tofu, soy milk, hemp, peanut butter, and cocoa into a thick chocolate drink.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Silken tofu",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "drained",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Hemp hearts",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened cocoa powder",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "booster"
+      },
+      {
+        "name": "Frozen dark sweet cherries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Add the tofu to the blender first so it blends smoothly, then pour in the soy milk.",
+      "Add the peanut butter, hemp hearts, cocoa powder, and cherries and blend until thick, scraping the sides once."
+    ],
+    "nutrition": {
+      "calories": 625,
+      "proteinG": 39,
+      "carbsG": 46,
+      "fatG": 38,
+      "fiberG": 11,
+      "sugarG": 24,
+      "isEstimate": true
+    },
+    "healthNote": "Soy, tofu, hemp, and peanut butter add up to roughly 39 g of plant protein, along with healthy fats and fiber.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "muscle-gain",
+      "recovery"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://zardyplants.com/recipes/drink/chocolate-peanut-butter-tofu-smoothie/",
+      "https://simpleveganizer.com/high-protein-chocolate-banana-smoothie-vegan-no-powder/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "chocolate-banana-tofu-hemp-smoothie",
+    "name": "Chocolate Banana Tofu Hemp Smoothie",
+    "type": "smoothie",
+    "description": "Light vegan chocolate banana smoothie in which silken tofu and hemp hearts vanish into a creamy texture.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Silken tofu",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Hemp hearts",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened cocoa powder",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "booster"
+      },
+      {
+        "name": "Medjool date",
+        "quantity": 1,
+        "unit": "whole",
+        "notes": "pitted",
+        "category": "sweetener"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the soy milk, tofu, and hemp hearts to the blender and mix until smooth.",
+      "Add the banana, cocoa powder, date, and ice and blend until creamy."
+    ],
+    "nutrition": {
+      "calories": 420,
+      "proteinG": 22,
+      "carbsG": 56,
+      "fatG": 17,
+      "fiberG": 8,
+      "sugarG": 32,
+      "isEstimate": true
+    },
+    "healthNote": "Tofu, soy milk, and hemp hearts together give about 22 g of plant protein with omega-3 and omega-6 fats from hemp.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "energy",
+      "recovery"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://simpleveganizer.com/high-protein-chocolate-banana-smoothie-vegan-no-powder/",
+      "https://coachluke.com/chocolate-hazelnut-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "tofu-blueberry-oat-vegan-power-smoothie",
+    "name": "Tofu Blueberry Oat Vegan Power Smoothie",
+    "type": "smoothie",
+    "description": "Silken tofu makes this blueberry and oat smoothie extra creamy while keeping it entirely plant-based.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Silken tofu",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen blueberries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      }
+    ],
+    "steps": [
+      "Add the soy milk, tofu, oats, and chia seeds to the blender and blend for 30 seconds.",
+      "Add the blueberries and banana and blend until smooth and creamy."
+    ],
+    "nutrition": {
+      "calories": 410,
+      "proteinG": 20,
+      "carbsG": 58,
+      "fatG": 14,
+      "fiberG": 13,
+      "sugarG": 23,
+      "isEstimate": true
+    },
+    "healthNote": "A whole-food vegan option with around 20 g of protein from soy, oats, and chia, plus 13 g of fiber.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "breakfast",
+      "antioxidant"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.bbcgoodfood.com/recipes/blueberry-banana-power-smoothie",
+      "https://www.bbcgoodfood.com/recipes/vegan-smoothie",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "pea-protein-strawberry-banana-spinach-smoothie",
+    "name": "Pea Protein Strawberry Banana Spinach Smoothie",
+    "type": "smoothie",
+    "description": "Fruity green vegan protein smoothie with pea protein, soy milk, strawberries, banana, and spinach.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unflavored pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen strawberries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 2,
+        "unit": "tsp",
+        "notes": "",
+        "category": "healthy-fat"
+      }
+    ],
+    "steps": [
+      "Add the soy milk and spinach to the blender and blend until the spinach is fully broken down.",
+      "Add the pea protein, strawberries, banana, and chia seeds and blend until thick and smooth."
+    ],
+    "nutrition": {
+      "calories": 345,
+      "proteinG": 34,
+      "carbsG": 37,
+      "fatG": 9,
+      "fiberG": 10,
+      "sugarG": 16,
+      "isEstimate": true
+    },
+    "healthNote": "Pea protein plus soy milk gives about 34 g of fully plant-based protein, and fruit supplies fast carbohydrate for refueling.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "green"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://pickyeaterblog.com/pea-protein-strawberry-banana-spinach-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "pea-protein-blueberry-peanut-butter-smoothie",
+    "name": "Pea Protein Blueberry Peanut Butter Smoothie",
+    "type": "smoothie",
+    "description": "Vegan peanut butter and jelly flavors with pea protein, blueberries, banana, and spinach.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Vanilla pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen blueberries",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the soy milk, spinach, and peanut butter to the blender and blend until smooth.",
+      "Add the pea protein, banana, and blueberries and blend until creamy."
+    ],
+    "nutrition": {
+      "calories": 445,
+      "proteinG": 36,
+      "carbsG": 49,
+      "fatG": 15,
+      "fiberG": 9,
+      "sugarG": 24,
+      "isEstimate": true
+    },
+    "healthNote": "Vanilla pea protein and soy milk combine for about 36 g of plant protein, with peanut butter adding healthy fats.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "energy"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://minimalistbaker.com/blueberry-peanut-butter-protein-smoothie/",
+      "https://pickyeaterblog.com/pea-protein-strawberry-banana-spinach-smoothie/"
+    ]
+  },
+  {
+    "slug": "vegan-avocado-green-protein-smoothie",
+    "name": "Vegan Avocado Green Protein Smoothie",
+    "type": "smoothie",
+    "description": "Silky green smoothie made from avocado, banana, spinach, soy milk, and a scoop of pea protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Vanilla pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ripe avocado",
+        "quantity": 0.25,
+        "unit": "medium",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Hemp hearts",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "protein"
+      }
+    ],
+    "steps": [
+      "Blend the soy milk and spinach until completely smooth.",
+      "Add the pea protein, banana, avocado, and hemp hearts and blend until creamy."
+    ],
+    "nutrition": {
+      "calories": 380,
+      "proteinG": 35,
+      "carbsG": 27,
+      "fatG": 17,
+      "fiberG": 7,
+      "sugarG": 9,
+      "isEstimate": true
+    },
+    "healthNote": "Avocado adds monounsaturated fat and fiber, while pea protein, soy milk, and hemp provide roughly 35 g of protein.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "green",
+      "recovery"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "low-sugar",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://minimalistbaker.com/creamy-avocado-banana-green-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "vegan-chocolate-cherry-soy-protein-smoothie",
+    "name": "Vegan Chocolate Cherry Soy Protein Smoothie",
+    "type": "smoothie",
+    "description": "Black-forest-style vegan smoothie of cocoa, cherries, soy milk, and soy protein.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Soy protein isolate powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 28 g",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen dark sweet cherries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened cocoa powder",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "booster"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the soy milk, soy protein, and cocoa powder to the blender and mix for 15 seconds.",
+      "Add the cherries, banana, and ice and blend until thick and frosty."
+    ],
+    "nutrition": {
+      "calories": 340,
+      "proteinG": 35,
+      "carbsG": 44,
+      "fatG": 6,
+      "fiberG": 7,
+      "sugarG": 25,
+      "isEstimate": true
+    },
+    "healthNote": "Soy protein is a complete plant protein, and this blend provides about 35 g along with potassium and polyphenols from cherries and cocoa.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "antioxidant"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://zardyplants.com/recipes/drink/chocolate-peanut-butter-tofu-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "vegan-mango-hemp-protein-smoothie",
+    "name": "Vegan Mango Hemp Protein Smoothie",
+    "type": "smoothie",
+    "description": "Tropical vegan protein smoothie with pea protein, hemp hearts, mango, and oat milk.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unflavored pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Hemp hearts",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened oat milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Fresh lime juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Pour the oat milk into the blender and add the pea protein and hemp hearts.",
+      "Add the mango and lime juice and blend until smooth and tropical-bright."
+    ],
+    "nutrition": {
+      "calories": 430,
+      "proteinG": 34,
+      "carbsG": 47,
+      "fatG": 14,
+      "fiberG": 7,
+      "sugarG": 30,
+      "isEstimate": true
+    },
+    "healthNote": "Pea protein and hemp hearts supply about 34 g of plant protein plus healthy fats, and mango adds quick carbohydrate and vitamin C.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "fruit"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://pickyeaterblog.com/pea-protein-strawberry-banana-spinach-smoothie/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "berry-collagen-greek-yogurt-protein-smoothie",
+    "name": "Berry Collagen Greek Yogurt Protein Smoothie",
+    "type": "smoothie",
+    "description": "Berry smoothie that combines collagen peptides with Greek yogurt for a high-protein, low-fat drink.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Collagen peptides",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unflavored",
+        "category": "protein"
+      },
+      {
+        "name": "Cold water",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the water, Greek yogurt, and collagen peptides to the blender.",
+      "Add the frozen berries and blend from low to high speed for one to two minutes until thick and creamy."
+    ],
+    "nutrition": {
+      "calories": 280,
+      "proteinG": 38,
+      "carbsG": 32,
+      "fatG": 2,
+      "fiberG": 7,
+      "sugarG": 24,
+      "isEstimate": true
+    },
+    "healthNote": "Collagen peptides add protein but are not a complete protein, so the Greek yogurt matters here; together they bring about 38 g.",
+    "tags": [
+      "protein",
+      "recovery",
+      "antioxidant",
+      "cutting"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://adashofmacros.com/berry-protein-smoothie/",
+      "https://simplerecipesbysam.com/glow-up-collagen-smoothie/"
+    ]
+  },
+  {
+    "slug": "vanilla-collagen-berry-milk-smoothie",
+    "name": "Vanilla Collagen Berry Milk Smoothie",
+    "type": "smoothie",
+    "description": "Berry smoothie with nonfat milk, vanilla Greek yogurt flavor, collagen, flaxseed, and a date for sweetness.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Nonfat milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Collagen peptides",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unflavored",
+        "category": "protein"
+      },
+      {
+        "name": "Ground flaxseed",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Medjool date",
+        "quantity": 1,
+        "unit": "whole",
+        "notes": "pitted",
+        "category": "sweetener"
+      },
+      {
+        "name": "Vanilla extract",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "pure",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Add the milk, yogurt, collagen peptides, flaxseed, date, and vanilla to the blender.",
+      "Add the frozen berries and blend until creamy, adding a splash of milk if it is too thick."
+    ],
+    "nutrition": {
+      "calories": 355,
+      "proteinG": 35,
+      "carbsG": 47,
+      "fatG": 4,
+      "fiberG": 7,
+      "sugarG": 39,
+      "isEstimate": true
+    },
+    "healthNote": "Milk, yogurt, and collagen peptides total roughly 35 g of protein; milk and yogurt supply the complete proteins.",
+    "tags": [
+      "post-workout",
+      "protein",
+      "recovery",
+      "breakfast"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://simplerecipesbysam.com/glow-up-collagen-smoothie/",
+      "https://adashofmacros.com/berry-protein-smoothie/"
+    ]
+  },
+  {
+    "slug": "mass-builder-peanut-butter-banana-oat-shake",
+    "name": "Mass Builder Peanut Butter Banana Oat Shake",
+    "type": "smoothie",
+    "description": "Big, calorie-dense shake of whole milk, oats, banana, peanut butter, and whey for athletes who struggle to eat enough.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Whole milk",
+        "quantity": 1.5,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "sweetener"
+      }
+    ],
+    "steps": [
+      "Blend the oats and half the milk for 45 seconds until they are fully broken down.",
+      "Add the rest of the milk, banana, peanut butter, whey protein powder, and honey and blend until smooth.",
+      "Drink after training or between meals, not right before a large meal."
+    ],
+    "nutrition": {
+      "calories": 855,
+      "proteinG": 51,
+      "carbsG": 99,
+      "fatG": 33,
+      "fiberG": 9,
+      "sugarG": 54,
+      "isEstimate": true
+    },
+    "healthNote": "About 855 calories and roughly 51 g of protein make this a liquid way to add energy on a training day; dietitians suggest sipping calorie-dense drinks between meals.",
+    "tags": [
+      "muscle-gain",
+      "post-workout",
+      "protein",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/",
+      "https://myhealth.alberta.ca/Alberta/AlbertaDocuments/if-nfs-making-smoothies-with-more-calories-and-protein.pdf"
+    ]
+  },
+  {
+    "slug": "chocolate-almond-butter-whey-gainer",
+    "name": "Chocolate Almond Butter Whey Gainer",
+    "type": "smoothie",
+    "description": "Rich chocolate gainer with whole milk, almond butter, oats, banana, and chocolate whey.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Whole milk",
+        "quantity": 1.25,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Chocolate whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Almond butter",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "smooth",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Unsweetened cocoa powder",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "booster"
+      }
+    ],
+    "steps": [
+      "Add the milk, whey protein powder, almond butter, oats, and cocoa powder to the blender and blend for 30 seconds.",
+      "Add the banana and blend until completely smooth and thick."
+    ],
+    "nutrition": {
+      "calories": 695,
+      "proteinG": 46,
+      "carbsG": 68,
+      "fatG": 32,
+      "fiberG": 11,
+      "sugarG": 32,
+      "isEstimate": true
+    },
+    "healthNote": "Around 700 calories and 46 g of protein from whey, milk, and almond butter, with oats adding fiber and slower-digesting carbohydrate.",
+    "tags": [
+      "muscle-gain",
+      "post-workout",
+      "protein",
+      "recovery"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/",
+      "https://myhealth.alberta.ca/Alberta/AlbertaDocuments/if-nfs-making-smoothies-with-more-calories-and-protein.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    ]
+  },
+  {
+    "slug": "greek-yogurt-berry-oat-gainer-smoothie",
+    "name": "Greek Yogurt Berry Oat Gainer Smoothie",
+    "type": "smoothie",
+    "description": "Whole-food gainer smoothie of whole-milk Greek yogurt, whole milk, berries, banana, oats, and flaxseed.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain whole-milk Greek yogurt",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Whole milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.33,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Ground flaxseed",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Honey",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "sweetener"
+      }
+    ],
+    "steps": [
+      "Blend the milk and oats for 30 seconds, then add the Greek yogurt, flaxseed, and honey.",
+      "Add the berries and banana and blend until creamy."
+    ],
+    "nutrition": {
+      "calories": 760,
+      "proteinG": 37,
+      "carbsG": 102,
+      "fatG": 26,
+      "fiberG": 12,
+      "sugarG": 63,
+      "isEstimate": true
+    },
+    "healthNote": "About 760 calories and 37 g of protein without any powder, from dairy, oats, and fruit.",
+    "tags": [
+      "muscle-gain",
+      "protein",
+      "breakfast",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/",
+      "https://myhealth.alberta.ca/Alberta/AlbertaDocuments/if-nfs-making-smoothies-with-more-calories-and-protein.pdf",
+      "https://www.eatingwell.com/high-protein-smoothie-upgrade-greek-yogurt-11779006"
+    ]
+  },
+  {
+    "slug": "date-almond-butter-greek-yogurt-gainer",
+    "name": "Date Almond Butter Greek Yogurt Gainer",
+    "type": "smoothie",
+    "description": "Caramel-like gainer shake with dates, almond butter, Greek yogurt, and milk.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Whole milk",
+        "quantity": 1.25,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Almond butter",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "smooth",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Medjool date",
+        "quantity": 3,
+        "unit": "whole",
+        "notes": "pitted",
+        "category": "sweetener"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      }
+    ],
+    "steps": [
+      "Soak the dates in the milk for five minutes if they feel firm, then add everything to the blender.",
+      "Blend for a full minute until the dates and oats are completely smooth."
+    ],
+    "nutrition": {
+      "calories": 765,
+      "proteinG": 39,
+      "carbsG": 96,
+      "fatG": 30,
+      "fiberG": 11,
+      "sugarG": 71,
+      "isEstimate": true
+    },
+    "healthNote": "Energy-dense at roughly 765 calories, with around 39 g of protein; dates and oats provide carbohydrate for training days.",
+    "tags": [
+      "muscle-gain",
+      "protein",
+      "post-workout",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein"
+    ],
+    "sources": [
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/"
+    ]
+  },
+  {
+    "slug": "overnight-oats-protein-mass-shake",
+    "name": "Overnight Oats Protein Mass Shake",
+    "type": "smoothie",
+    "description": "Blended banana overnight-oats shake with whey, chia, peanut butter, and whole milk, tailored for a heavy training day.",
+    "prepMinutes": 8,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Rolled oats",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Whole milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      }
+    ],
+    "steps": [
+      "Soak the oats and chia seeds in the milk for five minutes, or overnight in the fridge for a thicker texture.",
+      "Add the whey protein powder, banana, and peanut butter and blend until smooth."
+    ],
+    "nutrition": {
+      "calories": 680,
+      "proteinG": 45,
+      "carbsG": 78,
+      "fatG": 25,
+      "fiberG": 12,
+      "sugarG": 30,
+      "isEstimate": true
+    },
+    "healthNote": "Around 680 calories with roughly 45 g of protein and 12 g of fiber, built for athletes who need a large breakfast in liquid form.",
+    "tags": [
+      "muscle-gain",
+      "meal-replacement",
+      "protein",
+      "breakfast"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/",
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057"
+    ]
+  },
+  {
+    "slug": "vegan-soy-oat-peanut-butter-gainer",
+    "name": "Vegan Soy Oat Peanut Butter Gainer",
+    "type": "smoothie",
+    "description": "High-calorie vegan gainer with soy milk, pea protein, oats, banana, peanut butter, and flaxseed.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1.5,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ground flaxseed",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      }
+    ],
+    "steps": [
+      "Blend the oats and soy milk for 45 seconds to break the oats down.",
+      "Add the pea protein, banana, peanut butter, and flaxseed and blend until smooth."
+    ],
+    "nutrition": {
+      "calories": 720,
+      "proteinG": 48,
+      "carbsG": 73,
+      "fatG": 31,
+      "fiberG": 13,
+      "sugarG": 20,
+      "isEstimate": true
+    },
+    "healthNote": "About 720 calories and 48 g of plant protein from soy, pea protein, oats, and peanut butter.",
+    "tags": [
+      "muscle-gain",
+      "protein",
+      "post-workout",
+      "energy"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://myhealth.alberta.ca/Alberta/AlbertaDocuments/if-nfs-making-smoothies-with-more-calories-and-protein.pdf",
+      "https://thegeriatricdietitian.com/high-calorie-smoothies/",
+      "https://www.eatingwell.com/high-protein-ingredients-to-add-to-smoothie-8786900"
+    ]
+  },
+  {
+    "slug": "lean-green-whey-spinach-smoothie",
+    "name": "Lean Green Whey Spinach Smoothie",
+    "type": "smoothie",
+    "description": "Very light green smoothie of spinach, hemp hearts, water, and vanilla whey for about 190 calories.",
+    "prepMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 2,
+        "unit": "cup",
+        "notes": "packed",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Cold water",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Hemp hearts",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the water, spinach, and ice until the spinach is completely broken down.",
+      "Add the hemp hearts and whey protein powder and blend again until smooth."
+    ],
+    "nutrition": {
+      "calories": 190,
+      "proteinG": 29,
+      "carbsG": 6,
+      "fatG": 6,
+      "fiberG": 2,
+      "sugarG": 2,
+      "isEstimate": true
+    },
+    "healthNote": "Under 200 calories with about 30 g of protein, a lean choice when you are keeping energy intake modest but protein high.",
+    "tags": [
+      "cutting",
+      "protein",
+      "green",
+      "weight-management"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "low-sugar",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://workwell.usc.edu/eatwell-recipes/lean-and-green-smoothie/",
+      "https://betterme.world/articles/fat-burning-smoothie/"
+    ]
+  },
+  {
+    "slug": "low-calorie-berry-greek-whey-green-smoothie",
+    "name": "Low-Calorie Berry Greek Whey Green Smoothie",
+    "type": "smoothie",
+    "description": "Cold green-purple smoothie of spinach, berries, Greek yogurt, almond milk, and whey with a hit of lemon.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "packed",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the almond milk, lemon juice, spinach, yogurt, and whey protein powder to the blender in that order.",
+      "Add the berries and ice and blend on low for 15 seconds, then on high until smooth."
+    ],
+    "nutrition": {
+      "calories": 280,
+      "proteinG": 38,
+      "carbsG": 23,
+      "fatG": 5,
+      "fiberG": 4,
+      "sugarG": 16,
+      "isEstimate": true
+    },
+    "healthNote": "Roughly 280 calories and 38 g of protein from yogurt and whey, with fiber from berries and spinach to keep it filling.",
+    "tags": [
+      "cutting",
+      "protein",
+      "green",
+      "weight-management"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.gofasting.com/recipes/low-calorie-green-protein-smoothie",
+      "https://www.myobesityteam.com/recipes/high-protein-berry-smoothie"
+    ]
+  },
+  {
+    "slug": "cucumber-apple-mint-whey-cooler",
+    "name": "Cucumber Apple Mint Whey Cooler",
+    "type": "smoothie",
+    "description": "Crisp, refreshing green cooler with cucumber, apple, mint, and plain whey served ice-cold.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "peeled if waxed",
+        "category": "vegetable"
+      },
+      {
+        "name": "Apple",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "cored",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Fresh mint leaves",
+        "quantity": 8,
+        "unit": "leaf",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Unflavored whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Cold water",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the cucumber, apple, spinach, mint, and water until liquid.",
+      "Add the whey protein powder and ice and blend again until smooth."
+    ],
+    "nutrition": {
+      "calories": 205,
+      "proteinG": 26,
+      "carbsG": 23,
+      "fatG": 2,
+      "fiberG": 4,
+      "sugarG": 14,
+      "isEstimate": true
+    },
+    "healthNote": "Around 205 calories and 26 g of protein; cucumber and apple make it hydrating without leaning on sweeteners.",
+    "tags": [
+      "cutting",
+      "protein",
+      "hydration",
+      "green"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://workwell.usc.edu/eatwell-recipes/lean-and-green-smoothie/",
+      "https://betterme.world/articles/fat-burning-smoothie/"
+    ]
+  },
+  {
+    "slug": "lean-mango-raspberry-whey-smoothie",
+    "name": "Lean Mango Raspberry Whey Smoothie",
+    "type": "smoothie",
+    "description": "Bright, tart-sweet smoothie of mango, raspberries, almond milk, and vanilla whey.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen raspberries",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla whey protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Pour the almond milk into the blender and add the whey protein powder.",
+      "Add the mango, raspberries, and ice and blend until smooth and slushy."
+    ],
+    "nutrition": {
+      "calories": 265,
+      "proteinG": 27,
+      "carbsG": 31,
+      "fatG": 5,
+      "fiberG": 7,
+      "sugarG": 22,
+      "isEstimate": true
+    },
+    "healthNote": "About 265 calories and 27 g of protein with 7 g of fiber, a fruity option that stays moderate in calories.",
+    "tags": [
+      "cutting",
+      "protein",
+      "post-workout",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://betterme.world/articles/fat-burning-smoothie/",
+      "https://ohsnapmacros.com/cottage-cheese-smoothie/"
+    ]
+  },
+  {
+    "slug": "pineapple-matcha-collagen-green-smoothie",
+    "name": "Pineapple Matcha Collagen Green Smoothie",
+    "type": "smoothie",
+    "description": "Tropical green smoothie with pineapple, spinach, matcha, and collagen, lifted with lime and a little Greek yogurt.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen pineapple chunks",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Collagen peptides",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "unflavored",
+        "category": "protein"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Matcha green tea powder",
+        "quantity": 1,
+        "unit": "tsp",
+        "notes": "",
+        "category": "booster"
+      },
+      {
+        "name": "Fresh lime juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the almond milk, spinach, yogurt, collagen peptides, matcha, and lime juice to the blender.",
+      "Add the pineapple and banana and blend until smooth and vivid green."
+    ],
+    "nutrition": {
+      "calories": 260,
+      "proteinG": 27,
+      "carbsG": 36,
+      "fatG": 3,
+      "fiberG": 4,
+      "sugarG": 21,
+      "isEstimate": true
+    },
+    "healthNote": "Collagen and Greek yogurt total about 27 g of protein at roughly 260 calories; matcha adds a little caffeine.",
+    "tags": [
+      "cutting",
+      "protein",
+      "green",
+      "energy"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://betterme.world/articles/fat-burning-smoothie/",
+      "https://adashofmacros.com/berry-protein-smoothie/"
+    ]
+  },
+  {
+    "slug": "lean-vegan-berry-pea-protein-smoothie",
+    "name": "Lean Vegan Berry Pea Protein Smoothie",
+    "type": "smoothie",
+    "description": "Light vegan berry smoothie built on pea protein, spinach, and chia, with almond milk keeping calories low.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unflavored pea protein powder",
+        "quantity": 1,
+        "unit": "scoop",
+        "notes": "about 30 g",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the almond milk, spinach, and pea protein until smooth.",
+      "Add the berries, chia seeds, and ice and blend until thick and cold."
+    ],
+    "nutrition": {
+      "calories": 285,
+      "proteinG": 28,
+      "carbsG": 26,
+      "fatG": 10,
+      "fiberG": 11,
+      "sugarG": 12,
+      "isEstimate": true
+    },
+    "healthNote": "About 285 calories and 28 g of plant protein with 11 g of fiber, a low-calorie option that still fills you up.",
+    "tags": [
+      "cutting",
+      "protein",
+      "green",
+      "antioxidant"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.myobesityteam.com/recipes/high-protein-berry-smoothie",
+      "https://betterme.world/articles/fat-burning-smoothie/"
+    ]
+  },
+  {
+    "slug": "balanced-berry-oat-greek-chia-meal-smoothie",
+    "name": "Balanced Berry Oat Greek Chia Meal Smoothie",
+    "type": "smoothie",
+    "description": "Meal-sized smoothie with protein, fiber, and fat in balance: berries, banana, oats, chia, and Greek yogurt.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Unsweetened almond milk",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Add the almond milk, Greek yogurt, oats, and chia seeds to the blender and let stand for two minutes.",
+      "Add the berries and banana and blend for 30 seconds until creamy."
+    ],
+    "nutrition": {
+      "calories": 400,
+      "proteinG": 25,
+      "carbsG": 57,
+      "fatG": 10,
+      "fiberG": 12,
+      "sugarG": 25,
+      "isEstimate": true
+    },
+    "healthNote": "Dietitians suggest a meal smoothie holds about 20 g protein, 10 g fat, and 10 g fiber; this one lands near 25 g protein and 12 g fiber.",
+    "tags": [
+      "meal-replacement",
+      "breakfast",
+      "protein",
+      "weight-management"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://thebalancednutritionist.com/high-fiber-smoothie/",
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057",
+      "https://www.uhhospitals.org/blog/articles/2026/03/are-smoothies-always-a-healthy-choice"
+    ]
+  },
+  {
+    "slug": "berry-oat-pistachio-meal-smoothie",
+    "name": "Berry Oat Pistachio Meal Smoothie",
+    "type": "smoothie",
+    "description": "Smoothie-bowl-style breakfast of berries, oats, Greek yogurt, and milk topped with chopped pistachios.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Ground cinnamon",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Unsalted roasted pistachios",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "chopped, for topping",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the milk, yogurt, oats, cinnamon, and ice until smooth.",
+      "Add the berries and blend until thick, then pour into a glass or bowl and top with pistachios."
+    ],
+    "nutrition": {
+      "calories": 405,
+      "proteinG": 26,
+      "carbsG": 56,
+      "fatG": 9,
+      "fiberG": 9,
+      "sugarG": 23,
+      "isEstimate": true
+    },
+    "healthNote": "A balanced breakfast with around 26 g of protein and 9 g of fiber from oats and berries.",
+    "tags": [
+      "meal-replacement",
+      "breakfast",
+      "protein",
+      "heart-health"
+    ],
+    "dietary": [
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://diet.mayoclinic.org/us/motivational-tips/recipe-collections/quick-breakfasts/berry-smoothie-bowl/",
+      "https://www.uhhospitals.org/blog/articles/2026/03/are-smoothies-always-a-healthy-choice",
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057"
+    ]
+  },
+  {
+    "slug": "green-skyr-avocado-pineapple-meal-smoothie",
+    "name": "Green Skyr Avocado Pineapple Meal Smoothie",
+    "type": "smoothie",
+    "description": "Creamy green meal smoothie with skyr, avocado, spinach, pineapple, and chia.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Plain skyr",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Ripe avocado",
+        "quantity": 0.25,
+        "unit": "medium",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "quantity": 2,
+        "unit": "cup",
+        "notes": "",
+        "category": "leafy-green"
+      },
+      {
+        "name": "Frozen pineapple chunks",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Chia seeds",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Cold water",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Blend the water, spinach, and skyr until the leaves disappear.",
+      "Add the avocado, pineapple, and chia seeds and blend until thick and creamy."
+    ],
+    "nutrition": {
+      "calories": 360,
+      "proteinG": 30,
+      "carbsG": 41,
+      "fatG": 10,
+      "fiberG": 10,
+      "sugarG": 24,
+      "isEstimate": true
+    },
+    "healthNote": "Lands close to the 20 g protein, 10 g fat, 10 g fiber target dietitians suggest for a smoothie meant to replace a meal.",
+    "tags": [
+      "meal-replacement",
+      "protein",
+      "green",
+      "digestion"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057",
+      "https://www.uhhospitals.org/blog/articles/2026/03/are-smoothies-always-a-healthy-choice",
+      "https://www.arlafoods.co.uk/recipes/banana-protein-smoothie-with-vanilla-skyr/"
+    ]
+  },
+  {
+    "slug": "peanut-butter-oat-soy-meal-smoothie",
+    "name": "Peanut Butter Oat Soy Meal Smoothie",
+    "type": "smoothie",
+    "description": "Vegan meal smoothie with soy milk, pea protein, oats, banana, peanut butter, and flaxseed.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Unsweetened soy milk",
+        "quantity": 1.25,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Vanilla pea protein powder",
+        "quantity": 0.5,
+        "unit": "scoop",
+        "notes": "about 15 g",
+        "category": "protein"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.33,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Natural peanut butter",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "unsweetened",
+        "category": "healthy-fat"
+      },
+      {
+        "name": "Ground flaxseed",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "healthy-fat"
+      }
+    ],
+    "steps": [
+      "Blend the soy milk, oats, and flaxseed for 40 seconds to soften the oats.",
+      "Add the pea protein, banana, and peanut butter and blend until smooth."
+    ],
+    "nutrition": {
+      "calories": 445,
+      "proteinG": 29,
+      "carbsG": 44,
+      "fatG": 19,
+      "fiberG": 9,
+      "sugarG": 11,
+      "isEstimate": true
+    },
+    "healthNote": "A plant-based meal option with around 29 g of protein and 9 g of fiber to keep you satisfied until your next meal.",
+    "tags": [
+      "meal-replacement",
+      "protein",
+      "breakfast",
+      "energy"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/dietitians-secret-to-satisfying-smoothies-11892057",
+      "https://myhealth.alberta.ca/Alberta/AlbertaDocuments/if-nfs-making-smoothies-with-more-calories-and-protein.pdf"
+    ]
+  },
+  {
+    "slug": "banana-coffee-oat-pre-workout-smoothie",
+    "name": "Banana Coffee Oat Pre-Workout Smoothie",
+    "type": "smoothie",
+    "description": "Easy-to-digest pre-training smoothie of banana, oats, milk, and espresso, with modest fat and fiber so it sits comfortably.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Ripe banana",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Rolled oats",
+        "quantity": 0.25,
+        "unit": "cup",
+        "notes": "certified gluten-free if needed",
+        "category": "grain"
+      },
+      {
+        "name": "Low-fat milk",
+        "quantity": 0.75,
+        "unit": "cup",
+        "notes": "cold",
+        "category": "liquid"
+      },
+      {
+        "name": "Cold brew coffee",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "strong",
+        "category": "liquid"
+      },
+      {
+        "name": "Pure maple syrup",
+        "quantity": 1,
+        "unit": "tsp",
+        "notes": "",
+        "category": "sweetener"
+      }
+    ],
+    "steps": [
+      "Blend the oats, milk, and coffee for 30 seconds until the oats break down.",
+      "Add the banana and maple syrup and blend until smooth, then drink 45 to 60 minutes before training."
+    ],
+    "nutrition": {
+      "calories": 280,
+      "proteinG": 10,
+      "carbsG": 54,
+      "fatG": 4,
+      "fiberG": 5,
+      "sugarG": 27,
+      "isEstimate": true
+    },
+    "healthNote": "Carbohydrate-led at about 54 g with around 10 g of protein and little fat, which is easier on the stomach before exercise; the coffee adds a modest amount of caffeine.",
+    "tags": [
+      "pre-workout",
+      "energy",
+      "breakfast"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free"
+    ],
+    "sources": [
+      "https://www.cantoo.org.au/blog/banana-and-coffee-pre-training-smoothie",
+      "https://www.liveeatlearn.com/wake-me-up-coffee-smoothie/",
+      "https://www.health.com/what-to-eat-before-a-workout-11788176"
+    ]
+  },
+  {
+    "slug": "citrus-mango-greek-pre-workout-smoothie",
+    "name": "Citrus Mango Greek Pre-Workout Smoothie",
+    "type": "smoothie",
+    "description": "Light, juicy smoothie of mango, orange juice, and Greek yogurt for fast carbs and a little protein before training.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Frozen mango chunks",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "100% orange juice",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Plain nonfat Greek yogurt",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Pour the orange juice into the blender and add the Greek yogurt.",
+      "Add the mango, banana, and ice and blend until smooth, then drink about an hour before your session."
+    ],
+    "nutrition": {
+      "calories": 280,
+      "proteinG": 15,
+      "carbsG": 56,
+      "fatG": 2,
+      "fiberG": 5,
+      "sugarG": 44,
+      "isEstimate": true
+    },
+    "healthNote": "Low in fat and fiber with about 56 g of carbohydrate and 15 g of protein, a practical pre-training drink for longer or harder sessions.",
+    "tags": [
+      "pre-workout",
+      "energy",
+      "fruit"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/high-protein-orange-mango-smoothie-11713716",
+      "https://www.health.com/what-to-eat-before-a-workout-11788176",
+      "https://www.foodnetwork.com/healthyeats/fitness-and-wellness/should-you-eat-before-a-morning-workout"
+    ]
+  },
+  {
+    "slug": "beet-berry-skyr-pre-workout-smoothie",
+    "name": "Beet Berry Skyr Pre-Workout Smoothie",
+    "type": "smoothie",
+    "description": "Deep magenta smoothie of cooked beet, berries, banana, and skyr that adds dietary nitrate before endurance work.",
+    "prepMinutes": 5,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Cooked red beet",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "peeled and cooled",
+        "category": "vegetable"
+      },
+      {
+        "name": "Frozen mixed berries",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Frozen banana",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Plain skyr",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "protein"
+      },
+      {
+        "name": "Unsweetened oat milk",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "chilled",
+        "category": "liquid"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Add the oat milk, skyr, and lemon juice to the blender and mix.",
+      "Add the beet, berries, and banana and blend until smooth, then drink 2 to 3 hours before long efforts or 60 minutes before short ones."
+    ],
+    "nutrition": {
+      "calories": 285,
+      "proteinG": 17,
+      "carbsG": 53,
+      "fatG": 2,
+      "fiberG": 9,
+      "sugarG": 34,
+      "isEstimate": true
+    },
+    "healthNote": "Beetroot is a rich source of dietary nitrate, which is why athletes use it before endurance exercise; skyr keeps protein near 17 g.",
+    "tags": [
+      "pre-workout",
+      "energy",
+      "antioxidant"
+    ],
+    "dietary": [
+      "gluten-free",
+      "nut-free",
+      "high-protein",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "https://www.healthline.com/health/food-nutrition/beet-juice-recipe",
+      "https://www.arlafoods.co.uk/recipes/high-protein-breakfast-smoothie-with-skyr-and-berries/"
+    ]
+  },
+  {
+    "slug": "beet-citrus-pre-workout-juice",
+    "name": "Beet and Citrus Pre-Workout Juice",
+    "type": "juice",
+    "description": "Sweet-earthy juice of beet, orange, and pink grapefruit with a bright citrus finish; a carbohydrate and nitrate drink, not a protein source.",
+    "prepMinutes": 10,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Raw red beet",
+        "quantity": 2,
+        "unit": "medium",
+        "notes": "scrubbed",
+        "category": "vegetable"
+      },
+      {
+        "name": "Orange",
+        "quantity": 2,
+        "unit": "medium",
+        "notes": "peeled",
+        "category": "fruit"
+      },
+      {
+        "name": "Pink grapefruit",
+        "quantity": 0.5,
+        "unit": "medium",
+        "notes": "peeled",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh ginger",
+        "quantity": 2,
+        "unit": "cm",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Juice the beets, oranges, grapefruit, and ginger and stir in the lemon juice.",
+      "Pour over ice and drink 2 to 3 hours before endurance training, pairing it with a protein-rich snack if you want protein."
+    ],
+    "nutrition": {
+      "calories": 135,
+      "proteinG": 3,
+      "carbsG": 33,
+      "fatG": 0,
+      "fiberG": 2,
+      "sugarG": 25,
+      "isEstimate": true
+    },
+    "healthNote": "Beet juice supplies dietary nitrate, which research links with better endurance performance in recreational exercisers; this juice is low in protein, so pair it with yogurt or a snack with protein.",
+    "tags": [
+      "pre-workout",
+      "energy",
+      "antioxidant",
+      "seasonal"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "https://www.healthline.com/health/food-nutrition/beet-juice-recipe",
+      "https://www.eatingwell.com/recipe/252665/ginger-beet-juice/"
+    ]
+  },
+  {
+    "slug": "tart-cherry-lemon-recovery-juice-spritz",
+    "name": "Tart Cherry Lemon Recovery Spritz",
+    "type": "juice",
+    "description": "Tart cherry juice with lemon and sparkling water, a low-protein drink to sip after hard training.",
+    "prepMinutes": 3,
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "100% tart cherry juice",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "unsweetened",
+        "category": "liquid"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Sparkling water",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Ice cubes",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      }
+    ],
+    "steps": [
+      "Fill a tall glass with ice and pour in the tart cherry juice and lemon juice.",
+      "Top with sparkling water, stir gently, and pair with a protein snack or shake because this drink contains almost no protein."
+    ],
+    "nutrition": {
+      "calories": 125,
+      "proteinG": 1,
+      "carbsG": 31,
+      "fatG": 0,
+      "fiberG": 0,
+      "sugarG": 26,
+      "isEstimate": true
+    },
+    "healthNote": "Research on tart cherry juice looks at drinking it for several days around hard training, and it contains almost no protein, so combine it with a protein-rich meal or shake.",
+    "tags": [
+      "recovery",
+      "post-workout",
+      "anti-inflammatory",
+      "antioxidant"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9306613/",
+      "https://www.eatingwell.com/recipe/281015/tart-cherry-superfood-shots/",
+      "https://www.mdpi.com/2075-4663/13/8/269"
+    ]
+  },
+  {
+    "slug": "ginger-turmeric-carrot-orange-recovery-shots",
+    "name": "Ginger Turmeric Carrot Orange Shots",
+    "type": "juice",
+    "description": "Spicy, golden juice shots from carrot, orange, fresh ginger, and turmeric with a pinch of black pepper.",
+    "prepMinutes": 10,
+    "servings": 6,
+    "ingredients": [
+      {
+        "name": "Carrot",
+        "quantity": 6,
+        "unit": "medium",
+        "notes": "scrubbed",
+        "category": "vegetable"
+      },
+      {
+        "name": "Orange",
+        "quantity": 2,
+        "unit": "medium",
+        "notes": "peeled",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh ginger",
+        "quantity": 4,
+        "unit": "cm",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Fresh turmeric root",
+        "quantity": 3,
+        "unit": "cm",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Black pepper",
+        "quantity": 1,
+        "unit": "pinch",
+        "notes": "",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Juice the carrots, oranges, ginger, and turmeric and stir in the lemon juice and black pepper.",
+      "Pour into small glasses, serve cold, and pair with a protein-rich meal because each shot has very little protein."
+    ],
+    "nutrition": {
+      "calories": 51,
+      "proteinG": 1,
+      "carbsG": 12,
+      "fatG": 0,
+      "fiberG": 1,
+      "sugarG": 7,
+      "isEstimate": true
+    },
+    "healthNote": "Ginger and turmeric add warming flavor and plant compounds to a carrot-orange base; each shot contains very little protein, so serve it alongside a protein-rich meal.",
+    "tags": [
+      "recovery",
+      "anti-inflammatory",
+      "immunity",
+      "post-workout"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "low-sugar",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/recipe/279336/ginger-turmeric-carrot-shots/",
+      "https://www.eatingwell.com/pineapple-ginger-turmeric-shots-11731872",
+      "https://www.eatingwell.com/recipe/252664/carrot-orange-juice/"
+    ]
+  },
+  {
+    "slug": "cucumber-celery-lime-electrolyte-juice",
+    "name": "Cucumber Celery Lime Electrolyte Juice",
+    "type": "juice",
+    "description": "Savory, hydrating green juice with cucumber, celery, apple, lime, and a pinch of sea salt to drink after sweaty sessions.",
+    "prepMinutes": 8,
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": 2,
+        "unit": "medium",
+        "notes": "",
+        "category": "vegetable"
+      },
+      {
+        "name": "Celery stalks",
+        "quantity": 4,
+        "unit": "large",
+        "notes": "",
+        "category": "vegetable"
+      },
+      {
+        "name": "Apple",
+        "quantity": 1,
+        "unit": "medium",
+        "notes": "cored",
+        "category": "fruit"
+      },
+      {
+        "name": "Fresh lime juice",
+        "quantity": 2,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      },
+      {
+        "name": "Sea salt",
+        "quantity": 1,
+        "unit": "pinch",
+        "notes": "",
+        "category": "booster"
+      }
+    ],
+    "steps": [
+      "Juice the cucumbers, celery, and apple, then stir in the lime juice and sea salt.",
+      "Serve over ice and have it with a protein snack, as this juice is low in protein."
+    ],
+    "nutrition": {
+      "calories": 100,
+      "proteinG": 2,
+      "carbsG": 25,
+      "fatG": 1,
+      "fiberG": 2,
+      "sugarG": 15,
+      "isEstimate": true
+    },
+    "healthNote": "High in water with natural potassium and a little sodium from the pinch of salt, this juice helps replace fluids after training but is low in protein.",
+    "tags": [
+      "post-workout",
+      "hydration",
+      "green",
+      "recovery"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.loveandlemons.com/cucumber-apple-green-gazpacho/",
+      "https://www.eatingwell.com/recipe/252667/tomato-vegetable-juice/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    ]
+  },
+  {
+    "slug": "pomegranate-orange-ginger-pre-workout-shots",
+    "name": "Pomegranate Orange Ginger Pre-Workout Shots",
+    "type": "juice",
+    "description": "Tangy, bright shots of pomegranate and orange juice with fresh ginger for a small carbohydrate boost before training.",
+    "prepMinutes": 5,
+    "servings": 4,
+    "ingredients": [
+      {
+        "name": "100% pomegranate juice",
+        "quantity": 1,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "100% orange juice",
+        "quantity": 0.5,
+        "unit": "cup",
+        "notes": "",
+        "category": "liquid"
+      },
+      {
+        "name": "Fresh ginger",
+        "quantity": 2,
+        "unit": "cm",
+        "notes": "grated",
+        "category": "spice-herb"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "quantity": 1,
+        "unit": "tbsp",
+        "notes": "",
+        "category": "fruit"
+      }
+    ],
+    "steps": [
+      "Grate the ginger, stir it into the pomegranate and orange juices, and let stand for five minutes.",
+      "Strain into shot glasses, chill, and drink about 45 minutes before training alongside a snack with protein, as the shots are low in protein."
+    ],
+    "nutrition": {
+      "calories": 50,
+      "proteinG": 0,
+      "carbsG": 12,
+      "fatG": 0,
+      "fiberG": 0,
+      "sugarG": 11,
+      "isEstimate": true
+    },
+    "healthNote": "Roughly 12 g of fast carbohydrate per shot with very little protein or fat, so it fits a light pre-training top-up.",
+    "tags": [
+      "pre-workout",
+      "energy",
+      "antioxidant",
+      "seasonal"
+    ],
+    "dietary": [
+      "vegan",
+      "dairy-free",
+      "gluten-free",
+      "nut-free",
+      "no-added-sugar"
+    ],
+    "sources": [
+      "https://www.eatingwell.com/recipe/281015/tart-cherry-superfood-shots/",
+      "https://www.eatingwell.com/pineapple-ginger-turmeric-shots-11731872",
+      "https://www.health.com/what-to-eat-before-a-workout-11788176"
+    ]
   }
 ]

@@ -82,7 +82,18 @@ const ALLOWED_TAGS = new Set([
   'seasonal',
   'skin',
   'weight-management',
+  'muscle-gain',
+  'recovery',
+  'meal-replacement',
+  'cutting',
 ]);
+
+// Fitness goal tags carry measurable expectations, checked against nutrition below.
+const FITNESS_RULES = {
+  'muscle-gain': { minCalories: 400, minProteinG: 25 },
+  cutting: { maxCalories: 300, minProteinG: 20 },
+  'meal-replacement': { minCalories: 300, maxCalories: 750, minProteinG: 20, minFiberG: 5 },
+};
 
 const MEDICAL_CLAIM_REGEX =
   /\b(cure|cures|cured|treat|treats|treated|prevent|prevents|prevented|heal|heals|healed|diagnose|remedy|prescription|miracle|cancer|diabetes|disease|illness|lower blood pressure|lowers blood pressure|lower cholesterol|lowers cholesterol)\b/i;
@@ -90,7 +101,7 @@ const MEDICAL_CLAIM_REGEX =
 const KEBAB_CASE_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const DAIRY_REGEX =
-  /\b(greek yogurt|plain yogurt|whole-milk yogurt|low-fat.*yogurt|nonfat.*yogurt|kefir|cow'?s milk|whole milk|skim milk|low-fat milk|nonfat dry milk|cottage cheese|whey|casein|collagen)\b/i;
+  /\b(greek yogurt|plain yogurt|whole-milk yogurt|low-fat.*yogurt|nonfat.*yogurt|kefir|skyr|cow'?s milk|whole milk|skim milk|low-fat milk|nonfat milk|nonfat dry milk|cottage cheese|whey|casein|collagen)\b/i;
 
 const PLANT_DAIRY_EXCEPTIONS =
   /\b(coconut|soy|almond|oat|cashew|plant-based|dairy-free)\b/i;
@@ -124,8 +135,8 @@ function main() {
     fail(['recipes.json root must be a JSON array']);
   }
 
-  if (recipes.length < 100) {
-    errors.push(`Expected at least 100 recipes, found ${recipes.length}`);
+  if (recipes.length < 150) {
+    errors.push(`Expected at least 150 recipes, found ${recipes.length}`);
   }
 
   const seenSlugs = new Set();
@@ -291,6 +302,31 @@ function main() {
         } else {
           tagSet.add(t);
           tagCounts[t] = (tagCounts[t] || 0) + 1;
+        }
+      }
+
+      if (n && typeof n === 'object') {
+        for (const [tag, rule] of Object.entries(FITNESS_RULES)) {
+          if (!tagSet.has(tag)) continue;
+          if (rule.minCalories !== undefined && n.calories < rule.minCalories) {
+            errors.push(`${label} tagged ${tag} needs at least ${rule.minCalories} kcal (got ${n.calories})`);
+          }
+          if (rule.maxCalories !== undefined && n.calories > rule.maxCalories) {
+            errors.push(`${label} tagged ${tag} needs at most ${rule.maxCalories} kcal (got ${n.calories})`);
+          }
+          if (rule.minProteinG !== undefined && n.proteinG < rule.minProteinG) {
+            errors.push(`${label} tagged ${tag} needs at least ${rule.minProteinG} g protein (got ${n.proteinG})`);
+          }
+          if (rule.minFiberG !== undefined && n.fiberG < rule.minFiberG) {
+            errors.push(`${label} tagged ${tag} needs at least ${rule.minFiberG} g fiber (got ${n.fiberG})`);
+          }
+        }
+        if (
+          tagSet.has('recovery') &&
+          n.proteinG < 15 &&
+          !/protein/i.test(r.healthNote || '')
+        ) {
+          errors.push(`${label} low-protein recovery recipe must say so in its healthNote`);
         }
       }
     }

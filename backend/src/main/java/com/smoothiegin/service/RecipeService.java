@@ -49,7 +49,7 @@ public class RecipeService {
     }
 
     public PageResponse<RecipeSummaryDto> search(RecipeSearchCriteria criteria) {
-        PageRequest pageable = PageRequest.of(criteria.page() - 1, criteria.size(), criteria.sort().toSort());
+        PageRequest pageable = PageRequest.of(criteria.page() - 1, criteria.size());
         Page<Recipe> page = recipeRepository.findAll(RecipeSpecifications.matching(criteria), pageable);
         List<RecipeSummaryDto> items = page.getContent().stream().map(RecipeService::toSummary).toList();
         return new PageResponse<>(items, criteria.page(), criteria.size(), page.getTotalElements(), page.getTotalPages());

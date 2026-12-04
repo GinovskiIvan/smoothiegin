@@ -20,6 +20,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -76,13 +77,14 @@ abstract class RecipeApiTestBase {
     }
 
     @Test
-    void listsEverythingNewestFirstByDefault() throws Exception {
+    void listsEverythingMostProteinFirstByDefault() throws Exception {
         list("").andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalItems").value(6))
                 .andExpect(jsonPath("$.page").value(1))
                 .andExpect(jsonPath("$.size").value(12))
                 .andExpect(jsonPath("$.totalPages").value(1))
-                .andExpect(jsonPath("$.items[*].slug", contains(ALMOND, MANGO, BERRY, PEANUT, CITRUS, GREEN)));
+                .andExpect(jsonPath("$.items[*].slug", contains(PEANUT, ALMOND, BERRY, GREEN, MANGO, CITRUS)))
+                .andExpect(jsonPath("$.items[*].proteinG", contains(35.0, 8.0, 7.0, 3.0, 3.0, 2.0)));
     }
 
     @Test
@@ -169,12 +171,65 @@ abstract class RecipeApiTestBase {
     }
 
     @Test
-    void sortsByPrepTimeCaloriesAndName() throws Exception {
-        expectOrder("sort=prepTime", GREEN, PEANUT, BERRY, CITRUS, MANGO, ALMOND);
+    void sortsByProteinHighestFirstWithCalorieTieBreak() throws Exception {
+        // Green start and mango turmeric both have 3 g protein; fewer calories wins.
+        expectOrder("sort=protein", PEANUT, ALMOND, BERRY, GREEN, MANGO, CITRUS);
+        expectOrder("sort=protein&type=juice", GREEN, CITRUS);
+        expectOrder("sort=protein-asc", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
+        expectOrder("sort=PROTEIN_ASC", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
+    }
+
+    @Test
+    void sortsByCalories() throws Exception {
         expectOrder("sort=calories", GREEN, CITRUS, MANGO, BERRY, ALMOND, PEANUT);
+        expectOrder("sort=calories-desc", PEANUT, ALMOND, BERRY, MANGO, CITRUS, GREEN);
+    }
+
+    @Test
+    void sortsByPrepTimeNewestAndName() throws Exception {
+        // Peanut and green start both take 5 minutes; more protein wins.
+        expectOrder("sort=prep-time", PEANUT, GREEN, BERRY, CITRUS, MANGO, ALMOND);
+        expectOrder("sort=prepTime", PEANUT, GREEN, BERRY, CITRUS, MANGO, ALMOND);
+        expectOrder("sort=prep_time&type=smoothie", PEANUT, BERRY, MANGO, ALMOND);
         expectOrder("sort=name", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
         expectOrder("sort=newest", ALMOND, MANGO, BERRY, PEANUT, CITRUS, GREEN);
-        expectOrder("sort=prep-time&type=smoothie", PEANUT, BERRY, MANGO, ALMOND);
+    }
+
+    @Test
+    void blankSortFallsBackToTheDefault() throws Exception {
+        expectOrder("sort=", PEANUT, ALMOND, BERRY, GREEN, MANGO, CITRUS);
+    }
+
+    @Test
+    void breaksFullTiesByNameThenId() throws Exception {
+        jdbc.update("UPDATE recipe_nutrition SET protein_g = 10, calories = 200");
+        expectOrder("sort=protein", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
+        expectOrder("sort=calories", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
+        expectOrder("sort=protein-asc", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
+    }
+
+    @Test
+    void recipesWithoutNutritionSortLast() throws Exception {
+        jdbc.update("DELETE FROM recipe_nutrition WHERE recipe_id = (SELECT id FROM recipes WHERE slug = ?)", PEANUT);
+        jdbc.update("UPDATE recipe_nutrition SET protein_g = NULL WHERE recipe_id = (SELECT id FROM recipes WHERE slug = ?)", ALMOND);
+
+        expectOrder("sort=protein", BERRY, GREEN, MANGO, CITRUS, ALMOND, PEANUT);
+        expectOrder("sort=protein-asc", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
+        expectOrder("sort=calories", GREEN, CITRUS, MANGO, BERRY, ALMOND, PEANUT);
+        expectOrder("sort=calories-desc", ALMOND, BERRY, MANGO, CITRUS, GREEN, PEANUT);
+        list("sort=protein").andExpect(jsonPath("$.items[5].calories").value(nullValue()))
+                .andExpect(jsonPath("$.items[5].proteinG").value(nullValue()));
+    }
+
+    @Test
+    void sortKeepsPagesConsistentWithFilters() throws Exception {
+        list("sort=protein&size=4&page=2").andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].slug", contains(MANGO, CITRUS)))
+                .andExpect(jsonPath("$.totalItems").value(6));
+        list("sort=protein&type=smoothie&size=3&page=1").andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].slug", contains(PEANUT, ALMOND, BERRY)))
+                .andExpect(jsonPath("$.totalItems").value(4))
+                .andExpect(jsonPath("$.totalPages").value(2));
     }
 
     @Test
@@ -199,7 +254,7 @@ abstract class RecipeApiTestBase {
         list("type=tea").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("type must be one of: juice, smoothie, all"));
         list("sort=popular").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail", containsString("newest, prepTime, calories, name")));
+                .andExpect(jsonPath("$.detail", containsString("protein, protein-asc, calories, calories-desc, prep-time, newest, name")));
         list("page=0").andExpect(status().isBadRequest());
         list("size=500").andExpect(status().isBadRequest());
         list("maxPrepMinutes=0").andExpect(status().isBadRequest());

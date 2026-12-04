@@ -33,7 +33,7 @@ public record RecipeSearchCriteria(
         tags = tags == null ? List.of() : List.copyOf(tags);
         include = include == null ? List.of() : List.copyOf(include);
         exclude = exclude == null ? List.of() : List.copyOf(exclude);
-        sort = sort == null ? RecipeSort.NEWEST : sort;
+        sort = sort == null ? RecipeSort.DEFAULT : sort;
     }
 
     public static RecipeSearchCriteria all() {

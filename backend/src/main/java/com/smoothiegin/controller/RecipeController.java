@@ -101,7 +101,7 @@ public class RecipeController {
 
     private static RecipeSort parseSort(String sort) {
         if (sort == null || sort.isBlank()) {
-            return RecipeSort.NEWEST;
+            return RecipeSort.DEFAULT;
         }
         return RecipeSort.fromCode(sort)
                 .orElseThrow(() -> badRequest("sort must be one of: " + RecipeSort.allowedValues()));

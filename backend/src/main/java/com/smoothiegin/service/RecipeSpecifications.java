@@ -66,6 +66,11 @@ final class RecipeSpecifications {
                 predicates.add(cb.not(hasIngredient(root, query, cb, term)));
             }
 
+            // The count query runs through the same specification and must not be ordered.
+            if (!Long.class.equals(query.getResultType()) && !long.class.equals(query.getResultType())) {
+                query.orderBy(c.sort().orders(root, cb));
+            }
+
             return cb.and(predicates.toArray(Predicate[]::new));
         };
     }

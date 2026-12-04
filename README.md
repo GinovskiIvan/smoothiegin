@@ -134,8 +134,24 @@ commas (`dietary=vegan,nut-free`):
 | `exclude` | `yogurt` | No listed ingredient may be present |
 | `maxPrepMinutes` | `10` | Prep time ≤ value |
 | `minCalories`, `maxCalories` | `150`, `300` | Calories per serving, inclusive |
-| `sort` | `newest` (default), `prepTime`, `calories`, `name` | |
+| `sort` | `protein` (default), `protein-asc`, `calories`, `calories-desc`, `prep-time`, `newest`, `name` | Order of the list, see below. Unknown values return `400` |
 | `page`, `size` | `1`, `12` | 1-based page; size 1–60 |
+
+Sort orders (every one is deterministic, ties fall through to the next key and end with name and id):
+
+| `sort` | Order |
+|--------|-------|
+| `protein` (default) | Most protein first, then fewest calories, then name |
+| `protein-asc` | Least protein first, then fewest calories, then name |
+| `calories` | Fewest calories first, then most protein, then name |
+| `calories-desc` | Most calories first, then most protein, then name |
+| `prep-time` | Shortest prep first, then most protein, then name |
+| `newest` | Most recently added first |
+| `name` | A to Z |
+
+Recipes with no nutrition data (or no protein figure) sort after the rest for the nutrition orders.
+Without a `sort` parameter the list is ordered by protein, highest first. `sort` is case-insensitive
+and ignores hyphens and underscores, so the former `prepTime` still works.
 
 Invalid values return `400` with a [problem detail](https://www.rfc-editor.org/rfc/rfc9457) body.
 CORS is enabled for `http://localhost:4200`.
@@ -159,10 +175,12 @@ curl "localhost:8080/api/recipes?type=smoothie&dietary=vegan&goal=energy&exclude
 
 On desktop the filters sit in a bar across the top: search, an All/Juices/Smoothies switch,
 Dietary and Health goal dropdowns with checkboxes, and a "More filters" popover (ingredients,
-prep time, calories, sort). On phones the bar is a search row plus a "Filters" button that opens a
-full-screen sheet. Active filters show as removable chips under the bar. Cards are three per row
-on desktop, two on tablet and one on phones. When nothing matches, the page lists your active
-filters and how many recipes removing each one would bring back.
+prep time, calories). A "Sort by" select sits in the bar and defaults to "Most protein"; it is kept in
+the URL as `sort` only when it differs from the default, and "Clear all" resets it without counting it
+as a filter. On phones the bar is a search row plus a "Filters" button that opens a full-screen sheet
+with the sort select, type, dietary, goals and the rest. Active filters show as removable chips
+under the bar. Cards are three per row on desktop, two on tablet and one on phones. When nothing
+matches, the page lists your active filters and how many recipes removing each one would bring back.
 
 ---
 

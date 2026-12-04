@@ -1,7 +1,14 @@
 import { RecipeType } from '../models/recipe';
 
 export type TypeFilter = RecipeType | 'all';
-export type RecipeSort = 'newest' | 'prepTime' | 'calories' | 'name';
+export type RecipeSort =
+  | 'protein'
+  | 'protein-asc'
+  | 'calories'
+  | 'calories-desc'
+  | 'prep-time'
+  | 'newest'
+  | 'name';
 
 /**
  * Everything the recipe list can be filtered and sorted by. It lives in the URL; the query
@@ -40,16 +47,22 @@ export const DEFAULT_QUERY: RecipeQuery = {
   maxPrepMinutes: null,
   minCalories: null,
   maxCalories: null,
-  sort: 'newest',
+  sort: 'protein',
   page: 1,
 };
 
 export const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'prepTime', label: 'Quickest' },
+  { value: 'protein', label: 'Most protein' },
+  { value: 'protein-asc', label: 'Least protein' },
   { value: 'calories', label: 'Fewest calories' },
-  { value: 'name', label: 'Name (A–Z)' },
+  { value: 'calories-desc', label: 'Most calories' },
+  { value: 'prep-time', label: 'Shortest prep' },
+  { value: 'newest', label: 'Newest' },
+  { value: 'name', label: 'A to Z' },
 ];
+
+/** Sort names from older links. */
+const LEGACY_SORTS: Record<string, RecipeSort> = { prepTime: 'prep-time' };
 
 export const PREP_OPTIONS = [5, 10, 15, 30];
 
@@ -99,7 +112,7 @@ export function parseQuery(params: ParamSource): RecipeQuery {
     maxPrepMinutes: parseCount(params.get('maxPrepMinutes'), 1),
     minCalories,
     maxCalories,
-    sort: SORT_OPTIONS.some((o) => o.value === sort) ? (sort as RecipeSort) : 'newest',
+    sort: parseSort(sort),
     page: parseCount(params.get('page'), 1) ?? 1,
   };
 }
@@ -163,7 +176,7 @@ export function addIngredient(
   });
 }
 
-/** Number of active filters, not counting search text, sort or page. */
+/** Number of active filters, not counting search text, sort or page. The sort is a view, not a filter. */
 export function countActiveFilters(query: RecipeQuery): number {
   return (
     (query.type === 'all' ? 0 : 1) +
@@ -264,6 +277,16 @@ export function toSlug(value: string): string {
 
 export function normalizeIngredient(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function parseSort(raw: string | null): RecipeSort {
+  if (raw === null) {
+    return DEFAULT_QUERY.sort;
+  }
+  if (raw in LEGACY_SORTS) {
+    return LEGACY_SORTS[raw];
+  }
+  return SORT_OPTIONS.find((o) => o.value === raw)?.value ?? DEFAULT_QUERY.sort;
 }
 
 function parseList(raw: string | null, normalize: (v: string) => string): string[] {

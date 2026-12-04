@@ -2,13 +2,7 @@ import { RecipeType } from '../models/recipe';
 
 export type TypeFilter = RecipeType | 'all';
 export type RecipeSort =
-  | 'protein'
-  | 'protein-asc'
-  | 'calories'
-  | 'calories-desc'
-  | 'prep-time'
-  | 'newest'
-  | 'name';
+  'protein' | 'protein-asc' | 'calories' | 'calories-desc' | 'prep-time' | 'newest' | 'name';
 
 /**
  * Everything the recipe list can be filtered and sorted by. It lives in the URL; the query

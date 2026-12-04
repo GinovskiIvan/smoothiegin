@@ -4,11 +4,13 @@
 
 > **Gin** is the brand name. There is no alcohol branding.
 
-This is **v0**: a local monorepo with an Angular frontend and a Spring Boot + PostgreSQL API.
+A local monorepo with an Angular frontend and a Spring Boot + PostgreSQL API.
 
 In scope today:
 
-1. Healthy **juice and smoothie recipes** (12 seeded recipes, search + filter, detail pages) — **frontend only, no backend needed**
+1. **Juice and smoothie recipes**: 104 recipes in Postgres, with search, filters (type, dietary
+   flags, health goals, include/exclude ingredients, prep time, calories), sorting, pagination and
+   detail pages
 2. 1000-pound club explainer + live calculator
 
 Placeholder nav only (not built yet): webshop, workout videos, recipe-book shop.
@@ -17,45 +19,153 @@ Repo target: [ginovskiivan/smoothiegin](https://github.com/ginovskiivan/smoothie
 
 ---
 
-## Quick start (recipes site only)
+## Prerequisites
 
-Needs only Node.js 22+ and npm — no Docker, Java, or database.
+| Tool | Version | Needed for |
+|------|---------|------------|
+| **Node.js** | **22.22.3 or newer** within 22.x, 24.15.0+ within 24.x, or 26+ (Angular 22's supported ranges; Node 23 and 25 do not work) | frontend |
+| npm | 10+ (ships with Node) | frontend |
+| **Java** | 21 | backend (Maven comes via `./mvnw`) |
+| Docker + Docker Compose | any recent | PostgreSQL (optional: see the H2 option) |
+
+Check with `node -v`, `java -version`, `docker compose version`.
+
+---
+
+## Quick start
+
+Three terminals, from the repo root.
+
+**1. Database** (PostgreSQL 16 on port 5432):
+
+```bash
+docker compose up -d
+docker compose ps        # wait until "healthy"
+```
+
+**2. API** (port 8080). Flyway creates the schema, then the app imports `data/recipes.json`:
+
+```bash
+cd backend
+./mvnw spring-boot:run
+```
+
+Look for `Imported recipe dataset ... 104 created` in the log. Later starts print `Skipping ...
+unchanged` until `data/recipes.json` changes.
+
+**3. Frontend** (port 4200, proxies `/api` to 8080):
 
 ```bash
 cd frontend
 npm install
-npm start          # http://localhost:4200
+npm start
 ```
 
-Other frontend commands:
+Open [http://localhost:4200/recipes](http://localhost:4200/recipes).
+
+### No Docker? Use the H2 profile
+
+Swap step 1 and 2 for an in-memory database that runs the same migrations and import:
 
 ```bash
-npm test           # unit tests (Vitest via ng test)
-npm run build      # production build into frontend/dist/ (also a build check)
+cd backend
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
 
-The recipes live in `frontend/src/app/data/recipes.ts` (name, type, description, main
-ingredients, prep time, ingredients with quantities, steps, per-serving nutrition, health
-note). Add a recipe by appending an object there; the list, search, filters and detail page
-pick it up automatically. Filters are stored in the URL (`/recipes?q=ginger&type=juice`).
-
-> The Spring Boot API and Postgres below still exist from the earlier skeleton, but the
-> recipe pages no longer call them. They are only needed if you want to work on the backend.
+Data is re-imported on every start. The H2 console is at
+[http://localhost:8080/h2-console](http://localhost:8080/h2-console) (JDBC URL
+`jdbc:h2:mem:smoothiegin`, user `sa`, empty password).
 
 ---
 
-## Prerequisites
+## Tests and builds
 
-- **Docker** + Docker Compose (PostgreSQL 16)
-- **Node.js** 22+ (and npm)
-- **Java 21**
-- **Maven 3.9+** (or use the included `./mvnw` wrapper in `backend/`)
+```bash
+cd backend && ./mvnw test        # API filters on H2 (+ Postgres, see below), importer, dataset validation
+cd frontend && npm test          # filter/URL logic, formatting, recipes page (Vitest)
+cd frontend && npm run build     # production build into frontend/dist/
+node data/validate.mjs           # dataset author checks (see data/README.md)
+```
+
+The API filter suite also runs on real PostgreSQL, through Testcontainers when Docker is
+available. Without Docker those tests are skipped. To run them against an existing server instead,
+point them at a **throwaway** database; it gets migrated and its recipes are deleted:
+
+```bash
+SMOOTHIEGIN_TEST_POSTGRES_URL=jdbc:postgresql://localhost:5432/smoothiegin_test ./mvnw test
+# optional: SMOOTHIEGIN_TEST_POSTGRES_USER / SMOOTHIEGIN_TEST_POSTGRES_PASSWORD (default smoothiegin)
+```
 
 ---
 
-## Database (PostgreSQL)
+## Recipe data
 
-Dev defaults (local only — do not use in production):
+- `data/recipes.json` is the content source (format: `data/README.md`). Edit it and restart the
+  backend; the startup sync re-imports when the file's checksum changes. Recipes are upserted by
+  slug.
+- Schema, ER diagram and design notes: [`docs/database.md`](docs/database.md).
+- A file with any validation error is rejected as a whole, with every problem listed by path, and
+  the backend refuses to start. Fix the file and restart.
+- To import another file once: see "Loading data" in `docs/database.md`.
+
+---
+
+## API
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/health` | `{"status":"ok","brand":"SmoothieGin"}` |
+| `GET` | `/api/recipes` | Paged, filtered recipe summaries (below) |
+| `GET` | `/api/recipes/{slug}` | Full recipe: ingredients, steps, nutrition, tags, sources (`404` if unknown) |
+| `GET` | `/api/tags?kind=` | Tags with recipe counts; `kind` = `dietary`, `health_goal` or `general` |
+| `GET` | `/api/ingredients` | Ingredients in use, most used first (for autocomplete) |
+
+`GET /api/recipes` query parameters. Lists accept repeats (`dietary=vegan&dietary=nut-free`) or
+commas (`dietary=vegan,nut-free`):
+
+| Parameter | Example | Meaning |
+|-----------|---------|---------|
+| `q` | `ginger turmeric` | Every word must appear in the name, description, an ingredient or a tag |
+| `type` | `juice`, `smoothie`, `all` | Drink type |
+| `dietary` | `vegan,nut-free` | All must match: `vegan`, `dairy-free`, `gluten-free`, `nut-free`, `low-sugar`, `no-added-sugar`, `high-protein` |
+| `goal` | `energy,immunity` | Any may match: `energy`, `immunity`, `digestion`, `skin`, `heart-health`, `hydration`, `anti-inflammatory`, `pre-workout`, `post-workout`, `weight-management` |
+| `tag` | `breakfast` | All must match: `green`, `fruit`, `antioxidant`, `protein`, `breakfast`, `seasonal` |
+| `include` | `banana,spinach` | Every ingredient must be present (case-insensitive name match) |
+| `exclude` | `yogurt` | No listed ingredient may be present |
+| `maxPrepMinutes` | `10` | Prep time ≤ value |
+| `minCalories`, `maxCalories` | `150`, `300` | Calories per serving, inclusive |
+| `sort` | `newest` (default), `prepTime`, `calories`, `name` | |
+| `page`, `size` | `1`, `12` | 1-based page; size 1–60 |
+
+Invalid values return `400` with a [problem detail](https://www.rfc-editor.org/rfc/rfc9457) body.
+CORS is enabled for `http://localhost:4200`.
+
+```bash
+curl "localhost:8080/api/recipes?type=smoothie&dietary=vegan&goal=energy&exclude=banana&sort=calories"
+```
+
+---
+
+## Frontend routes
+
+| Route | Page |
+|-------|------|
+| `/` | Home — brand + pillars |
+| `/recipes` | Recipe list. All filter state is in the URL, e.g. `/recipes?dietary=vegan&goal=energy&maxPrepMinutes=5&sort=calories` |
+| `/recipes/:slug` | Recipe detail (ingredients, steps, nutrition, tags, sources) |
+| `/thousand` | 1000-lb club guide + calculator |
+| `/shop` | Coming soon |
+| `/videos` | Coming soon |
+
+On phones the filters open in a sheet from the "Filters" button. When nothing matches, the page
+lists your active filters and how many recipes removing each one would bring back.
+
+---
+
+## Database settings
+
+Dev defaults (local only; do not use in production). Override them with `.env` (copy
+`.env.example`) or environment variables.
 
 | Setting  | Value        |
 |----------|--------------|
@@ -65,87 +175,8 @@ Dev defaults (local only — do not use in production):
 | Password | `smoothiegin`|
 | Database | `smoothiegin`|
 
-```bash
-# from repo root
-docker compose up -d
-
-# wait until healthy
-docker compose ps
-# or: docker inspect --format='{{.State.Health.Status}}' smoothiegin-db
-```
-
-Copy `.env.example` to `.env` if you want to override datasource vars locally (`.env` is gitignored).
-
-Schema and seed data are applied automatically by **Flyway** on Spring Boot startup (`V1__create_recipes.sql`, `V2__seed_recipes.sql`).
-
----
-
-## Run the backend
-
-```bash
-# ensure Postgres is up and healthy first
-cd backend
-./mvnw spring-boot:run
-# or: mvn spring-boot:run
-```
-
-- Default port: **8080**
-- Health: [http://localhost:8080/api/health](http://localhost:8080/api/health)
-- Recipes: [http://localhost:8080/api/recipes](http://localhost:8080/api/recipes)
-
-Datasource (defaults in `backend/src/main/resources/application.yml`):
-
-```
-jdbc:postgresql://localhost:5432/smoothiegin
-username / password: smoothiegin / smoothiegin
-```
-
----
-
-## Run the frontend (details)
-
-```bash
-cd frontend
-npm install
-npm start
-# equivalent: npx ng serve --proxy-config proxy.conf.json
-```
-
-- Default port: **4200** → [http://localhost:4200](http://localhost:4200)
-- Dev proxy: `/api` → `http://localhost:8080` (not used by the recipe pages)
-
-Typical local flow:
-
-```bash
-docker compose up -d          # Postgres on :5432
-cd backend && ./mvnw spring-boot:run   # API on :8080 (Flyway migrates + seeds)
-cd frontend && npm start      # UI on :4200
-```
-
----
-
-## v0 API endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/health` | `{"status":"ok","brand":"SmoothieGin"}` |
-| `GET` | `/api/recipes` | List of smoothie recipes (from Postgres) |
-| `GET` | `/api/recipes/{id}` | Single recipe (`404` if missing) |
-
-CORS is enabled for `http://localhost:4200`.
-
----
-
-## v0 frontend routes
-
-| Route | Page |
-|-------|------|
-| `/` | Home — brand + pillars |
-| `/recipes` | Recipe list with search + juice/smoothie filter (`?q=`, `?type=`) |
-| `/recipes/:slug` | Recipe detail (ingredients, steps, nutrition, health note) |
-| `/thousand` | 1000-lb club guide + calculator |
-| `/shop` | Coming soon |
-| `/videos` | Coming soon |
+If you ran the earlier v0 skeleton, its old migrations conflict with the new schema (Flyway reports
+a checksum mismatch). Reset once with `docker compose down -v && docker compose up -d`.
 
 ---
 
@@ -154,28 +185,18 @@ CORS is enabled for `http://localhost:4200`.
 ```
 smoothiegin/
   docker-compose.yml   Postgres 16 (service: db)
-  .env.example         POSTGRES_* + Spring datasource docs
-  backend/             Spring Boot 3.x, Java 21, JPA, Flyway, Maven
-  frontend/            Angular (standalone), SCSS
+  .env.example         POSTGRES_* + Spring datasource + dataset overrides
+  data/                recipes.json (content), README.md (format), validate.mjs
+  docs/database.md     schema, ER diagram, design decisions
+  backend/             Spring Boot 3.3, Java 21, JPA, Flyway, Maven
+  frontend/            Angular 22 (standalone, zoneless), SCSS, Vitest
   README.md
 ```
 
 ---
 
-## Next (after v0)
+## Next
 
 - Webshop
 - Workout videos
 - Recipe-book shop
-
----
-
-## Zip / fresh clone notes
-
-If you received `smoothiegin-v0-postgres.zip`, extract it, then:
-
-1. `docker compose up -d` and wait for healthy
-2. `./mvnw spring-boot:run` in `backend/`
-3. `npm install` + `npm start` in `frontend/`
-
-`node_modules`, `target/`, `.angular/`, and `dist/` are not packaged.

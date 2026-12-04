@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Page, RecipeSummary, TagOption } from '../../models/recipe';
 import { Recipes } from './recipes';
@@ -31,6 +31,14 @@ const RECIPE: RecipeSummary = {
   mainIngredients: ['Raw beetroots', 'Red apples'],
   tags: [{ slug: 'vegan', label: 'Vegan', kind: 'dietary' }],
 };
+
+function trigger(el: HTMLElement, label: string): HTMLButtonElement {
+  const found = [...el.querySelectorAll<HTMLButtonElement>('.trigger')].find((b) =>
+    b.textContent?.trim().startsWith(label),
+  );
+  if (!found) throw new Error(`No dropdown "${label}"`);
+  return found;
+}
 
 describe('Recipes page', () => {
   let http: HttpTestingController;
@@ -89,16 +97,85 @@ describe('Recipes page', () => {
     ]);
   });
 
-  it('hides tag options no recipe uses', async () => {
+  it('lists dietary and goal options as checkboxes in dropdowns and hides unused ones', async () => {
     const harness = await open('/recipes');
     http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
     await settle(harness);
+    const el: HTMLElement = harness.routeNativeElement!;
 
-    const labels = [
-      ...harness.routeNativeElement!.querySelectorAll('app-recipe-filters .chip'),
-    ].map((c) => c.textContent?.trim());
-    expect(labels).toContain('Energy 27');
-    expect(labels.some((l) => l?.startsWith('Sleep'))).toBe(false);
+    expect(el.querySelector('aside')).toBeNull();
+    expect(el.querySelectorAll('.bar .segmented button')).toHaveLength(3);
+    expect(el.querySelector('.checks')).toBeNull();
+
+    trigger(el, 'Health goal').click();
+    await settle(harness);
+    const rows = [...el.querySelectorAll('.panel .check')].map((c) => [
+      c.querySelector('.label')?.textContent?.trim(),
+      c.querySelector('.count')?.textContent?.trim(),
+    ]);
+    expect(rows).toEqual([['Energy', '27']]);
+    expect(el.querySelector('.panel input[type="checkbox"]')).not.toBeNull();
+  });
+
+  it('puts a ticked dropdown option in the URL and re-queries the API', async () => {
+    const harness = await open('/recipes');
+    http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+    await settle(harness);
+    const el: HTMLElement = harness.routeNativeElement!;
+
+    trigger(el, 'Dietary').click();
+    await settle(harness);
+    (el.querySelector('.panel input[type="checkbox"]') as HTMLInputElement).click();
+    await settle(harness);
+
+    const req = http.expectOne((r) => r.url === '/api/recipes');
+    expect(req.request.params.get('dietary')).toBe('vegan');
+    req.flush(page([RECIPE]));
+    await settle(harness);
+
+    expect(TestBed.inject(Router).url).toBe('/recipes?dietary=vegan');
+    expect(trigger(el, 'Dietary').querySelector('.badge')?.textContent).toBe('1');
+    expect([...el.querySelectorAll('.active .chip')].map((c) => c.textContent?.trim())).toEqual([
+      'Remove filter Vegan',
+    ]);
+  });
+
+  it('switches the type with the segmented control', async () => {
+    const harness = await open('/recipes');
+    http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+    await settle(harness);
+    const el: HTMLElement = harness.routeNativeElement!;
+
+    const juices = [...el.querySelectorAll<HTMLButtonElement>('.segmented button')].find(
+      (b) => b.textContent?.trim() === 'Juices',
+    )!;
+    juices.click();
+    await settle(harness);
+
+    const req = http.expectOne((r) => r.url === '/api/recipes');
+    expect(req.request.params.get('type')).toBe('juice');
+    req.flush(page([RECIPE]));
+    await settle(harness);
+    expect(juices.getAttribute('aria-pressed')).toBe('true');
+    expect(TestBed.inject(Router).url).toBe('/recipes?type=juice');
+  });
+
+  it('keeps sort, prep time and calories behind "More filters"', async () => {
+    const harness = await open('/recipes?sort=name&maxPrepMinutes=5');
+    http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+    await settle(harness);
+    const el: HTMLElement = harness.routeNativeElement!;
+
+    expect(trigger(el, 'More filters').querySelector('.badge')?.textContent).toBe('2');
+    trigger(el, 'More filters').click();
+    await settle(harness);
+    const panel = el.querySelector('.panel')!;
+    expect(panel.querySelector('#include-ingredient')).not.toBeNull();
+    expect(panel.querySelector('#exclude-ingredient')).not.toBeNull();
+    const pressed = [...panel.querySelectorAll('[aria-pressed="true"]')].map((b) =>
+      b.textContent?.trim(),
+    );
+    expect(pressed).toEqual(['≤ 5 min', 'Name (A–Z)']);
   });
 
   it('suggests which filter to remove when nothing matches', async () => {

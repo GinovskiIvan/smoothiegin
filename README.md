@@ -157,8 +157,12 @@ curl "localhost:8080/api/recipes?type=smoothie&dietary=vegan&goal=energy&exclude
 | `/shop` | Coming soon |
 | `/videos` | Coming soon |
 
-On phones the filters open in a sheet from the "Filters" button. When nothing matches, the page
-lists your active filters and how many recipes removing each one would bring back.
+On desktop the filters sit in a bar across the top: search, an All/Juices/Smoothies switch,
+Dietary and Health goal dropdowns with checkboxes, and a "More filters" popover (ingredients,
+prep time, calories, sort). On phones the bar is a search row plus a "Filters" button that opens a
+full-screen sheet. Active filters show as removable chips under the bar. Cards are three per row
+on desktop, two on tablet and one on phones. When nothing matches, the page lists your active
+filters and how many recipes removing each one would bring back.
 
 ---
 

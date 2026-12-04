@@ -22,10 +22,7 @@ import {
   DEFAULT_QUERY,
   FilterChip,
   RecipeQuery,
-  RecipeSort,
-  SORT_OPTIONS,
   activeFilterChips,
-  countActiveFilters,
   hasAnyFilter,
   parseQuery,
   toQueryParams,
@@ -51,14 +48,12 @@ const MAX_SUGGESTIONS = 8;
   imports: [RecipeCard, RecipeFilters],
   templateUrl: './recipes.html',
   styleUrl: './recipes.scss',
-  host: { '(document:keydown.escape)': 'filtersOpen.set(false)' },
 })
 export class Recipes {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(RecipeApi);
 
-  readonly sortOptions = SORT_OPTIONS;
   readonly skeletons = Array.from({ length: 6 }, (_, i) => i);
 
   /** Filter state lives in the URL so every view is shareable and survives reloads. */
@@ -69,7 +64,6 @@ export class Recipes {
     equal: (a, b) => JSON.stringify(a) === JSON.stringify(b),
   });
 
-  readonly filtersOpen = signal(false);
   readonly searchText = signal(this.query().q);
   private readonly search$ = new Subject<string>();
   private readonly retry = signal(0);
@@ -85,7 +79,6 @@ export class Recipes {
   );
 
   readonly chips = computed(() => activeFilterChips(this.query(), this.tagLabels()));
-  readonly activeCount = computed(() => countActiveFilters(this.query()));
   readonly filtered = computed(() => hasAnyFilter(this.query()));
 
   /** Keeps the previous page on screen while the next one loads. */
@@ -150,10 +143,6 @@ export class Recipes {
 
   change(change: Partial<RecipeQuery>): void {
     this.apply(withChange(this.query(), change));
-  }
-
-  setSort(sort: string): void {
-    this.change({ sort: sort as RecipeSort });
   }
 
   goToPage(page: number): void {

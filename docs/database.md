@@ -209,5 +209,6 @@ H2 to check that every filter option returns results (in `DatasetSeedTest`).
   importer) would read better on the detail page.
 - **Card art.** Optional `emoji` and `accent` per recipe are supported if the editors want control
   over the derived visuals.
-- **Ingredient category drift.** "Hemp hearts" is `protein` in one recipe and `healthy-fat` in
-  another. The importer keeps the first category it sees and warns.
+- **Ingredient category drift.** The dataset validator now rejects an ingredient name that has
+  different categories in different recipes. The importer enforces the same rule softly: it keeps
+  the first category it sees and logs a warning.

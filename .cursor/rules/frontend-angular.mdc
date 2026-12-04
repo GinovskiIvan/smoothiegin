@@ -1,0 +1,26 @@
+---
+description: Angular frontend standards for SmoothieGin (components, signals, services, styling).
+globs: frontend/src/**/*.ts,frontend/src/**/*.html,frontend/src/**/*.scss
+alwaysApply: false
+---
+
+# Angular frontend
+
+- Standalone components only. One folder per routed page in `pages/`, reusable pieces in
+  `components/`, HTTP in `services/*-api.ts`, pure logic in `services/*.ts`, API types in `models/`.
+- Each component uses `templateUrl` and `styleUrl`; no inline templates beyond trivial ones.
+- Use `inject()`, `input()`/`input.required()`, `signal`, `computed`, `toSignal`. Prefer signals over
+  getters and mutable fields in new code (`pages/thousand` is older and may be left as is).
+- Control flow with `@if`, `@for` (always `track`), `@switch`. No `*ngIf`/`*ngFor`.
+- State that defines what the user sees on `/recipes` belongs in the URL query params
+  (`services/recipe-query.ts`); keep that module pure and unit tested.
+- HTTP: only through an injectable API service with typed responses; handle loading, error and
+  empty states in the page (see `recipes` and `recipe-detail`). 404 gets its own state.
+- Keep API types in `models/recipe.ts` identical to the backend DTO records. Change both together.
+- Styling: SCSS, tokens from `src/styles.scss` (`--lime`, `--bg`, `--text-muted`, ...). No hard-coded
+  colours that duplicate a token. Respect component style budgets (4 kB warn, 8 kB error).
+- Accessibility: semantic elements, labelled controls, visible focus, `aria-pressed`/`aria-expanded`
+  on toggles, never colour as the only signal.
+- Formatting: Prettier (`frontend/.prettierrc`, single quotes, width 100) and `.editorconfig`. Run
+  `npx prettier --write <changed files>`; do not reformat files you are not changing.
+- Verify with `npm test` and `npm run build` in `frontend/`.

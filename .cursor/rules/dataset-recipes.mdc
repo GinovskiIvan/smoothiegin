@@ -1,0 +1,27 @@
+---
+description: Rules for editing data/recipes.json and data/validate.mjs. Always validate.
+globs: data/**
+alwaysApply: false
+---
+
+# Recipe dataset
+
+- `data/recipes.json` is the content source of truth; format and controlled vocabularies are in
+  `data/README.md`. Read it before editing.
+- After **every** edit run `node data/validate.mjs` from the repo root; it must print
+  `Validation PASSED!`. Also run `cd backend && ./mvnw test` (parser and seed tests re-check the file).
+- Unique kebab-case `slug` and unique `name`. Do not change an existing `slug` (it is the URL and
+  the import upsert key); changing it creates a new recipe.
+- Use only the controlled `tags`, `dietary`, ingredient `unit` and `category` values. An ingredient
+  name must always have the same `category` in every recipe.
+- Dietary flags must be true for the ingredients and numbers (vegan implies dairy-free,
+  `low-sugar` needs `sugarG <= 10`, `high-protein` needs `proteinG >= 15`, `no-added-sugar` means
+  no `sweetener` ingredient, `nut-free` excludes nut milks and butters).
+- Nutrition is a per-serving estimate: `isEstimate: true`, macros consistent with calories
+  (Atwater), `sugarG` and `fiberG` not above `carbsG`.
+- `healthNote`: general nutrient context only, no medical, diagnostic or disease claims.
+- Original wording for descriptions and steps; `sources` are `https://` URLs.
+- New recipes are appended (file order drives `sort=newest`). Removing a recipe from the file does
+  not remove it from an existing database.
+- If you change the schema of the dataset, update `validate.mjs`, `data/README.md`, the Java parser
+  (`RecipeDatasetParser`) and their tests together.

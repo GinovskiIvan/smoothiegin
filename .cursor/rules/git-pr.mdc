@@ -1,0 +1,20 @@
+---
+description: Git branching, commit and pull request conventions.
+alwaysApply: true
+---
+
+# Git and PRs
+
+- Never push to `master`. Branch from an up-to-date `master`: `git fetch origin master`.
+  Branch names are lowercase kebab-case, `<prefix>/<topic>` (cloud agents use `cursor/<topic>-<suffix>`).
+- Commits: small, imperative subject under about 72 chars ("Add favorites service"), body says why
+  when not obvious. No generated noise, no `node_modules`, `target/`, `dist/`, `.env`.
+- One story or concern per PR, against `master`. Title states the outcome; body has: summary,
+  story link, how it was verified (commands and results), screenshots for UI changes, and any
+  follow-ups.
+- Before opening: run the checks from the definition of done in `AGENTS.md` for the areas touched.
+- Do not force-push over someone else's commits, rewrite merged history, or resolve conflicts in
+  Flyway migrations by editing applied files; renumber your own unmerged migration instead.
+- Keep docs in the same PR as the behaviour: `README.md`, `docs/`, story status.
+- Redesign work is in a separate open PR: avoid touching `styles.scss` tokens and global layout
+  to limit conflicts.

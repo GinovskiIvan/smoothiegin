@@ -98,6 +98,14 @@ SMOOTHIEGIN_TEST_POSTGRES_URL=jdbc:postgresql://localhost:5432/smoothiegin_test 
 
 ---
 
+## Contributing and AI agents
+
+Conventions, commands and the definition of done are in [`AGENTS.md`](AGENTS.md). Product and design
+docs (PRD, architecture, epics, stories, role personas, workflow) are in [`docs/`](docs/);
+Cursor rules and project skills are in `.cursor/`.
+
+---
+
 ## Recipe data
 
 - `data/recipes.json` is the content source (format: `data/README.md`). Edit it and restart the

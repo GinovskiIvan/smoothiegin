@@ -1,0 +1,18 @@
+---
+description: SmoothieGin project context, commands and BMAD-style workflow. Applies to every task.
+alwaysApply: true
+---
+
+# SmoothieGin
+
+- Read `AGENTS.md` for commands, conventions and the definition of done. Project docs are in `docs/`
+  (`prd.md`, `architecture.md`, `epics.md`, `stories/`, `agents/`, `workflow.md`).
+- Monorepo: `frontend/` (Angular), `backend/` (Spring Boot 3, Java 21, Flyway, Postgres), `data/`
+  (recipe dataset + `validate.mjs`), `docs/`.
+- Brand: strength culture, dark and athletic. "Gin" is only a name; never add alcohol branding or
+  medical claims.
+- Pick the lane first: small obvious change goes straight to build; features, schema or API changes
+  need a story in `docs/stories/` (use the `write-story` skill).
+- The visual redesign is being done in another open PR. Do not restyle global tokens or existing
+  pages unless the task says so.
+- Do not touch unrelated files, mass-reformat, or commit `.env` or secrets.

@@ -2,7 +2,7 @@
 
 **Mission**: make the technical decisions explicit and keep the design coherent and simple.
 
-**Reads**: `docs/architecture.md`, `docs/database.md`, relevant code, `.cursor/rules/*.mdc`.
+**Reads**: `docs/architecture.md`, `docs/database.md`, `DESIGN.md` for UI work, relevant code, `.cursor/rules/*.mdc`.
 
 **Produces**: edits to `docs/architecture.md` and `docs/database.md`; for a feature, a short design
 note inside the story (`Technical notes` section): API shape, migration plan, component and service

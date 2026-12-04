@@ -2,8 +2,8 @@
 
 Owner: PM role. Each epic is sliced into stories under [`stories/`](stories/) using
 [`stories/_template.md`](stories/_template.md) when it is picked up. Story ids are `<epic>.<n>`.
-Order of picking is in [`prd.md`](prd.md#7-roadmap). The visual redesign is handled in a separate
-open PR and is intentionally not an epic here.
+Order of picking is in [`prd.md`](prd.md#7-roadmap). Visual design is owned by `DESIGN.md` (Calm
+Berry, open PR #5) and is intentionally not an epic here.
 
 ## Done
 
@@ -12,6 +12,14 @@ open PR and is intentionally not an epic here.
 | E0.1 Recipe site v0 | List, search, detail pages, 1000-lb page | PR #1 |
 | E0.2 Recipe dataset | 104 recipes plus `validate.mjs` | PR #2 |
 | E0.3 Recipes in Postgres | Normalized schema, importer, filter API, URL-driven filter UI | PR #3 |
+
+## In open PRs (done when merged)
+
+| Epic | Summary | PR |
+|------|---------|----|
+| E0.4 Calm Berry redesign | Design system, `DESIGN.md`, quiet protein/calorie badges, whole-card links | [#5](https://github.com/GinovskiIvan/smoothiegin/pull/5) |
+| E0.5 Fitness recipes | 51 protein recipes (155 total), goals `muscle-gain`, `recovery`, `meal-replacement`, `cutting`, Flyway V4, validator fitness rules | [#7](https://github.com/GinovskiIvan/smoothiegin/pull/7) |
+| Stories 3.3 and 3.4 (Epic 3) | Protein-first sorting: UI select and API `sort` parameter | [#8](https://github.com/GinovskiIvan/smoothiegin/pull/8) |
 
 ## Backlog
 
@@ -38,9 +46,9 @@ Goal: a lifter can save recipes and come back to them. Decision needed: browser-
 
 Goal: WCAG 2.2 AA on recipes and detail pages.
 
-- 4.1 Audit with axe/Lighthouse and record findings in `docs/`.
+- 4.1 Re-audit with axe/Lighthouse after the redesign lands (`DESIGN.md` records an initial axe pass) and record findings in `docs/`.
 - 4.2 Keyboard and focus: filter bar, mobile filter sheet (focus trap, Escape, return focus), skip link.
-- 4.3 Contrast check of lime-on-dark tokens, visible focus states, `prefers-reduced-motion`.
+- 4.3 Verify contrast, focus rings and `prefers-reduced-motion` for any new component against the `DESIGN.md` tokens (the base palette already meets AA).
 - 4.4 Live regions for result counts and loading, labelled form controls.
 
 ### Epic 2: Shopping list (M)
@@ -57,14 +65,18 @@ Goal: use the nutrition data beyond a single number.
 
 - 3.1 Macro breakdown visual on detail page (protein, carbs, fat per serving, labelled as estimate).
 - 3.2 Compare two recipes side by side.
-- 3.3 Protein-per-calorie sort and "high protein" quick filter on the list.
-- 3.4 API: expose `proteinG`/`sugarG` sort keys if 3.3 needs them (needs a backend story with tests).
+- 3.3 **Done in open PR #8.** Protein-first list: "Sort by" select in the filter bar, default "Most
+  protein", sort kept in the URL only when not the default.
+- 3.4 **Done in open PR #8.** API `sort` parameter: `protein` (default), `protein-asc`, `calories`,
+  `calories-desc`, `prep-time`, `newest`, `name`, deterministic with nulls last.
+- 3.5 Optional follow-up: protein-per-calorie ordering and a "high protein" quick filter chip.
 
 ### Epic 6: Data quality and tooling (M)
 
 - 6.1 Canonical ingredient field in dataset (see `docs/database.md` open questions), with a
   migration if needed.
 - 6.2 `addedAt` per recipe so "newest" is meaningful.
+- 6.5 Fitness data follow-ups: more `cutting` and `recovery` recipes, a per-tag report from `validate.mjs`.
 - 6.3 Importer option to report or remove recipes missing from the file.
 - 6.4 OpenAPI document and generated TypeScript types.
 

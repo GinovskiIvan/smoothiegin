@@ -35,6 +35,11 @@ Spring Boot 3.3, Java 21, Maven wrapper, packages under `com.smoothiegin`:
 
 Key decisions:
 
+- Sorting (open PR #8): `RecipeSort` builds `ORDER BY` through the JPA Criteria API. Codes:
+  `protein` (default), `protein-asc`, `calories`, `calories-desc`, `prep-time`, `newest`, `name`.
+  Every order is total (ties end in lower(name) and id) and nulls sort last via an explicit
+  `CASE`, not `NULLS LAST`, so H2 and PostgreSQL agree. On `master` the sorts are `newest`
+  (default), `prepTime`, `calories`, `name`.
 - Schema is owned by Flyway; Hibernate only validates (`ddl-auto: validate`).
 - Migrations are portable SQL so the `h2` profile runs the same ones.
 - `open-in-view: false`; load what a DTO needs inside the service.
@@ -65,8 +70,16 @@ Key decisions:
 - Logic that can be pure lives in `services/*.ts` and is unit tested without TestBed.
 - Dev server proxies `/api` to `localhost:8080` (`proxy.conf.json`); the API base comes from
   `src/environments/environment.ts`.
-- Design tokens (dark background, `--lime` accent, Oswald display font) are CSS variables in
-  `src/styles.scss`. The redesign in the other open PR may change them; read them from there rather than copying values.
+- Design: Calm Berry, specified in `DESIGN.md` at the repo root (arrives with open PR #5). Tokens
+  are CSS variables in `src/styles.scss` (`--canvas`, `--surface`, `--ink`, `--berry`, `--sage-*`,
+  radius and shadow tokens); fonts are Manrope (display) and Inter (body). Components use tokens
+  only, never raw hex. Recipe cards use a single stretched link (`.stretched`) for the whole card.
+  `recipe-format.ts` holds the macro helpers (`formatGrams`, `proteinMeter`, `macroSplit`).
+- Sorting: `RecipeSort` in `recipe-query.ts` mirrors the backend codes; `protein` is the default and
+  is omitted from the URL (open PR #8). The sort select is part of the filter bar.
+
+Reference tags: dietary flags and health goals are seeded by migrations (V2; the four fitness
+goals by V4 in open PR #7). Recipe content comes only from the dataset.
 
 ## 4. Data flow: adding or changing a recipe
 
@@ -83,7 +96,7 @@ Key decisions:
 | Local run | `docker compose up -d`, `./mvnw spring-boot:run`, `npm start` | |
 | No Docker | `-Dspring-boot.run.profiles=h2` | |
 | Config | `application.yml` with env overrides (`.env.example`) | Production profile and secrets handling undefined |
-| CI | None | Epic 5 |
+| CI | None | Epic 5 (story 5.1 is ready) |
 | Deployment | None | Not planned in v1 |
 | Observability | Spring defaults, `/api/health` | Actuator and structured logs if deployed |
 

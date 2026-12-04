@@ -9,9 +9,26 @@ alwaysApply: false
 - `data/recipes.json` is the content source of truth; format and controlled vocabularies are in
   `data/README.md`. Read it before editing.
 - After **every** edit run `node data/validate.mjs` from the repo root; it must print
-  `Validation PASSED!`. Also run `cd backend && ./mvnw test` (parser and seed tests re-check the file).
+  `Validation PASSED!` (it also requires at least 100 recipes on master, 150 once #7 lands). Also run
+  `cd backend && ./mvnw test` (parser and seed tests re-check the file).
 - Unique kebab-case `slug` and unique `name`. Do not change an existing `slug` (it is the URL and
   the import upsert key); changing it creates a new recipe.
+- Fitness positioning: the collection is protein-first. Target state (open PR #7) is 155 recipes
+  (104 on master); the README, `data/README.md` and `docs/` quote the counts, so update them when
+  you add recipes. The `/recipes` list sorts by protein, so a wrong `proteinG` visibly misplaces a recipe.
+- Fitness tags carry per-serving rules enforced by `validate.mjs` (open PR #7; check your copy of
+  the file before relying on them):
+
+  | Tag | Rule |
+  |-----|------|
+  | `muscle-gain` | `>= 400` kcal and `>= 25` g protein |
+  | `cutting` | `<= 300` kcal and `>= 20` g protein |
+  | `meal-replacement` | `300-750` kcal, `>= 20` g protein, `>= 5` g fibre |
+  | `recovery` | if protein is under 15 g, `healthNote` must mention protein (say it is low) |
+
+  `post-workout`, `pre-workout` and `protein` stay free-form. Juices and shots for training are
+  lower in protein by design and are not tagged `high-protein` (`>= 15` g).
+- `dietary` detection treats `skyr` and `nonfat milk` as dairy, so those recipes cannot be `vegan` or `dairy-free`.
 - Use only the controlled `tags`, `dietary`, ingredient `unit` and `category` values. An ingredient
   name must always have the same `category` in every recipe.
 - Dietary flags must be true for the ingredients and numbers (vegan implies dairy-free,
@@ -23,5 +40,7 @@ alwaysApply: false
 - Original wording for descriptions and steps; `sources` are `https://` URLs.
 - New recipes are appended (file order drives `sort=newest`). Removing a recipe from the file does
   not remove it from an existing database.
+- A new `tags` value also needs a Flyway migration and an updated `DatasetSeedTest` (see the
+  migration rule); the importer would otherwise create it as an unseeded tag with a warning.
 - If you change the schema of the dataset, update `validate.mjs`, `data/README.md`, the Java parser
   (`RecipeDatasetParser`) and their tests together.

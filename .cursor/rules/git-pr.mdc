@@ -16,5 +16,6 @@ alwaysApply: true
 - Do not force-push over someone else's commits, rewrite merged history, or resolve conflicts in
   Flyway migrations by editing applied files; renumber your own unmerged migration instead.
 - Keep docs in the same PR as the behaviour: `README.md`, `docs/`, story status.
-- Redesign work is in a separate open PR: avoid touching `styles.scss` tokens and global layout
-  to limit conflicts.
+- Several PRs may be open at once (#5 design, #7 dataset, #8 sorting). Keep your diff to your
+  story, fetch `origin/master` before you start, and rebase before opening. Two PRs that add a
+  Flyway version or edit `data/recipes.json` end-to-end conflict: renumber or rebase your own.

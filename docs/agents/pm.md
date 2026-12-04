@@ -19,4 +19,5 @@ Keeps backend, frontend and data work in separate stories unless they cannot shi
 - [ ] Each story has a user-visible outcome and 3 to 8 acceptance criteria.
 - [ ] Out-of-scope items are listed so the dev does not drift.
 - [ ] Dependencies and ordering are explicit.
-- [ ] No overlap with the visual redesign being done in the other open PR.
+- [ ] UI stories name the `DESIGN.md` components and tokens they use (no new colours or card patterns without a `DESIGN.md` change).
+- [ ] Recipe-facing stories keep protein and calories visible (fitness positioning).

@@ -6,16 +6,24 @@ reference.
 
 ## What this is
 
-SmoothieGin pairs kitchen fuel with strength culture: dark, athletic, high-energy juice and
-smoothie recipes plus a 1000-lb club explainer and calculator. "Gin" is only the brand name; there
-is no alcohol branding. Product details: [`docs/prd.md`](docs/prd.md). Design: [`docs/architecture.md`](docs/architecture.md).
+SmoothieGin pairs kitchen fuel with strength culture: protein-forward juices and smoothies for
+training and recovery (protein and calories always in view), plus a 1000-lb club explainer and
+calculator. The look is calm and light ("Berry", see `DESIGN.md`). "Gin" is only the brand name;
+there is no alcohol branding. Product: [`docs/prd.md`](docs/prd.md). Architecture:
+[`docs/architecture.md`](docs/architecture.md).
+
+**In-flight PRs.** Some of the state below lands through open PRs: #5 (Berry redesign, adds
+`DESIGN.md`), #7 (51 fitness recipes, 155 total, goals `muscle-gain`/`recovery`/`meal-replacement`/`cutting`,
+Flyway V4, stricter validator) and #8 (protein-first `sort` parameter and sort select; built on top of #5).
+This file describes the target state after they merge. Check `git log origin/master` and
+`ls backend/src/main/resources/db/migration` before relying on a number or file that one of them adds.
 
 | Area | Path | Stack |
 |------|------|-------|
 | Frontend | `frontend/` | Angular 22 (standalone components, signals), SCSS, Vitest, Prettier |
 | Backend | `backend/` | Spring Boot 3.3, Java 21, JPA (Hibernate `ddl-auto: validate`), Flyway, Maven wrapper |
 | Database | `docker-compose.yml` | PostgreSQL 16 (H2 profile for no-Docker dev) |
-| Dataset | `data/` | `recipes.json` (104 recipes, content source of truth) + `validate.mjs` |
+| Dataset | `data/` | `recipes.json` (content source of truth: 104 recipes on master, 155 with PR #7) + `validate.mjs` |
 | Docs | `docs/` | PRD, architecture, epics, stories, role personas, database design |
 
 Package root: `com.smoothiegin` (`controller`, `service`, `repository`, `model`, `dto`, `importer`,
@@ -54,14 +62,21 @@ cd frontend && npx prettier --check <files you changed>   # a few legacy files a
   `V<n>__*.sql`. Keep SQL portable between PostgreSQL and H2 (PostgreSQL mode).
 - **Dataset**: `data/recipes.json` follows `data/README.md`; run `node data/validate.mjs` after every
   change. Wording is original and makes no medical claims.
-- **Design language**: dark theme, lime accent (`--lime`), Oswald display font. Tokens are in
-  `frontend/src/styles.scss`; do not invent new colours inline.
+- **Design language**: "Calm Berry" in `DESIGN.md` (repo root, from PR #5): warm off-white canvas,
+  one bubble-berry accent `#b0386b`, sage as a quiet supporting tone, Manrope (display) and Inter
+  (body). Use the CSS tokens in `frontend/src/styles.scss` (`--canvas`, `--surface`, `--ink`,
+  `--berry`, `--sage-*` ...), never raw hex. Recipe cards and sections use one real link with the
+  `stretched` class (whole-card link); no buttons or links inside a card. Protein and calories stay
+  visible but quiet on every recipe surface.
 - **Scope**: webshop, workout videos and recipe-book shop are placeholders. Do not build them
   unless a story says so.
 - **Git**: branch `cursor/<topic>-<suffix>` or `feature/<topic>`, small imperative commits, PR against
   `master`. Details in `.cursor/rules/git-pr.mdc`.
-- The visual redesign is being done separately in another open PR. Avoid sweeping restyles of
-  existing pages or `styles.scss` outside a story that asks for it, to prevent merge conflicts.
+- Keep new UI inside the design system. A new colour, font or card pattern is a `DESIGN.md`
+  change (update it in the same PR), not an inline decision.
+- Fitness positioning: recipes are protein-first. The list defaults to `sort=protein`; fitness
+  tags (`muscle-gain`, `cutting`, `meal-replacement`, `recovery`) carry nutrition rules enforced by
+  `data/validate.mjs`.
 
 ## Workflow (BMAD-inspired, lightweight)
 

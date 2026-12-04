@@ -15,6 +15,16 @@ description: Add a REST endpoint to the Spring Boot backend with DTO, service lo
    `new ResponseStatusException(HttpStatus.BAD_REQUEST, "<param> must ...")` for bad input and
    `NOT_FOUND` for unknown slugs (see `RecipeController` for patterns). If it is not a `GET`,
    check `CorsConfig` allowed methods.
+   **Sorting or list ordering?** Add a constant to the `RecipeSort` enum (code, description, ordered
+   `Order` list built with the Criteria API) instead of passing a Spring `Sort`. Rules (open PR #8,
+   target state; check your copy of `RecipeSort.java`): the default is `protein`; every order must be
+   total, ending in `lower(name)` then `id`, so paging never repeats or skips a row; put recipes with no
+   nutrition last using an explicit `CASE WHEN x IS NULL`, not `NULLS LAST`, so H2 and PostgreSQL
+   agree; `fromCode` is case-insensitive and unknown values return `400` listing the allowed codes.
+   Current codes: `protein`, `protein-asc`, `calories`, `calories-desc`, `prep-time`, `newest`, `name`
+   (on master: `newest` default, `prepTime`, `calories`, `name`). Mirror a new code in the frontend
+   `SORT_OPTIONS` and `RecipeSort` type in `recipe-query.ts`, the README sort table, and add an
+   ordering test with ties and a recipe without nutrition.
 5. **Schema change?** Use the `add-flyway-migration` skill first.
 6. **Tests**: add cases to `backend/src/test/java/com/smoothiegin/api/RecipeApiTestBase.java` (or a
    new class extending the same pattern) so they run on H2 and PostgreSQL. Cover success, each
@@ -26,4 +36,4 @@ description: Add a REST endpoint to the Spring Boot backend with DTO, service lo
    Run `cd frontend && npm test && npm run build`.
 9. Update the README API table and `docs/architecture.md` if the surface changed.
 10. Smoke test: `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`, then
-    `curl "localhost:8080/api/<path>"`.
+    `curl "localhost:8080/api/<path>"`, e.g. `curl "localhost:8080/api/recipes?goal=muscle-gain&sort=protein"`.

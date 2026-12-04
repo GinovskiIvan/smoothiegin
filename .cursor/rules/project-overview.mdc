@@ -9,10 +9,13 @@ alwaysApply: true
   (`prd.md`, `architecture.md`, `epics.md`, `stories/`, `agents/`, `workflow.md`).
 - Monorepo: `frontend/` (Angular), `backend/` (Spring Boot 3, Java 21, Flyway, Postgres), `data/`
   (recipe dataset + `validate.mjs`), `docs/`.
-- Brand: strength culture, dark and athletic. "Gin" is only a name; never add alcohol branding or
-  medical claims.
+- Brand: protein-forward juices and smoothies for training and recovery, in the calm light "Berry"
+  look from `DESIGN.md`. "Gin" is only a name; never add alcohol branding or medical claims.
+- Some state arrives through open PRs: #5 (redesign, `DESIGN.md`), #7 (155 recipes, fitness goals,
+  Flyway V4) and #8 (protein-first `sort`). Check `origin/master` and the migrations folder before
+  assuming a file, count or sort code exists.
 - Pick the lane first: small obvious change goes straight to build; features, schema or API changes
   need a story in `docs/stories/` (use the `write-story` skill).
-- The visual redesign is being done in another open PR. Do not restyle global tokens or existing
-  pages unless the task says so.
+- UI work follows `DESIGN.md`: use its tokens and components, no raw hex, no second accent. A new
+  colour, font or card pattern is a `DESIGN.md` change made in the same PR.
 - Do not touch unrelated files, mass-reformat, or commit `.env` or secrets.

@@ -21,7 +21,9 @@ description: Write a BMAD-style story (with context, acceptance criteria, tasks,
    - **Tasks**: small ticks including tests and docs.
 4. Keep it to one PR of work. If it needs more, split into several stories; keep frontend, backend
    and data in separate stories unless they cannot ship apart.
-5. Check the story does not collide with the visual redesign being done in another open PR.
+5. For UI stories name the `DESIGN.md` tokens and components used (and the whole-card link
+   pattern for cards); a new colour, font or card pattern means the story also updates `DESIGN.md`.
+   Check open PRs (`gh pr list`) for overlap: today #5 (design), #7 (dataset) and #8 (sorting).
 6. Set `Status: ready` once criteria are agreed, add a row to `docs/stories/README.md`, and make
    sure the epic in `docs/epics.md` lists the story.
 7. Hand off to the dev role (`docs/agents/dev.md`); after the build, QA fills the `QA` section.

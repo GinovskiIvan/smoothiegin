@@ -42,4 +42,4 @@ checks green) -> `done` (merged). Update the `Status` line in the story file as 
 3. Every story names the files and tests it expects to touch, so scope stays visible.
 4. Docs are part of the change: update `prd.md` (built/not built), `epics.md` and the story status in the same PR.
 5. If implementation disagrees with the story or architecture, stop and update the document first, then the code.
-6. The visual redesign is being done separately in another open PR. Stories should not restyle global tokens unless explicitly about the design system.
+6. Stories use the design system in `DESIGN.md` (Calm Berry). Changing tokens, fonts or card patterns is a design-system story that updates `DESIGN.md` in the same PR.

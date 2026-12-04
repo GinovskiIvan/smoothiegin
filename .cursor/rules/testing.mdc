@@ -10,7 +10,9 @@ alwaysApply: false
 - **Backend** (JUnit 5, AssertJ, MockMvc): API tests extend `RecipeApiTestBase` so they run on H2
   and PostgreSQL; add new endpoint cases there or in a new base-derived class. Fixtures are in
   `backend/src/test/resources/datasets/` (small, deterministic; do not depend on the full dataset
-  except in `DatasetSeedTest`). Test `400` and `404` paths, not only success.
+  except in `DatasetSeedTest`, which checks every filter option returns results and pins the
+  reference tag count). Test `400` and `404` paths, not only success. Sorting tests assert the full
+  order including ties and recipes without nutrition.
 - Postgres tests use Testcontainers when Docker is available, else are skipped; do not remove the skip logic.
 - **Frontend** (Vitest via `ng test`): `*.spec.ts` beside the file. Test pure logic in
   `services/` without TestBed. Page tests use `HttpTestingController` and `RouterTestingHarness`

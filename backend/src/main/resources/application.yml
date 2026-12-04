@@ -8,7 +8,6 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/smoothiegin}
     username: ${SPRING_DATASOURCE_USERNAME:smoothiegin}
     password: ${SPRING_DATASOURCE_PASSWORD:smoothiegin}
-    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: validate
@@ -17,6 +16,21 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+        default_batch_fetch_size: 64
   flyway:
     enabled: true
     locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+
+smoothiegin:
+  seed:
+    # Load the 12 original recipes (classpath:seed/original-recipes.json) when the recipes table is empty.
+    enabled: true
+  import:
+    # Upsert recipes from this file on startup if it exists. Relative paths resolve
+    # against the working directory, which is backend/ under `./mvnw spring-boot:run`.
+    file: ${SMOOTHIEGIN_IMPORT_FILE:../data/recipes.json}
+    # Stop the application after the startup import (useful for one-off imports).
+    exit-after-import: false

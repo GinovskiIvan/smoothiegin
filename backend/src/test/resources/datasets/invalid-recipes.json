@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "slug": "Bad Slug",
+      "name": "",
+      "type": "tea",
+      "description": "Missing most things.",
+      "prepMinutes": 0,
+      "servings": 1.5,
+      "ingredients": [
+        { "name": "Banana", "quantity": "a handful", "unit": "cup", "notes": "", "category": "fruit" },
+        { "quantity": -1, "unit": "cup" }
+      ],
+      "steps": [],
+      "nutrition": { "proteinG": 3 },
+      "tags": "energy",
+      "dietary": ["vegan"],
+      "sources": ["not a url"]
+    },
+    {
+      "slug": "duplicate-slug",
+      "name": "First",
+      "type": "juice",
+      "description": "Fine.",
+      "prepMinutes": 5,
+      "servings": 1,
+      "ingredients": [{ "name": "Apple", "quantity": 1, "unit": "whole", "notes": "", "category": "fruit" }],
+      "steps": ["Juice it."],
+      "nutrition": { "calories": 80, "proteinG": 0, "carbsG": 20, "fatG": 0, "fiberG": 1, "sugarG": 15, "isEstimate": true },
+      "tags": [],
+      "dietary": ["low-sugar", "vegan"],
+      "sources": []
+    },
+    {
+      "slug": "duplicate-slug",
+      "name": "Second",
+      "type": "juice",
+      "description": "Same slug.",
+      "prepMinutes": 5,
+      "servings": 1,
+      "ingredients": [{ "name": "Pear", "quantity": 1, "unit": "whole", "notes": "", "category": "orchard" }],
+      "steps": ["Juice it."],
+      "nutrition": { "calories": 90, "isEstimate": "yes" },
+      "tags": [],
+      "dietary": [],
+      "sources": []
+    }
+  ]
+}

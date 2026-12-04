@@ -1,30 +1,29 @@
 .site-footer {
   margin-top: auto;
-  background: var(--stage);
-  border-top: 5px solid var(--lime);
+  background: var(--band);
 }
 
 .footer-inner {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 1.5rem;
+  padding: 2.25rem 1.25rem 1.75rem;
   display: grid;
   gap: 1.25rem;
 }
 
 .footer-brand {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .footer-tag {
   margin: 0;
-  color: var(--navy-muted);
+  max-width: 28rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
 }
 
 .footer-links {
@@ -33,25 +32,21 @@
   gap: 0.5rem 1.5rem;
 
   a {
-    color: var(--navy);
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    border-bottom: 3px solid transparent;
-    transition: border-color 0.18s var(--ease);
 
     &:hover {
-      border-bottom-color: var(--orange);
+      color: var(--berry-700);
+      text-decoration: underline;
+      text-decoration-color: var(--berry);
     }
   }
 }
 
 .footer-copy {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--navy-muted);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
 }

@@ -1,15 +1,14 @@
 .back {
-  margin: 1.5rem 0 1rem;
+  margin: 1.75rem 0 1.25rem;
+  font-size: 0.92rem;
 
   a {
-    display: inline-block;
-    color: var(--navy);
-    font-weight: 700;
-    text-decoration-color: var(--orange);
-    transition: transform 0.2s var(--ease);
+    color: var(--ink-muted);
+    font-weight: 500;
+    text-decoration: none;
 
     &:hover {
-      transform: translateX(-3px);
+      color: var(--berry-700);
     }
   }
 }
@@ -18,28 +17,28 @@
   padding: 2rem 0 3rem;
 
   h1 {
-    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-size: 2rem;
   }
 
   p {
-    color: var(--navy-muted);
+    color: var(--ink-muted);
   }
 }
 
 .placeholder {
   padding: 3rem 0;
-  color: var(--navy-soft);
+  color: var(--ink-soft);
 }
 
 .detail {
-  padding-bottom: 3rem;
+  padding-bottom: 4rem;
   animation: fade 0.4s var(--ease) both;
 }
 
 @keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 
@@ -47,9 +46,10 @@
   display: flex;
   flex-direction: column-reverse;
   overflow: hidden;
-  background: var(--white);
-  border: 2px solid var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 
   @media (min-width: 720px) {
     flex-direction: row;
@@ -58,66 +58,53 @@
 
   .hero-text {
     flex: 1;
-    padding: 1.5rem 1.4rem 1.75rem;
+    padding: 1.75rem 1.5rem 2rem;
 
     @media (min-width: 720px) {
-      padding: 2.25rem 2.5rem;
+      padding: 2.75rem 3rem;
     }
   }
 
   .hero-art {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 9.5rem;
-    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    min-height: 9rem;
+    background: var(--tint);
 
     @media (min-width: 720px) {
-      flex: 0 0 36%;
-      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+      flex: 0 0 34%;
     }
   }
 
   .emoji {
-    font-size: 6rem;
+    font-size: 5.5rem;
     line-height: 1;
-    filter: drop-shadow(0 8px 10px rgba(11, 27, 58, 0.3));
-    animation: bob 6s ease-in-out infinite;
   }
 
   .kind {
     display: inline-block;
     margin: 0 0 0.9rem;
-    padding: 0.1rem 0.8rem;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 800;
-    font-style: italic;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-on);
-    background: var(--accent);
-    transform: skewX(-10deg);
+    padding: 0.1rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--tint-ink);
+    background: var(--tint);
+    border-radius: var(--radius-pill);
   }
 
   h1 {
     margin: 0 0 0.75rem;
-    font-size: clamp(3rem, 9vw, 5.2rem);
-    line-height: 0.92;
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+    line-height: 1.1;
   }
 
   .lead {
     margin: 0;
     max-width: 36rem;
-    font-size: 1.1rem;
-    color: var(--navy-muted);
-  }
-}
-
-@keyframes bob {
-  50% {
-    transform: translateY(-8px) rotate(3deg);
+    font-size: 1.05rem;
+    color: var(--ink-muted);
   }
 }
 
@@ -133,58 +120,58 @@
 .macros {
   display: grid;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 
   @media (min-width: 720px) {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: auto 1fr;
     align-items: stretch;
+    gap: 1.5rem;
   }
 }
 
 .headline {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 0.75rem;
 }
 
 .stat {
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: center;
+  min-width: 8rem;
   margin: 0;
-  padding: 1rem 1.1rem;
-  line-height: 1;
-  border: 2px solid var(--navy);
+  padding: 1rem 1.25rem;
+  line-height: 1.1;
   border-radius: var(--radius-card);
 
   .num {
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 10vw, 5rem);
-    font-weight: 800;
-    font-style: italic;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
 
     small {
-      margin-left: 0.15rem;
-      font-size: 0.45em;
+      margin-left: 0.1rem;
+      font-size: 0.5em;
+      font-weight: 600;
     }
   }
 
   .label {
-    margin-top: 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
   }
 
   &.protein {
-    color: var(--navy);
-    background: var(--lime);
+    color: var(--berry-800);
+    background: var(--berry-100);
   }
 
   &.kcal {
-    color: var(--orange-700);
-    background: var(--orange-100);
+    color: var(--ink);
+    background: var(--band);
   }
 }
 
@@ -193,65 +180,76 @@
   flex-direction: column;
   justify-content: center;
   gap: 0.6rem;
-  padding: 1rem 1.1rem;
-  background: var(--stage);
-  border: 2px solid var(--navy);
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
 
   .bar {
     display: flex;
-    height: 1.9rem;
+    gap: 3px;
+    height: 0.6rem;
     overflow: hidden;
-    border: 2px solid var(--navy);
     border-radius: var(--radius-pill);
 
     span {
       flex: 1 1 0;
       transform-origin: left;
       animation: grow 0.8s var(--ease) both;
-
-      & + span {
-        border-left: 2px solid var(--navy);
-      }
     }
   }
 
   .protein {
-    background: var(--lime);
+    background: var(--berry);
   }
 
   .carbs {
-    background: var(--sky);
+    background: var(--sage-300);
   }
 
   .fat {
-    background: var(--orange);
+    background: var(--line);
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 1rem;
+    gap: 0.25rem 1.1rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+
+    li {
+      background: none;
+    }
 
     .swatch {
       display: inline-block;
-      width: 0.8rem;
-      height: 0.8rem;
+      width: 0.65rem;
+      height: 0.65rem;
       margin-right: 0.4rem;
-      border: 2px solid var(--navy);
       border-radius: 50%;
+    }
+
+    .protein .swatch {
+      background: var(--berry);
+    }
+
+    .carbs .swatch {
+      background: var(--sage-300);
+    }
+
+    .fat .swatch {
+      background: var(--line-strong);
     }
   }
 
   .split-note {
     margin: 0;
     font-size: 0.8rem;
-    color: var(--navy-muted);
+    color: var(--ink-soft);
   }
 }
 
@@ -264,70 +262,67 @@
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: 0.6rem;
-  margin: 1rem 0 0.5rem;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.6rem;
 
   div {
-    padding: 0.75rem 0.5rem;
+    padding: 0.8rem 0.5rem;
     text-align: center;
-    background: var(--white);
-    border: 2px solid var(--line);
-    border-bottom: 5px solid var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius-field);
   }
 
   dt {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--navy-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
   }
 
   dd {
     margin: 0.1rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.7rem;
-    font-weight: 800;
-    font-style: italic;
-    line-height: 1.1;
-    color: var(--navy);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
 }
 
 .fine {
-  margin: 0 0 1.75rem;
+  margin: 0 0 2.25rem;
   font-size: 0.82rem;
-  color: var(--navy-muted);
+  color: var(--ink-soft);
 }
 
 .cols {
   display: grid;
-  gap: 2rem;
+  gap: 2.5rem;
 
   @media (min-width: 720px) {
     grid-template-columns: 1fr 1.3fr;
   }
 
   h2 {
-    margin: 0 0 0.75rem;
-    font-size: 2.2rem;
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
   }
 }
 
 .ingredients {
   margin: 0;
-  padding: 0.4rem 1.1rem;
+  padding: 0.4rem 1.25rem;
   list-style: none;
-  background: var(--stage);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
 
   li {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.7rem 0;
-    border-bottom: 2px solid var(--white);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
 
     &:last-child {
       border-bottom: 0;
@@ -335,19 +330,19 @@
   }
 
   .name {
-    font-weight: 600;
+    font-weight: 500;
 
     small {
       display: block;
       font-weight: 400;
-      color: var(--navy-muted);
+      color: var(--ink-muted);
     }
   }
 
   .qty {
     flex-shrink: 0;
-    font-weight: 700;
-    color: var(--accent-ink);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -359,11 +354,10 @@
 
   li {
     position: relative;
-    min-height: 2.6rem;
-    margin-bottom: 1.1rem;
-    padding-left: 3.4rem;
-    color: var(--navy);
-    line-height: 1.6;
+    min-height: 2rem;
+    margin-bottom: 1.25rem;
+    padding-left: 3rem;
+    line-height: 1.65;
     counter-increment: step;
 
     &::before {
@@ -371,38 +365,35 @@
       position: absolute;
       left: 0;
       top: -0.1rem;
-      width: 2.4rem;
-      height: 2.4rem;
+      width: 2rem;
+      height: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 800;
-      font-style: italic;
-      color: var(--navy);
-      background: var(--lime);
-      border: 2px solid var(--navy);
-      transform: skewX(-10deg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--berry-800);
+      background: var(--berry-100);
+      border-radius: 50%;
     }
   }
 }
 
 .note {
   margin-top: 2.5rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--lime-100);
-  border: 2px solid var(--navy);
-  border-left: 10px solid var(--lime);
+  padding: 1.5rem 1.75rem;
+  background: var(--berry-50);
+  border: 1px solid var(--berry-100);
   border-radius: var(--radius-card);
 
   h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.8rem;
+    font-size: 1.1rem;
   }
 
   p {
     margin: 0;
+    color: var(--ink-muted);
   }
 }
 
@@ -411,16 +402,13 @@
   font-size: 0.9rem;
 
   h2 {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    font-style: normal;
-    letter-spacing: 0.12em;
-    color: var(--navy-muted);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
   }
 
   ul {
     margin: 0;
     padding-left: 1.1rem;
-    color: var(--navy-muted);
+    color: var(--ink-muted);
   }
 }

@@ -1,99 +1,100 @@
 # SmoothieGin Design System
 
-Direction: **Athletic Lime** — an energetic, sporty, *light* look for protein-first juices and smoothies. White canvas, electric lime and hot orange color blocks, deep navy type, heavy condensed italic display text, angular shapes. Nutrition (protein and calories) is the star of every card and detail page.
+Direction: **Calm Berry** — a quiet, cohesive, light look for protein-forward juices and smoothies. Warm off-white surfaces, soft plum-black text, hairline borders, soft shadows and generous whitespace. One signature accent, a bubble berry, used sparingly. Protein and calories are always visible but quiet: small badges and a thin bar, never loud tiles.
 
-Inspired by the [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) collection:
+References from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), chosen for restraint:
 
-- **Nike** — massive uppercase display type, flat cards with no blur shadows, pill CTAs, a light stage behind the content, category color only on small chips and tags.
-- **BMW M** — the three-stripe accent used as a divider, tracked uppercase micro-labels, spec-sheet style facts, rectangular "machined" shapes.
+- **Apple** — near-white parchment canvas, hairline dividers, one accent for actions, tight negative-tracked headlines, generous spacing, no decoration that does not carry information.
+- **Notion** — warm neutral surfaces (`#f6f5f4`-style) with `#e5e3df`-style hairlines, charcoal ink instead of black, pastel tints only as quiet card fills.
+- **Airbnb** — a single brand voltage (Rausch pink) carrying every primary CTA, soft rounded cards with light shadows, modest weights (500/600) for UI text.
 
-Implemented as CSS custom properties in `frontend/src/styles.scss`; components consume tokens only (no raw hex).
+Implemented as CSS custom properties in `frontend/src/styles.scss`; components use tokens only (no raw hex).
 
 ## 1. Atmosphere
 
-- Light, fast, confident. The page is white; energy comes from lime slabs, diagonal cuts and big numbers, not from dark backgrounds.
-- Numbers lead. Grams of protein and calories are set in the display face at the size of a headline.
-- Copy talks about training, recovery and protein goals ("Fuel the work. Own the recovery.").
+- Calm and trustworthy. The page is a warm off-white; cards are white; nothing shouts.
+- Copy is fitness-oriented but gentle: "Fuel your training. Recover well."
+- Whitespace does the work that color blocks did before: sections breathe, cards are separated by space and a hairline, not by fills.
 
 ## 2. Color
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--white` | `#ffffff` | Canvas, cards, panels |
-| `--stage` | `#f1f4f8` | Secondary surface, footer, ingredient list |
-| `--line` / `--line-strong` | `#dde3ec` / `#7a869f` | Dividers / input borders (3.7:1 on white) |
-| `--navy` | `#0b1b3a` | Text, borders, primary buttons (17.0:1 on white) |
-| `--navy-muted` | `#3d4c6b` | Secondary text (8.6:1 on white) |
-| `--navy-soft` | `#55627f` | Tertiary text, placeholders (6.1:1 on white) |
-| `--lime` / `--lime-100` | `#c6ff1a` / `#f0ffc2` | Protein, primary action, highlights (navy on lime 14.4:1) |
-| `--emerald` / `--emerald-100` / `--emerald-800` | `#0a7d4f` / `#d9f5e6` / `#065236` | Smoothies, dietary tags (white on emerald 5.2:1) |
-| `--orange` / `--orange-100` / `--orange-700` | `#ff6a2b` / `#ffe6da` / `#b83c0a` | Juices, calories, heat (navy on orange 6.0:1; orange-700 on orange-100 4.8:1) |
-| `--sky` | `#bfe3ff` | Carbs and health-goal tags (navy on sky 12.7:1) |
-| `--danger` | `#b42318` | Errors |
+| `--canvas` | `#faf8f7` | Page background (off-white, faint rose tint) |
+| `--surface` | `#ffffff` | Cards, panels, fields |
+| `--band` | `#f3efed` | Quiet band: footer, kcal badge, segmented track, coming-next tiles |
+| `--line` | `#e8e2df` | Hairline borders and dividers |
+| `--line-strong` | `#8c8187` | Input and button borders (3.7:1 on white) |
+| `--ink` | `#2b2327` | Text (14.5:1 on canvas) |
+| `--ink-muted` | `#5a4f55` | Secondary text (7.4:1) |
+| `--ink-soft` | `#6d6268` | Tertiary text, placeholders, counts (5.5:1) |
+| `--berry` | `#b0386b` | The accent: primary buttons (white text 5.8:1), links' hover, meters, active border |
+| `--berry-700` / `--berry-800` | `#8c2a56` / `#7a2249` | Link text, text on blush (6.8:1 / 8.2:1 on `--berry-100`) |
+| `--berry-100` / `--berry-50` | `#f8e6ee` / `#fcf2f6` | Blush fills: protein badge, active filters, hover, smoothie art |
+| `--sage-700` / `--sage-100` / `--sage-300` | `#3f5a4a` / `#e8efe9` / `#b9cbbf` | Quiet support: dietary tags, juice art, carbs in the macro bar (6.5:1 text on tint) |
+| `--danger` / `--danger-100` | `#b42318` / `#fdeceb` | Errors only |
 
 Rules:
 
-- Lime and orange are **fills**, never text on white. Text on them is navy.
-- The tricolor stripe (lime, emerald, orange) appears once: under the header.
-- Per-type accent via `.type-juice` (orange, navy text) and `.type-smoothie` (emerald, white text) which set `--accent`, `--accent-ink`, `--accent-tint`, `--accent-on`.
-- Information is never color-only: the macro bar has text labels and an `aria-label` with the percentages.
+- Berry is the only accent. It marks things you can act on (primary buttons, links, active filters) and protein (badge, thin meter, macro bar).
+- Berry as a *fill* is reserved for buttons, the count badge, the meter and the macro bar. Everything else uses the blush tints.
+- Sage and stone are supporting neutrals; never put them next to berry as a second accent.
+- Information is never color-only: the macro bar has a text legend with percentages and a spoken `aria-label`.
 
 ## 3. Typography
 
-- Display: **Barlow Condensed** 800 italic, uppercase, line-height about 0.92–1. h1 up to 5.5rem, h2 1.8–2.2rem, numbers 2–5rem.
-- Body: **Archivo** 400–700, 16px base, 1.55 line-height.
-- Micro-labels: Archivo 700, uppercase, 0.1–0.14em tracking, 0.72–0.8rem.
-- Fonts are loaded from Google Fonts with `display=swap` and fall back to system sans.
+- Display: **Manrope** 600–800, sentence case, tracking -0.02em, line-height 1.1–1.15. h1 2–3.6rem, h2 1.15–1.4rem.
+- Body: **Inter** 400–600, 16px base, 1.6 line-height. UI text uses 500/600.
+- One display and one body family. No italics, no all-caps; labels are sentence case at 0.78–0.9rem.
 
 ## 4. Components
 
-- **Button** — pill, 2px navy border, condensed italic uppercase. Primary: lime fill, navy text; hover inverts to navy fill with lime text. Ghost: white.
-- **Chip / segmented / trigger** — pills with a navy border. Selected or open = navy fill, lime text.
-- **Filter bar** — a lime slab with a navy border; dropdown panels are white with a navy border and a hard offset shadow.
-- **Recipe card** — flat white card, 2px navy border, 6px radius. Gradient art with a diagonal bottom edge, skewed type badge, minutes pill. Below: title, then the **macro badges** (protein = lime tile, calories = orange-100 tile, plus a protein meter scaled to 40 g), description, ingredient chips, tag pills.
-- **Macro badge** — big condensed number, tiny uppercase unit label. Appears on cards and as the headline of the detail page.
-- **Macro bar** (detail page) — a pill bar of calorie share: protein lime, carbs sky, fat orange; legend with text and percentages; `role="img"` with a spoken summary.
-- **Facts** — spec-sheet tiles with an accent underline (prep, serves, carbs, fat, fiber, sugar).
-- **Hero** — a lime slab with a diagonal bottom edge, a skewed white stripe, a navy highlight on the second headline line, and a "Pick your goal" panel linking to pre-filtered recipe lists.
+- **Button** — pill, 0.95rem/600. Primary: berry fill, white text, darker berry on hover. Ghost: white with a `--line-strong` border.
+- **Chip / segmented / trigger** — white pill with a `--line-strong` border; active or has-value = blush fill, berry border, `--berry-800` text. The type switch is a stone track with a raised white selected segment.
+- **Filter bar** — one white card with a hairline border and a soft shadow; dropdown panels are white cards with `--shadow-menu`.
+- **Recipe card** — white, 1px hairline, 18px radius, soft shadow. Muted tint art (blush for smoothies, sage for juices) with the emoji, a small type pill and a minutes pill. Then title, **macro badges** (`16g protein` on blush, `205 kcal` on stone, plus a 4px protein meter scaled to 40 g), a three-line description, ingredient list and tag pills.
+- **Macro badge** — small pill, 0.85rem. Protein = blush with `--berry-800` text, calories = stone.
+- **Detail macros** — a blush protein stat and a stone calories stat, beside a thin 10px calorie-share bar (protein berry, carbs sage, fat stone) with a text legend. Below, quiet fact tiles (prep, serves, carbs, fat, fiber, sugar).
+- **Hero (home)** — no fill: text on the canvas, one white "Start with a goal" card with four links into pre-filtered lists, then a hairline-separated strip describing protein, calories and macro split.
 
 ### Whole-card links
 
 Every card or block that represents a recipe (or a section) has **one real link**: the title anchor carries `class="stretched"`, whose `::after` covers the card (`position: absolute; inset: 0`) inside a `position: relative` container.
 
-- Keyboard: the anchor is the only tab stop in the card; the card outline shows the focus ring (`:has(.stretched:focus-visible)`), because `overflow: hidden` would clip an outline on the pseudo-element.
+- Keyboard: the anchor is the only tab stop in the card; the card shows a 2px berry focus ring (`:has(.stretched:focus-visible)`), because `overflow: hidden` would clip an outline on the pseudo-element.
 - Screen readers: the link name is the recipe name; decorative text and emoji are `aria-hidden`.
 - Middle-click, Ctrl/Cmd-click and "open in new tab" work because it is a normal `<a href>`.
 - Do not put buttons or other links inside a card.
 
 ## 5. Spacing, radius, elevation
 
-- 4px base grid; page gutters 1rem mobile, 1.5rem desktop; max content width 68rem.
-- Radius: cards 6px, fields 8px, pills fully round. Skewed (-8 to -10deg) tags and the diagonal `clip-path` give the angular feel.
-- Elevation is flat. Hover lifts a card by 3px and adds a hard lime offset shadow (`--pop: 6px 6px 0 var(--lime)`); dropdowns use a hard navy offset shadow. No blurred drop shadows on cards.
+- 4px base grid, generous section spacing (3–5rem); page gutters 1.25rem; max content width 1100px.
+- Radius: cards 18px, fields 12px, pills fully round. Same three values everywhere.
+- Elevation: a hairline plus a very soft shadow (`--shadow-card`); hover lifts 2px with `--shadow-lift`; menus use `--shadow-menu`. No hard shadows, stripes or diagonal cuts.
+- Layout: 3 cards per row on desktop (≥960px), 2 on tablet, 1 on mobile.
 
 ## 6. Motion
 
-- Card hover/focus lift, emoji tilt, protein meter fill, macro bar grow, staggered card entrance (first 9 only), dropdown pop. All use `transform` and `opacity`, 150–800 ms with `--ease`.
-- `prefers-reduced-motion: reduce` sets animation and transition durations to 0.001 ms globally and disables smooth scroll.
+- Card hover/focus lift (2px), emoji scale (1.06), meter fill, macro bar grow, short fade-in of the detail page, staggered card entrance for the first nine cards, dropdown fade. Only `transform` and `opacity`, 150–800 ms.
+- `prefers-reduced-motion: reduce` sets animation and transition durations to 0.001 ms globally and disables smooth scrolling.
 
 ## 7. Accessibility
 
-- Text pairs meet WCAG AA (4.5:1) and UI borders meet 3:1 (checked above; axe-core wcag2a/wcag2aa reports no violations on home, recipes with a dropdown open, juice and smoothie detail, 1000-lb club and shop at 1280 and 390 px).
-- Global `:focus-visible` is a 3px navy ring with offset; the segmented control uses an inset ring (lime on the pressed navy segment).
+- All text pairs meet WCAG AA (4.5:1); UI borders meet 3:1 (see the table). axe-core (wcag2a, wcag2aa) reports no violations on home, recipes with a dropdown open, juice and smoothie detail, 1000-lb club and shop at 1280 and 390 px.
+- Focus: global 2px berry ring with a 3px offset; cards show it around the whole card.
 
 ## 8. Do and Don't
 
 Do
 
-- Lead with protein and calories on every recipe surface.
-- Use lime for the one thing you want pressed or noticed per section.
-- Keep backgrounds white or stage-gray; use color blocks for emphasis.
+- Keep berry rare: actions, active filters, protein.
+- Let whitespace and hairlines separate things.
+- Show protein and calories on every recipe surface, quietly.
 - Keep one link per card.
 
 Don't
 
-- Put lime or orange text on white.
-- Use dark page backgrounds or blurred card shadows.
-- Add a second display font, or use italics for body copy.
-- Stack more than two accent fills in one small component.
+- Add color blocks, stripes, diagonals, skewed shapes, all-caps or italic display text.
+- Introduce a second accent color, neon, or dark backgrounds.
+- Use hard or colored shadows, or heavy borders.
 - Rely on color alone to carry macro information.

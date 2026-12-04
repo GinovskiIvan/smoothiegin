@@ -1,6 +1,6 @@
 # SmoothieGin
 
-**Fitness is a fundamental part of life.** SmoothieGin pairs kitchen fuel with strength culture — protein-first juices and smoothies for training and recovery, in a light, energetic, athletic look with protein and calories front and center. Not a sugary juice bar. Not a generic gym app. The look is documented in [DESIGN.md](DESIGN.md).
+**Fitness is a fundamental part of life.** SmoothieGin pairs kitchen fuel with strength culture — protein-forward juices and smoothies for training and recovery, in a calm, light look with a single bubble-berry accent. Protein and calories are always in view. Not a sugary juice bar. Not a generic gym app. The look is documented in [DESIGN.md](DESIGN.md).
 
 > **Gin** is the brand name. There is no alcohol branding.
 

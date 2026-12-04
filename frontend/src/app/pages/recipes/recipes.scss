@@ -2,19 +2,18 @@ $tablet: 640px;
 $desktop: 960px;
 
 .page-head {
-  padding: 2rem 0 1.25rem;
+  padding: 3rem 0 1.5rem;
 
   h1 {
-    font-size: clamp(3rem, 9vw, 5rem);
-    line-height: 0.95;
+    font-size: clamp(2rem, 5vw, 2.75rem);
     margin: 0 0 0.6rem;
   }
 
   .sub {
     margin: 0;
-    max-width: 44rem;
-    color: var(--navy-muted);
-    font-size: 1.1rem;
+    max-width: 40rem;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
   }
 }
 
@@ -33,17 +32,12 @@ $desktop: 960px;
 
   .count {
     margin: 0;
-    color: var(--navy-muted);
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    font-style: italic;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
   }
 }
 
-.active,
+div.active,
 .suggestions {
   display: flex;
   flex-wrap: wrap;
@@ -58,31 +52,35 @@ $desktop: 960px;
   padding: 0.4rem;
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--navy);
+  font-weight: 600;
+  color: var(--berry-700);
   background: none;
   border: 0;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--berry-100);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: var(--berry);
+  }
 }
 
 .notice {
   padding: 1.5rem;
-  background: var(--stage);
-  border: 2px solid var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
 
   h2 {
     margin: 0 0 0.5rem;
-    font-size: 2rem;
+    font-size: 1.35rem;
   }
 
   p {
     margin: 0 0 1rem;
-    color: var(--navy-muted);
+    color: var(--ink-muted);
   }
 }
 
@@ -115,15 +113,15 @@ $desktop: 960px;
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
 }
 
 .skeleton {
   height: 380px;
-  background: linear-gradient(100deg, var(--stage) 40%, #fff 50%, var(--stage) 60%);
+  background: linear-gradient(100deg, var(--band) 40%, var(--surface) 50%, var(--band) 60%);
   background-size: 200% 100%;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   animation: shimmer 1.2s infinite linear;
 }
@@ -140,8 +138,8 @@ $desktop: 960px;
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.75rem;
-  color: var(--navy-muted);
-  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
 
   .btn:disabled {
     opacity: 0.4;

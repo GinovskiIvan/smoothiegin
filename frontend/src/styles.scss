@@ -1,71 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
 
 /*
  * Design tokens. The reasoning behind them lives in /DESIGN.md; change both together.
  * Every text/background pair used below is at least WCAG AA (4.5:1).
  */
 :root {
-  /* Surfaces */
-  --white: #ffffff;
-  --stage: #f1f4f8;
-  --line: #dde3ec;
-  --line-strong: #7a869f;
+  /* Surfaces: warm off-white with a faint rose tint, white cards, one quiet band tone */
+  --canvas: #faf8f7;
+  --surface: #ffffff;
+  --band: #f3efed;
+  --line: #e8e2df;
+  --line-strong: #8c8187;
 
-  /* Text: deep navy */
-  --navy: #0b1b3a;
-  --navy-muted: #3d4c6b;
-  --navy-soft: #55627f;
+  /* Text: soft plum-black */
+  --ink: #2b2327;
+  --ink-muted: #5a4f55;
+  --ink-soft: #6d6268;
 
-  /* Electric lime: primary action and the protein colour. Always dark text on it. */
-  --lime: #c6ff1a;
-  --lime-100: #f0ffc2;
+  /* Bubble berry: the single accent. Fills use the blush tints; text on blush uses berry-700+. */
+  --berry: #b0386b;
+  --berry-700: #8c2a56;
+  --berry-800: #7a2249;
+  --berry-100: #f8e6ee;
+  --berry-50: #fcf2f6;
 
-  /* Emerald: smoothies, positive states */
-  --emerald: #0a7d4f;
-  --emerald-100: #d9f5e6;
-  --emerald-800: #065236;
+  /* Sage: quiet support for dietary tags and the smoothie/juice art */
+  --sage-700: #3f5a4a;
+  --sage-100: #e8efe9;
+  --sage-300: #b9cbbf;
 
-  /* Hot orange: juices, calories, energy */
-  --orange: #ff6a2b;
-  --orange-100: #ffe6da;
-  --orange-700: #b83c0a;
-
-  --sky: #bfe3ff;
   --danger: #b42318;
-  --danger-100: #fde7e4;
+  --danger-100: #fdeceb;
 
-  /* Drink type accents, switched per card/page with .type-juice / .type-smoothie */
-  --accent: var(--orange);
-  --accent-ink: var(--orange-700);
-  --accent-tint: var(--orange-100);
-  --accent-on: var(--navy);
+  /* Drink type, switched per card/page with .type-juice / .type-smoothie */
+  --tint: var(--sage-100);
+  --tint-ink: var(--sage-700);
 
-  --font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius-card: 6px;
-  --radius-field: 8px;
+  --radius-card: 18px;
+  --radius-field: 12px;
   --radius-pill: 999px;
 
-  /* Flat by default; hover adds a hard offset block in lime (no blur) */
-  --pop: 6px 6px 0 var(--lime);
-  --shadow-menu: 0 12px 28px rgba(11, 27, 58, 0.18);
+  --shadow-card: 0 1px 2px rgba(43, 35, 39, 0.04), 0 4px 14px rgba(43, 35, 39, 0.05);
+  --shadow-lift: 0 2px 4px rgba(43, 35, 39, 0.05), 0 12px 28px rgba(43, 35, 39, 0.09);
+  --shadow-menu: 0 2px 6px rgba(43, 35, 39, 0.06), 0 16px 36px rgba(43, 35, 39, 0.12);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .type-juice {
-  --accent: var(--orange);
-  --accent-ink: var(--orange-700);
-  --accent-tint: var(--orange-100);
-  --accent-on: var(--navy);
+  --tint: var(--sage-100);
+  --tint-ink: var(--sage-700);
 }
 
 .type-smoothie {
-  --accent: var(--emerald);
-  --accent-ink: var(--emerald-800);
-  --accent-tint: var(--emerald-100);
-  --accent-on: var(--white);
+  --tint: var(--berry-100);
+  --tint-ink: var(--berry-700);
 }
 
 *,
@@ -83,10 +75,10 @@ body {
 
 body {
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  background: var(--white);
-  color: var(--navy);
-  line-height: 1.5;
+  font-size: 1rem;
+  background: var(--canvas);
+  color: var(--ink);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -94,23 +86,26 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: 0.005em;
-  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 a {
-  color: var(--navy);
-  text-decoration-color: var(--lime);
-  text-decoration-thickness: 3px;
+  color: var(--berry-700);
+  text-decoration-color: var(--berry-100);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  transition: text-decoration-color 0.18s var(--ease);
+
+  &:hover {
+    text-decoration-color: var(--berry);
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 2px solid var(--berry);
   outline-offset: 3px;
 }
 
@@ -119,44 +114,46 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.8rem 1.6rem;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
   text-decoration: none;
-  border: 2px solid var(--navy);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background-color 0.18s var(--ease),
-    color 0.18s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
     transform 0.15s var(--ease);
 
   &:active:not(:disabled) {
-    transform: scale(0.96);
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
   }
 }
 
 .btn-primary {
-  background: var(--lime);
-  color: var(--navy);
+  background: var(--berry);
+  color: var(--surface);
 
   &:hover {
-    background: var(--navy);
-    color: var(--lime);
+    background: var(--berry-700);
   }
 }
 
 .btn-ghost {
-  background: var(--white);
-  color: var(--navy);
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
 
   &:hover:not(:disabled) {
-    background: var(--navy);
-    color: var(--white);
+    border-color: var(--ink);
   }
 }
 
@@ -170,16 +167,10 @@ a {
 }
 
 .eyebrow {
-  display: inline-block;
-  margin: 0 0 0.75rem;
-  padding: 0.2rem 0.7rem;
-  color: var(--navy);
-  background: var(--lime);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transform: skewX(-10deg);
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--berry-700);
 }
 
 /* Toggle buttons used by the recipe filters. */
@@ -187,38 +178,36 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 2.35rem;
-  padding: 0.4rem 1rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.95rem;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
-  color: var(--navy);
-  background: var(--white);
-  border: 2px solid var(--navy);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background-color 0.18s var(--ease),
-    color 0.18s var(--ease),
-    transform 0.15s var(--ease);
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 
   &:hover {
-    background: var(--lime);
-  }
-
-  &:active {
-    transform: scale(0.96);
+    border-color: var(--berry);
+    background: var(--berry-50);
   }
 
   &.active,
   &[aria-pressed='true'] {
-    background: var(--navy);
-    color: var(--lime);
+    background: var(--berry-100);
+    border-color: var(--berry);
+    color: var(--berry-800);
   }
 
   &.removable::after {
     content: '×';
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     line-height: 1;
   }
 
@@ -229,78 +218,65 @@ a {
   }
 
   .count {
-    font-weight: 500;
-    opacity: 0.8;
+    font-weight: 400;
+    opacity: 0.85;
   }
 }
 
 /* Read-only label pills on cards and detail pages. */
 .pill {
   display: inline-block;
-  padding: 0.15rem 0.65rem;
+  padding: 0.12rem 0.65rem;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--navy-muted);
-  background: var(--stage);
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--band);
   text-decoration: none;
   border-radius: var(--radius-pill);
-  transition:
-    background-color 0.18s var(--ease),
-    transform 0.15s var(--ease);
+  transition: background-color 0.2s var(--ease);
 
   &.dietary {
-    background: var(--emerald-100);
-    color: var(--emerald-800);
-  }
-
-  &.health_goal {
-    background: var(--sky);
-    color: var(--navy);
+    background: var(--sage-100);
+    color: var(--sage-700);
   }
 
   a#{&}:hover {
-    transform: translateY(-1px);
-    background: var(--lime);
-    color: var(--navy);
+    background: var(--berry-100);
+    color: var(--berry-800);
   }
 }
 
 .field {
   width: 100%;
-  min-height: 2.9rem;
-  padding: 0.65rem 1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
   font: inherit;
-  color: var(--navy);
-  background: var(--white);
-  border: 2px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-field);
   transition:
-    border-color 0.18s var(--ease),
-    box-shadow 0.18s var(--ease);
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 
   &::placeholder {
-    color: var(--navy-soft);
+    color: var(--ink-soft);
   }
 
   &:hover {
-    border-color: var(--navy);
+    border-color: var(--ink-muted);
   }
 
   &:focus-visible {
     outline: none;
-    border-color: var(--navy);
-    box-shadow: 0 0 0 4px var(--lime);
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px var(--berry-100);
   }
 }
 
 .text-link {
-  color: var(--navy);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
 }
 
 /*
@@ -324,7 +300,7 @@ a {
   }
 
   &:focus-visible::after {
-    outline: 3px solid var(--navy);
+    outline: 2px solid var(--berry);
     outline-offset: 3px;
     border-radius: var(--radius-card);
   }

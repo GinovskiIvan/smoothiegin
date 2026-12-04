@@ -1,6 +1,6 @@
 @let r = recipe();
 <article class="recipe-card" [class]="'type-' + r.type">
-  <div class="art" [style.background]="background()">
+  <div class="art">
     <span class="emoji" aria-hidden="true">{{ art().emoji }}</span>
     <span class="badge">{{ r.type }}</span>
     <span class="time">{{ r.prepMinutes }} min</span>

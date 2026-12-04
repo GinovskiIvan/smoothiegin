@@ -5,13 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { RecipeDetail as Recipe, TagRef } from '../../models/recipe';
 import { RecipeApi } from '../../services/recipe-api';
-import {
-  formatAmount,
-  formatGrams,
-  gradient,
-  macroSplit,
-  recipeArt,
-} from '../../services/recipe-format';
+import { formatAmount, formatGrams, macroSplit, recipeArt } from '../../services/recipe-format';
 
 type State =
   | { status: 'loading' }
@@ -58,10 +52,6 @@ export class RecipeDetail {
   readonly recipe = computed(() => {
     const s = this.state();
     return s.status === 'ready' ? s.recipe : null;
-  });
-  readonly background = computed(() => {
-    const r = this.recipe();
-    return r ? gradient(recipeArt(r).accent) : '';
   });
   readonly emoji = computed(() => {
     const r = this.recipe();

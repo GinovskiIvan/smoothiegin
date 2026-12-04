@@ -9,7 +9,7 @@ import { Videos } from './pages/coming-soon/videos';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'recipes', component: Recipes },
-  { path: 'recipes/:id', component: RecipeDetail },
+  { path: 'recipes/:slug', component: RecipeDetail },
   { path: 'thousand', component: Thousand },
   { path: 'shop', component: Shop },
   { path: 'videos', component: Videos },

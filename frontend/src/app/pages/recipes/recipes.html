@@ -1,23 +1,65 @@
 <section class="page-head">
-  <p class="eyebrow">Training fuel</p>
-  <h1>Smoothie recipes</h1>
-  <p class="sub">High-protein blends for recovery, pre-workout, and heavy days.</p>
+  <p class="eyebrow">Juices &amp; smoothies</p>
+  <h1>Healthy recipes</h1>
+  <p class="sub">{{ total }} simple, whole-food blends. Search by name or ingredient, or filter by type.</p>
 </section>
 
-@if (loading) {
-  <p class="status">Loading recipes…</p>
-} @else if (error) {
-  <p class="status error">{{ error }}</p>
+<section class="controls" aria-label="Filter recipes">
+  <label class="search">
+    <span class="sr-only">Search recipes or ingredients</span>
+    <input
+      type="search"
+      placeholder="Search recipes or ingredients"
+      [value]="query()"
+      (input)="setQuery($any($event.target).value)"
+    />
+  </label>
+  <div class="chips" role="group" aria-label="Recipe type">
+    @for (t of types; track t.value) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="type() === t.value"
+        [attr.aria-pressed]="type() === t.value"
+        (click)="setType(t.value)"
+      >
+        {{ t.label }}
+      </button>
+    }
+  </div>
+</section>
+
+<p class="count" aria-live="polite">
+  {{ recipes().length }} {{ recipes().length === 1 ? 'recipe' : 'recipes' }}
+</p>
+
+@if (recipes().length === 0) {
+  <section class="empty">
+    <h2>No recipes match</h2>
+    <p>Try a different ingredient or clear the filters.</p>
+    <button type="button" class="btn btn-primary" (click)="reset()">Clear filters</button>
+  </section>
 } @else {
   <div class="recipe-grid">
-    @for (recipe of recipes; track recipe.id) {
-      <a class="recipe-card" [routerLink]="['/recipes', recipe.id]">
-        <div class="meta">
-          <span class="cal">{{ recipe.calories }} kcal</span>
-          <span class="pro">{{ recipe.proteinG }}g protein</span>
+    @for (recipe of recipes(); track recipe.slug) {
+      <a class="recipe-card" [routerLink]="['/recipes', recipe.slug]">
+        <div
+          class="art"
+          [style.background]="'linear-gradient(135deg, ' + recipe.accent[0] + ', ' + recipe.accent[1] + ')'"
+        >
+          <span class="emoji" aria-hidden="true">{{ recipe.emoji }}</span>
+          <span class="badge">{{ recipe.type }}</span>
+          <span class="time">{{ recipe.prepMinutes }} min</span>
         </div>
-        <h2>{{ recipe.name }}</h2>
-        <p>{{ recipe.tagline }}</p>
+        <div class="body">
+          <h2>{{ recipe.name }}</h2>
+          <p class="desc">{{ recipe.description }}</p>
+          <ul class="ingredients" aria-label="Main ingredients">
+            @for (ing of recipe.mainIngredients; track ing) {
+              <li>{{ ing }}</li>
+            }
+          </ul>
+        </div>
       </a>
     }
   </div>

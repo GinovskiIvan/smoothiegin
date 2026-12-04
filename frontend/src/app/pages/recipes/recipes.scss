@@ -1,5 +1,5 @@
 .page-head {
-  padding: 2rem 0 1.5rem;
+  padding: 2rem 0 1.25rem;
 
   h1 {
     font-family: var(--font-display);
@@ -23,18 +23,108 @@
   text-transform: uppercase;
 }
 
-.status {
-  padding: 1rem 0 2rem;
-  color: var(--text-muted);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
-  &.error {
-    color: #ff7a7a;
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  @media (min-width: 720px) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.search {
+  flex: 1;
+
+  input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    &::placeholder {
+      color: var(--text-dim);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chip {
+  flex: 1;
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: var(--lime);
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #0a0c0a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  margin: 0.75rem 0 1rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.empty {
+  padding: 2rem 0 4rem;
+
+  h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    color: var(--text-muted);
   }
 }
 
 .recipe-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.1rem;
   padding-bottom: 3rem;
 
   @media (min-width: 600px) {
@@ -47,46 +137,98 @@
 }
 
 .recipe-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  padding: 1.25rem;
+  border-radius: 14px;
+  overflow: hidden;
   transition: border-color 0.15s, transform 0.15s;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     border-color: var(--lime);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
 
+  &:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+  }
+}
+
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+
+  .emoji {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  }
+
+  .badge,
+  .time {
+    position: absolute;
+    top: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+
+  .badge {
+    left: 0.7rem;
+  }
+
+  .time {
+    right: 0.7rem;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.1rem 1.25rem 1.25rem;
+
   h2 {
-    margin: 0.5rem 0 0.35rem;
+    margin: 0 0 0.4rem;
     font-family: var(--font-display);
     font-size: 1.25rem;
     text-transform: uppercase;
   }
 
-  p {
-    margin: 0;
+  .desc {
+    margin: 0 0 1rem;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 }
 
-.meta {
+.ingredients {
   display: flex;
-  gap: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
 
-  .cal {
-    color: var(--bottle-green);
-  }
-
-  .pro {
-    color: var(--lime);
+  li {
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
   }
 }

@@ -1,26 +1,19 @@
 .soon {
+  max-width: 34rem;
   padding: 4rem 0 5rem;
-  max-width: 32rem;
 
   h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 6vw, 3rem);
-    text-transform: uppercase;
     margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
   }
 
   p {
-    color: var(--text-muted);
-    line-height: 1.55;
     margin: 0 0 1.5rem;
+    color: var(--ink-muted);
   }
-}
 
-.eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--lime);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  p.eyebrow {
+    margin: 0 0 0.6rem;
+    color: var(--berry-700);
+  }
 }

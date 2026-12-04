@@ -101,3 +101,59 @@ export function recipeArt(recipe: {
 export function gradient(accent: [string, string]): string {
   return `linear-gradient(135deg, ${accent[0]}, ${accent[1]})`;
 }
+
+/** 16 -> "16", 16.0 -> "16", 2.5 -> "2.5"; null for missing values. */
+export function formatGrams(value: number | null | undefined): string | null {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return null;
+  }
+  return String(Math.round(value * 10) / 10);
+}
+
+/** Highest protein per serving the card meter fills to; anything above shows a full bar. */
+export const PROTEIN_METER_MAX_G = 40;
+
+/** Share of the protein meter to fill, 0-100. */
+export function proteinMeter(proteinG: number | null | undefined): number {
+  if (proteinG === null || proteinG === undefined || !(proteinG > 0)) {
+    return 0;
+  }
+  return Math.round(Math.min(proteinG / PROTEIN_METER_MAX_G, 1) * 100);
+}
+
+export interface MacroShare {
+  key: 'protein' | 'carbs' | 'fat';
+  label: string;
+  grams: number;
+  /** Percent of the calories that come from this macro (protein/carbs 4 kcal/g, fat 9 kcal/g). */
+  percent: number;
+}
+
+/**
+ * Splits the calories of a serving into protein, carbs and fat shares for the macro bar.
+ * Returns an empty list when the three values are not all known or add up to nothing.
+ */
+export function macroSplit(n: {
+  proteinG: number | null;
+  carbsG: number | null;
+  fatG: number | null;
+}): MacroShare[] {
+  if (n.proteinG === null || n.carbsG === null || n.fatG === null) {
+    return [];
+  }
+  const parts = [
+    { key: 'protein' as const, label: 'Protein', grams: n.proteinG, kcal: n.proteinG * 4 },
+    { key: 'carbs' as const, label: 'Carbs', grams: n.carbsG, kcal: n.carbsG * 4 },
+    { key: 'fat' as const, label: 'Fat', grams: n.fatG, kcal: n.fatG * 9 },
+  ];
+  const total = parts.reduce((sum, p) => sum + p.kcal, 0);
+  if (!(total > 0)) {
+    return [];
+  }
+  return parts.map(({ key, label, grams, kcal }) => ({
+    key,
+    label,
+    grams,
+    percent: Math.round((kcal / total) * 100),
+  }));
+}

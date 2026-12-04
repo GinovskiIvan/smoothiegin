@@ -5,7 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { RecipeDetail as Recipe, TagRef } from '../../models/recipe';
 import { RecipeApi } from '../../services/recipe-api';
-import { formatAmount, gradient, recipeArt } from '../../services/recipe-format';
+import { formatAmount, formatGrams, macroSplit, recipeArt } from '../../services/recipe-format';
 
 type State =
   | { status: 'loading' }
@@ -32,6 +32,7 @@ export class RecipeDetail {
   private readonly retry = signal(0);
 
   readonly formatAmount = formatAmount;
+  readonly grams = formatGrams;
 
   readonly state = toSignal(
     combineLatest([this.route.paramMap, toObservable(this.retry)]).pipe(
@@ -52,14 +53,22 @@ export class RecipeDetail {
     const s = this.state();
     return s.status === 'ready' ? s.recipe : null;
   });
-  readonly background = computed(() => {
-    const r = this.recipe();
-    return r ? gradient(recipeArt(r).accent) : '';
-  });
   readonly emoji = computed(() => {
     const r = this.recipe();
     return r ? recipeArt(r).emoji : '';
   });
+
+  readonly split = computed(() => {
+    const n = this.recipe()?.nutrition;
+    return n ? macroSplit(n) : [];
+  });
+  readonly splitLabel = computed(
+    () =>
+      'Calories from ' +
+      this.split()
+        .map((m) => `${m.label.toLowerCase()} ${m.percent}%`)
+        .join(', '),
+  );
 
   tagLink(tag: TagRef): Record<string, string> {
     return { [TAG_PARAM[tag.kind]]: tag.slug };

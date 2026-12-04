@@ -1,17 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
 
+/*
+ * Design tokens. The reasoning behind them lives in /DESIGN.md; change both together.
+ * Every text/background pair used below is at least WCAG AA (4.5:1).
+ */
 :root {
-  --bg: #0a0c0a;
-  --bg-elevated: #121612;
-  --border: #243024;
-  --text: #e8f0e8;
-  --text-muted: #9aab9a;
-  --text-dim: #6a7a6a;
-  --lime: #c8ff00;
-  --lime-dim: rgba(200, 255, 0, 0.35);
-  --bottle-green: #1f8a4c;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-display: 'Oswald', 'Inter', sans-serif;
+  /* Surfaces: warm off-white with a faint rose tint, white cards, one quiet band tone */
+  --canvas: #faf8f7;
+  --surface: #ffffff;
+  --band: #f3efed;
+  --line: #e8e2df;
+  --line-strong: #8c8187;
+
+  /* Text: soft plum-black */
+  --ink: #2b2327;
+  --ink-muted: #5a4f55;
+  --ink-soft: #6d6268;
+
+  /* Bubble berry: the single accent. Fills use the blush tints; text on blush uses berry-700+. */
+  --berry: #b0386b;
+  --berry-700: #8c2a56;
+  --berry-800: #7a2249;
+  --berry-100: #f8e6ee;
+  --berry-50: #fcf2f6;
+
+  /* Sage: quiet support for dietary tags and the smoothie/juice art */
+  --sage-700: #3f5a4a;
+  --sage-100: #e8efe9;
+  --sage-300: #b9cbbf;
+
+  --danger: #b42318;
+  --danger-100: #fdeceb;
+
+  /* Drink type, switched per card/page with .type-juice / .type-smoothie */
+  --tint: var(--sage-100);
+  --tint-ink: var(--sage-700);
+
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 18px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(43, 35, 39, 0.04), 0 4px 14px rgba(43, 35, 39, 0.05);
+  --shadow-lift: 0 2px 4px rgba(43, 35, 39, 0.05), 0 12px 28px rgba(43, 35, 39, 0.09);
+  --shadow-menu: 0 2px 6px rgba(43, 35, 39, 0.06), 0 16px 36px rgba(43, 35, 39, 0.12);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.type-juice {
+  --tint: var(--sage-100);
+  --tint-ink: var(--sage-700);
+}
+
+.type-smoothie {
+  --tint: var(--berry-100);
+  --tint-ink: var(--berry-700);
 }
 
 *,
@@ -29,56 +75,85 @@ body {
 
 body {
   font-family: var(--font-body);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
+  font-size: 1rem;
+  background: var(--canvas);
+  color: var(--ink);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(31, 138, 76, 0.18), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(200, 255, 0, 0.08), transparent);
-  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 a {
-  color: var(--lime);
+  color: var(--berry-700);
+  text-decoration-color: var(--berry-100);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.18s var(--ease);
+
+  &:hover {
+    text-decoration-color: var(--berry);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 3px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.7rem 1.25rem;
-  font-weight: 800;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.15s var(--ease);
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
 }
 
 .btn-primary {
-  background: var(--lime);
-  color: #0a0c0a;
-  border-color: var(--lime);
+  background: var(--berry);
+  color: var(--surface);
 
   &:hover {
-    background: #d6ff3d;
+    background: var(--berry-700);
   }
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
 
-  &:hover {
-    border-color: var(--lime);
-    color: var(--lime);
+  &:hover:not(:disabled) {
+    border-color: var(--ink);
   }
 }
 
@@ -92,12 +167,10 @@ a {
 }
 
 .eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--lime);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--berry-700);
 }
 
 /* Toggle buttons used by the recipe filters. */
@@ -106,103 +179,142 @@ a {
   align-items: center;
   gap: 0.35rem;
   min-height: 2.25rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.35rem 0.95rem;
   font: inherit;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 
   &:hover {
-    border-color: var(--lime);
-    color: var(--text);
+    border-color: var(--berry);
+    background: var(--berry-50);
   }
 
   &.active,
   &[aria-pressed='true'] {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: #0a0c0a;
+    background: var(--berry-100);
+    border-color: var(--berry);
+    color: var(--berry-800);
   }
 
   &.removable::after {
     content: '×';
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     line-height: 1;
   }
 
   &.danger {
-    border-color: rgba(255, 107, 107, 0.6);
-    color: #ffa8a8;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--lime);
-    outline-offset: 2px;
+    border-color: var(--danger);
+    background: var(--danger-100);
+    color: var(--danger);
   }
 
   .count {
-    font-weight: 600;
-    opacity: 0.7;
+    font-weight: 400;
+    opacity: 0.85;
   }
 }
 
 /* Read-only label pills on cards and detail pages. */
 .pill {
   display: inline-block;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text);
+  padding: 0.12rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  background: var(--band);
   text-decoration: none;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s var(--ease);
 
   &.dietary {
-    border-color: rgba(200, 255, 0, 0.45);
-    color: var(--lime);
+    background: var(--sage-100);
+    color: var(--sage-700);
   }
 
-  &.health_goal {
-    border-color: rgba(116, 192, 252, 0.5);
-    color: #a5d8ff;
+  a#{&}:hover {
+    background: var(--berry-100);
+    color: var(--berry-800);
   }
 }
 
 .field {
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.65rem 0.9rem;
+  padding: 0.6rem 1rem;
   font: inherit;
-  color: var(--text);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-field);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 
   &::placeholder {
-    color: var(--text-dim);
+    color: var(--ink-soft);
+  }
+
+  &:hover {
+    border-color: var(--ink-muted);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--lime);
-    outline-offset: 1px;
+    outline: none;
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px var(--berry-100);
   }
 }
 
 .text-link {
-  color: var(--lime);
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
 
-  &:hover {
-    text-decoration: underline;
+/*
+ * Stretched link: put .stretched on the one real anchor of a card and make the card
+ * position: relative. The anchor's ::after covers the whole card, so a click anywhere
+ * follows the link, while keyboard, screen reader names and open-in-new-tab keep working.
+ */
+.stretched {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--berry);
+    outline-offset: 3px;
+    border-radius: var(--radius-card);
+  }
+}
+
+/* Motion is decoration only: honour the OS setting by switching all of it off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

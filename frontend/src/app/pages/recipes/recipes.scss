@@ -2,19 +2,18 @@ $tablet: 640px;
 $desktop: 960px;
 
 .page-head {
-  padding: 2rem 0 1.25rem;
+  padding: 3rem 0 1.5rem;
 
   h1 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    text-transform: uppercase;
-    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    margin: 0 0 0.6rem;
   }
 
   .sub {
     margin: 0;
-    max-width: 44rem;
-    color: var(--text-muted);
+    max-width: 40rem;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
   }
 }
 
@@ -29,16 +28,16 @@ $desktop: 960px;
 }
 
 .results-head {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 
   .count {
     margin: 0;
-    color: var(--text-dim);
+    color: var(--ink-muted);
     font-size: 0.9rem;
   }
 }
 
-.active,
+div.active,
 .suggestions {
   display: flex;
   flex-wrap: wrap;
@@ -52,35 +51,42 @@ $desktop: 960px;
 .text-button {
   padding: 0.4rem;
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--lime);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--berry-700);
   background: none;
   border: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--berry-100);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: var(--berry);
+  }
 }
 
 .notice {
   padding: 1.5rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 
   h2 {
     margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    text-transform: uppercase;
+    font-size: 1.35rem;
   }
 
   p {
     margin: 0 0 1rem;
-    color: var(--text-muted);
+    color: var(--ink-muted);
   }
 }
 
 .recipe-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
   transition: opacity 0.15s;
 
   grid-template-columns: 1fr;
@@ -92,14 +98,31 @@ $desktop: 960px;
   @media (min-width: $desktop) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  > * {
+    animation: rise 0.4s var(--ease) both;
+  }
+
+  @for $i from 2 through 9 {
+    > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 40}ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .skeleton {
-  height: 320px;
-  background: linear-gradient(100deg, var(--bg-elevated) 40%, #1a201a 50%, var(--bg-elevated) 60%);
+  height: 380px;
+  background: linear-gradient(100deg, var(--band) 40%, var(--surface) 50%, var(--band) 60%);
   background-size: 200% 100%;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   animation: shimmer 1.2s infinite linear;
 }
 
@@ -114,8 +137,8 @@ $desktop: 960px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.5rem;
-  color: var(--text-muted);
+  margin-top: 1.75rem;
+  color: var(--ink-muted);
   font-size: 0.9rem;
 
   .btn:disabled {

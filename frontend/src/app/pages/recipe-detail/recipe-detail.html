@@ -21,13 +21,15 @@
 }
 
 @if (recipe(); as r) {
-  <article class="detail">
-    <header class="hero" [style.background]="background()">
-      <span class="emoji" aria-hidden="true">{{ emoji() }}</span>
+  <article class="detail" [class]="'detail type-' + r.type">
+    <header class="hero">
       <div class="hero-text">
         <p class="kind">{{ r.type }}</p>
         <h1>{{ r.name }}</h1>
         <p class="lead">{{ r.description }}</p>
+      </div>
+      <div class="hero-art" [style.background]="background()">
+        <span class="emoji" aria-hidden="true">{{ emoji() }}</span>
       </div>
     </header>
 

@@ -1,5 +1,5 @@
 @let r = recipe();
-<a class="recipe-card" [routerLink]="['/recipes', r.slug]">
+<a class="recipe-card" [class]="'type-' + r.type" [routerLink]="['/recipes', r.slug]">
   <div class="art" [style.background]="background()">
     <span class="emoji" aria-hidden="true">{{ art().emoji }}</span>
     <span class="badge">{{ r.type }}</span>

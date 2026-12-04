@@ -5,16 +5,15 @@ $desktop: 960px;
   padding: 2rem 0 1.25rem;
 
   h1 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    text-transform: uppercase;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.1;
     margin: 0 0 0.5rem;
   }
 
   .sub {
     margin: 0;
     max-width: 44rem;
-    color: var(--text-muted);
+    color: var(--ink-muted);
   }
 }
 
@@ -33,7 +32,7 @@ $desktop: 960px;
 
   .count {
     margin: 0;
-    color: var(--text-dim);
+    color: var(--ink-soft);
     font-size: 0.9rem;
   }
 }
@@ -54,33 +53,39 @@ $desktop: 960px;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--green-700);
   background: none;
   border: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--green-800);
+  }
 }
 
 .notice {
   padding: 1.5rem;
-  background: var(--bg-elevated);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 
   h2 {
     margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    text-transform: uppercase;
+    font-size: 1.4rem;
   }
 
   p {
     margin: 0 0 1rem;
-    color: var(--text-muted);
+    color: var(--ink-muted);
   }
 }
 
 .recipe-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   transition: opacity 0.15s;
 
   grid-template-columns: 1fr;
@@ -92,14 +97,31 @@ $desktop: 960px;
   @media (min-width: $desktop) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  > * {
+    animation: rise 0.45s var(--ease) both;
+  }
+
+  @for $i from 2 through 9 {
+    > :nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 40}ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 .skeleton {
   height: 320px;
-  background: linear-gradient(100deg, var(--bg-elevated) 40%, #1a201a 50%, var(--bg-elevated) 60%);
+  background: linear-gradient(100deg, var(--sand) 40%, #fff 50%, var(--sand) 60%);
   background-size: 200% 100%;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   animation: shimmer 1.2s infinite linear;
 }
 
@@ -115,7 +137,7 @@ $desktop: 960px;
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.5rem;
-  color: var(--text-muted);
+  color: var(--ink-muted);
   font-size: 0.9rem;
 
   .btn:disabled {

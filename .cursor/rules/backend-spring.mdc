@@ -1,0 +1,28 @@
+---
+description: Spring Boot 3 / Java 21 backend standards for SmoothieGin (layers, DTOs, errors, JPA).
+globs: backend/src/main/java/**/*.java,backend/src/main/resources/**/*.yml
+alwaysApply: false
+---
+
+# Spring Boot backend
+
+- Package root `com.smoothiegin`: `controller` -> `service` -> `repository`; `model` (entities),
+  `dto` (records), `importer`, `config`, `support`. Controllers never touch repositories.
+- Constructor injection, no field `@Autowired`. Java 21: use records for DTOs and immutable
+  criteria, `switch` expressions, `List.of`/`toList()`.
+- Never return entities from controllers; map to a `dto` record. Mirror any DTO change in
+  `frontend/src/app/models/recipe.ts`.
+- Validate and normalise request params in the controller (see `RecipeController`); bad input
+  returns `400` via `ResponseStatusException` (RFC 9457 problem details are enabled), missing
+  resources `404`. Use `Slugs.slugify` for slug-like params.
+- `spring.jpa.open-in-view=false` and `ddl-auto: validate`: load what you need in the service
+  transaction, and change the schema only with a Flyway migration (see the migration rule).
+- Sorting goes through the `RecipeSort` enum (open PR #8: codes `protein` default, `protein-asc`,
+  `calories`, `calories-desc`, `prep-time`, `newest`, `name`; on master `newest` default, `prepTime`,
+  `calories`, `name`). Every order must be total (end in lower(name), id) and put nulls last with
+  an explicit `CASE`, not `NULLS LAST`, so H2 and PostgreSQL agree. Unknown codes return `400`.
+- Dynamic filters go through `RecipeSpecifications`/`RecipeSearchCriteria`, not string-built JPQL.
+- Config in `application.yml` with env overrides; no secrets in the repo. App settings use the
+  `smoothiegin.*` prefix.
+- API is read-only today. A write endpoint needs a story that covers validation, auth decision and CORS methods.
+- Verify with `cd backend && ./mvnw test`.

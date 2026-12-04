@@ -1,0 +1,39 @@
+---
+description: Angular frontend standards for SmoothieGin (components, signals, services, styling).
+globs: frontend/src/**/*.ts,frontend/src/**/*.html,frontend/src/**/*.scss
+alwaysApply: false
+---
+
+# Angular frontend
+
+- Standalone components only. One folder per routed page in `pages/`, reusable pieces in
+  `components/`, HTTP in `services/*-api.ts`, pure logic in `services/*.ts`, API types in `models/`.
+- Each component uses `templateUrl` and `styleUrl`; no inline templates beyond trivial ones.
+- Use `inject()`, `input()`/`input.required()`, `signal`, `computed`, `toSignal`. Prefer signals over
+  getters and mutable fields in new code (`pages/thousand` is older and may be left as is).
+- Control flow with `@if`, `@for` (always `track`), `@switch`. No `*ngIf`/`*ngFor`.
+- State that defines what the user sees on `/recipes` belongs in the URL query params
+  (`services/recipe-query.ts`); keep that module pure and unit tested. The sort (`protein` default,
+  omitted from the URL when default, from open PR #8) mirrors the backend codes; add a new sort in
+  `SORT_OPTIONS` and the backend together.
+- HTTP: only through an injectable API service with typed responses; handle loading, error and
+  empty states in the page (see `recipes` and `recipe-detail`). 404 gets its own state.
+- Keep API types in `models/recipe.ts` identical to the backend DTO records. Change both together.
+- Design: follow `DESIGN.md` (Calm Berry: warm off-white `--canvas`, white `--surface`, `--ink`
+  text, one `--berry` accent `#b0386b`, `--sage-*` as quiet support, Manrope display + Inter body).
+  Use tokens from `src/styles.scss`; never raw hex, no second accent, no dark backgrounds, no
+  all-caps or italic display text. Berry fill is only for primary buttons, the count badge and the
+  protein meter/bar; use `--berry-100` blush tints elsewhere.
+- Whole-card links: a card that represents a recipe has exactly one real link, the title anchor with
+  `class="stretched"` inside a `position: relative` card (`::after` covers the card). No buttons or
+  other links inside a card (an exception needs a `DESIGN.md` change). Decorative text and emoji
+  are `aria-hidden`.
+- Protein and calories stay visible but quiet on every recipe surface (badges, thin meter);
+  reuse `recipe-format.ts` helpers (`formatGrams`, `proteinMeter`, `macroSplit`).
+- Style budget: `anyComponentStyle` in `frontend/angular.json` (8 kB error; the warning is 6 kB once
+  PR #5 lands, 4 kB before). Prefer shared tokens over duplicating styles.
+- Accessibility: semantic elements, labelled controls, visible focus, `aria-pressed`/`aria-expanded`
+  on toggles, never colour as the only signal.
+- Formatting: Prettier (`frontend/.prettierrc`, single quotes, width 100) and `.editorconfig`. Run
+  `npx prettier --write <changed files>`; do not reformat files you are not changing.
+- Verify with `npm test` and `npm run build` in `frontend/`.

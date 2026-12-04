@@ -1,0 +1,24 @@
+---
+description: Testing expectations for backend, frontend and dataset changes.
+globs: backend/src/test/**,frontend/src/**/*.spec.ts,data/validate.mjs
+alwaysApply: false
+---
+
+# Testing
+
+- Every behaviour change ships with tests; every bug fix with a regression test that fails before the fix.
+- **Backend** (JUnit 5, AssertJ, MockMvc): API tests extend `RecipeApiTestBase` so they run on H2
+  and PostgreSQL; add new endpoint cases there or in a new base-derived class. Fixtures are in
+  `backend/src/test/resources/datasets/` (small, deterministic; do not depend on the full dataset
+  except in `DatasetSeedTest`, which checks every filter option returns results and pins the
+  reference tag count). Test `400` and `404` paths, not only success. Sorting tests assert the full
+  order including ties and recipes without nutrition.
+- Postgres tests use Testcontainers when Docker is available, else are skipped; do not remove the skip logic.
+- **Frontend** (Vitest via `ng test`): `*.spec.ts` beside the file. Test pure logic in
+  `services/` without TestBed. Page tests use `HttpTestingController` and `RouterTestingHarness`
+  (see `pages/recipes/recipes.spec.ts`). Assert user-visible behaviour (text, URL), not internals.
+- **Dataset**: `node data/validate.mjs` must pass; a rule change in `validate.mjs` needs a case
+  that proves it rejects bad data.
+- No flaky tests: no real network, no sleeping, no dependence on current date or random order.
+- Commands: `cd backend && ./mvnw test`, `cd frontend && npm test && npm run build`,
+  `node data/validate.mjs`. Report which ones you ran in the PR.

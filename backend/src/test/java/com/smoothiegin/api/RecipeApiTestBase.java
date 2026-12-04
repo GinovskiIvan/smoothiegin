@@ -175,8 +175,7 @@ abstract class RecipeApiTestBase {
         // Green start and mango turmeric both have 3 g protein; fewer calories wins.
         expectOrder("sort=protein", PEANUT, ALMOND, BERRY, GREEN, MANGO, CITRUS);
         expectOrder("sort=protein&type=juice", GREEN, CITRUS);
-        expectOrder("sort=protein-asc", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
-        expectOrder("sort=PROTEIN_ASC", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
+        expectOrder("sort=PROTEIN", PEANUT, ALMOND, BERRY, GREEN, MANGO, CITRUS);
     }
 
     @Test
@@ -205,7 +204,6 @@ abstract class RecipeApiTestBase {
         jdbc.update("UPDATE recipe_nutrition SET protein_g = 10, calories = 200");
         expectOrder("sort=protein", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
         expectOrder("sort=calories", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
-        expectOrder("sort=protein-asc", ALMOND, BERRY, CITRUS, GREEN, MANGO, PEANUT);
     }
 
     @Test
@@ -214,7 +212,6 @@ abstract class RecipeApiTestBase {
         jdbc.update("UPDATE recipe_nutrition SET protein_g = NULL WHERE recipe_id = (SELECT id FROM recipes WHERE slug = ?)", ALMOND);
 
         expectOrder("sort=protein", BERRY, GREEN, MANGO, CITRUS, ALMOND, PEANUT);
-        expectOrder("sort=protein-asc", CITRUS, GREEN, MANGO, BERRY, ALMOND, PEANUT);
         expectOrder("sort=calories", GREEN, CITRUS, MANGO, BERRY, ALMOND, PEANUT);
         expectOrder("sort=calories-desc", ALMOND, BERRY, MANGO, CITRUS, GREEN, PEANUT);
         list("sort=protein").andExpect(jsonPath("$.items[5].calories").value(nullValue()))
@@ -253,8 +250,9 @@ abstract class RecipeApiTestBase {
     void rejectsInvalidParameters() throws Exception {
         list("type=tea").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("type must be one of: juice, smoothie, all"));
+        list("sort=protein-asc").andExpect(status().isBadRequest());
         list("sort=popular").andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail", containsString("protein, protein-asc, calories, calories-desc, prep-time, newest, name")));
+                .andExpect(jsonPath("$.detail", containsString("protein, calories, calories-desc, prep-time, newest, name")));
         list("page=0").andExpect(status().isBadRequest());
         list("size=500").andExpect(status().isBadRequest());
         list("maxPrepMinutes=0").andExpect(status().isBadRequest());

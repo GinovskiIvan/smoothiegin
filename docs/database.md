@@ -147,7 +147,7 @@ calorie filter and sort need it. Macros are nullable so that a recipe with parti
 be imported (with a warning).
 
 **Sorting.** `GET /api/recipes` defaults to `sort=protein` (most protein first). The nutrition sorts
-(`protein`, `protein-asc`, `calories`, `calories-desc`) put recipes with no `recipe_nutrition` row or a
+(`protein`, `calories`, `calories-desc`) put recipes with no `recipe_nutrition` row or a
 NULL macro last, using an explicit `CASE WHEN x IS NULL` key rather than `NULLS LAST`, so the order is the
 same on PostgreSQL and H2. Every order ends in `lower(name)` and `id`, so paging never repeats or skips a
 row. These ORDER BY keys are expressions, so the B-tree indexes below do not serve them; at this size the

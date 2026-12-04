@@ -29,15 +29,6 @@ public enum RecipeSort {
                     cb.asc(cb.lower(root.get("name"))), cb.asc(root.get("id")));
         }
     },
-    PROTEIN_ASC("protein-asc", "Least protein first, then fewest calories, then name") {
-        @Override
-        List<Order> orders(Root<Recipe> root, CriteriaBuilder cb) {
-            return List.of(
-                    nullsLast(cb, protein(root)), cb.asc(protein(root)),
-                    nullsLast(cb, calories(root)), cb.asc(calories(root)),
-                    cb.asc(cb.lower(root.get("name"))), cb.asc(root.get("id")));
-        }
-    },
     CALORIES("calories", "Fewest calories first, then most protein, then name") {
         @Override
         List<Order> orders(Root<Recipe> root, CriteriaBuilder cb) {
@@ -100,7 +91,7 @@ public enum RecipeSort {
     abstract List<Order> orders(Root<Recipe> root, CriteriaBuilder cb);
 
     /**
-     * Accepts "prep-time", "prepTime", "prep_time", "protein-asc" and so on: case, hyphens,
+     * Accepts "prep-time", "prepTime", "prep_time", "calories-desc" and so on: case, hyphens,
      * underscores and spaces are ignored.
      */
     public static Optional<RecipeSort> fromCode(String value) {

@@ -1,8 +1,7 @@
 import { RecipeType } from '../models/recipe';
 
 export type TypeFilter = RecipeType | 'all';
-export type RecipeSort =
-  'protein' | 'protein-asc' | 'calories' | 'calories-desc' | 'prep-time' | 'newest' | 'name';
+export type RecipeSort = 'protein' | 'calories' | 'calories-desc' | 'prep-time' | 'newest' | 'name';
 
 /**
  * Everything the recipe list can be filtered and sorted by. It lives in the URL; the query
@@ -47,7 +46,6 @@ export const DEFAULT_QUERY: RecipeQuery = {
 
 export const SORT_OPTIONS: { value: RecipeSort; label: string }[] = [
   { value: 'protein', label: 'Most protein' },
-  { value: 'protein-asc', label: 'Least protein' },
   { value: 'calories', label: 'Fewest calories' },
   { value: 'calories-desc', label: 'Most calories' },
   { value: 'prep-time', label: 'Shortest prep' },

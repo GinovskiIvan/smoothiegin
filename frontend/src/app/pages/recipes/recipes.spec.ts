@@ -198,7 +198,6 @@ describe('Recipes page', () => {
       expect(select.selectedOptions[0].textContent?.trim()).toBe('Most protein');
       expect([...select.options].map((o) => o.textContent?.trim())).toEqual([
         'Most protein',
-        'Least protein',
         'Fewest calories',
         'Most calories',
         'Shortest prep',

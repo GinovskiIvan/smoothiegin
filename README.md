@@ -134,7 +134,7 @@ commas (`dietary=vegan,nut-free`):
 | `exclude` | `yogurt` | No listed ingredient may be present |
 | `maxPrepMinutes` | `10` | Prep time ≤ value |
 | `minCalories`, `maxCalories` | `150`, `300` | Calories per serving, inclusive |
-| `sort` | `protein` (default), `protein-asc`, `calories`, `calories-desc`, `prep-time`, `newest`, `name` | Order of the list, see below. Unknown values return `400` |
+| `sort` | `protein` (default), `calories`, `calories-desc`, `prep-time`, `newest`, `name` | Order of the list, see below. Unknown values return `400` |
 | `page`, `size` | `1`, `12` | 1-based page; size 1–60 |
 
 Sort orders (every one is deterministic, ties fall through to the next key and end with name and id):
@@ -142,7 +142,6 @@ Sort orders (every one is deterministic, ties fall through to the next key and e
 | `sort` | Order |
 |--------|-------|
 | `protein` (default) | Most protein first, then fewest calories, then name |
-| `protein-asc` | Least protein first, then fewest calories, then name |
 | `calories` | Fewest calories first, then most protein, then name |
 | `calories-desc` | Most calories first, then most protein, then name |
 | `prep-time` | Shortest prep first, then most protein, then name |

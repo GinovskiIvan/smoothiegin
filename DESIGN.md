@@ -98,3 +98,39 @@ Don't
 - Introduce a second accent color, neon, or dark backgrounds.
 - Use hard or colored shadows, or heavy borders.
 - Rely on color alone to carry macro information.
+
+## 9. Logo and footer
+
+**Concept.** A tumbler of berry smoothie with a berry and a sage leaf resting on the rim. Glass = the drink, berry = the single accent, leaf = the fresh, plant-based side. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
+
+**Construction.** 48-unit square grid. Glass: a 30-wide tapered tumbler (top 18, bottom 46) drawn as a 3-unit plum-black rounded stroke. Smoothie: berry fill with a two-crest wave at y 28. Berry: r 5.5 circle centred at (31, 11.5), tucked behind the rim. Leaf: sage-700, one curve, top right of the berry. Two blush bubbles in the liquid (hidden in the single-colour version). The wordmark is 0.66x the mark height, 0.55em from the mark.
+
+**Clear space.** Half the mark height (the width of the berry plus a bit) on every side. Nothing else sits inside it.
+
+**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier stroke. On screens narrower than 400px the header shows the mark alone.
+
+**Colour variants.**
+
+| Variant | Where | Colours |
+| --- | --- | --- |
+| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | glass `--ink`, liquid and berry `--berry`, leaf `--sage-700`, "gin" `--berry` |
+| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | everything `currentColor` |
+| App icon | Favicon, touch icon, manifest | full-colour mark on a `--berry-100` tile |
+
+**Assets.** `app-logo` (`components/logo`) takes `variant` (`full` | `mark`), `tone` (`color` | `mono`), `collapse`, `size` and `label`; the SVG is inline so it uses the tokens. Standalone copies with literal hex: `public/logo-mark.svg`, `logo-mark-mono.svg`, `favicon.svg`. The PNG icons and `favicon.ico` are rasterised from `favicon.svg` (16, 32, 48, 180, 192, 512 px).
+
+**Accessibility.** The logo is `role="img"` with `aria-label="Smoothiegin"`; its parts are `aria-hidden`. The header and footer logo links are named "Smoothiegin, home", go to `/`, and show the global 2px berry focus ring around the lockup.
+
+**Footer.** `--band` background with a hairline top border. Left: lockup and a one-line tagline. Right: three link columns (Explore, Browse by goal, Coming soon) with small `--ink-muted` headings and `--ink` links that turn `--berry-700` with a berry underline on hover; only routes that exist, with filter URLs (`goal=post-workout`, `goal=muscle-gain`). Below a hairline: the estimates-not-medical-advice note and the copyright line, whose year is computed in code. Columns stack on phones (single column under 560px, three columns from 560px, lockup beside the columns from 900px). Footer text is at least `--ink-muted` on `--band` (6.8:1).
+
+Do
+
+- Use the full lockup on light surfaces; use the mark alone when width is tight.
+- Keep the berry the only saturated element; the leaf stays small.
+- Use the single-colour version when only one ink is available.
+
+Don't
+
+- Recolour the mark, add gradients, outlines or shadows, or put it on `--berry` or dark fills (use the mono version in `currentColor` with enough contrast instead).
+- Stretch, rotate, or set the wordmark in another font or all-caps.
+- Place "gin" in a second accent colour, or add bottles, ice or alcohol cues.

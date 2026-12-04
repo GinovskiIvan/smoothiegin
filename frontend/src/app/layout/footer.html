@@ -1,15 +1,33 @@
 <footer class="site-footer">
   <div class="footer-inner">
-    <div>
-      <p class="footer-brand">SmoothieGin</p>
-      <p class="footer-tag">Protein-forward juices and smoothies for training and recovery.</p>
+    <div class="footer-brand">
+      <a routerLink="/" class="footer-logo" aria-label="Smoothiegin, home">
+        <app-logo size="2.4rem" />
+      </a>
+      <p class="footer-tag">Protein-forward smoothies and juices for training and recovery.</p>
     </div>
-    <div class="footer-links">
-      <a routerLink="/recipes">Recipes</a>
-      <a routerLink="/thousand">1000-lb Club</a>
-      <a routerLink="/shop">Shop</a>
-      <a routerLink="/videos">Videos</a>
+
+    <nav class="footer-nav" aria-label="Footer">
+      @for (column of columns; track column.id) {
+        <section [attr.aria-labelledby]="column.id">
+          <h2 class="footer-title" [id]="column.id">{{ column.title }}</h2>
+          <ul>
+            @for (link of column.links; track link.label) {
+              <li>
+                <a [routerLink]="link.path" [queryParams]="link.query">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </nav>
+
+    <div class="footer-legal">
+      <p class="footer-note">
+        Nutrition values are estimates and not medical advice. Talk to a professional about your own
+        needs.
+      </p>
+      <p class="footer-copy">&copy; {{ year }} Smoothiegin. No alcohol, just good fuel.</p>
     </div>
-    <p class="footer-copy">&copy; {{ year }} SmoothieGin. No alcohol — just good fuel.</p>
   </div>
 </footer>

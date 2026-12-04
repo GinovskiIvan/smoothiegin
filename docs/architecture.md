@@ -58,7 +58,7 @@ Angular 22, standalone components, signals, SCSS, built with `@angular/build`, t
 | Folder | Contents |
 |--------|----------|
 | `pages/` | Routed screens: `home`, `recipes`, `recipe-detail`, `thousand`, `coming-soon` |
-| `components/` | Reusable UI: `recipe-card`, `recipe-filters` |
+| `components/` | Reusable UI: `recipe-card`, `recipe-filters`, `logo` (brand mark and lockup, see `DESIGN.md` section 9) |
 | `services/` | `recipe-api` (HTTP), `recipe-query` (URL/query model, pure functions), `recipe-format` (display helpers) |
 | `models/` | API types |
 | `layout/` | Header and footer |

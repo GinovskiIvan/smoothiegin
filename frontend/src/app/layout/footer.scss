@@ -1,7 +1,8 @@
 .site-footer {
+  position: relative;
   margin-top: auto;
-  border-top: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: var(--mint);
+  border-top: 4px solid var(--green-500);
 }
 
 .footer-inner {
@@ -13,35 +14,35 @@
 }
 
 .footer-brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--lime);
   margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green-800);
 }
 
 .footer-tag {
   margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.5rem 1.25rem;
 
   a {
-    color: var(--text-muted);
+    color: var(--green-800);
     text-decoration: none;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-size: 0.9rem;
     font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.18s var(--ease);
 
     &:hover {
-      color: var(--lime);
+      border-bottom-color: var(--citrus-500);
     }
   }
 }
@@ -49,5 +50,5 @@
 .footer-copy {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--text-dim);
+  color: var(--ink-muted);
 }

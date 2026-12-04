@@ -53,6 +53,9 @@ final class RecipeSpecifications {
             for (String slug : c.dietary()) {
                 predicates.add(hasAnyTag(root, query, cb, List.of(slug)));
             }
+            for (String slug : c.tags()) {
+                predicates.add(hasAnyTag(root, query, cb, List.of(slug)));
+            }
             if (!c.goals().isEmpty()) {
                 predicates.add(hasAnyTag(root, query, cb, c.goals()));
             }

@@ -91,7 +91,7 @@ public class RecipeService {
     private static RecipeDetailDto toDetail(Recipe r) {
         Nutrition n = r.getNutrition();
         NutritionDto nutrition = n == null ? null : new NutritionDto(n.getCalories(), n.getProteinG(),
-                n.getCarbsG(), n.getFatG(), n.getFiberG(), n.getSugarG());
+                n.getCarbsG(), n.getFatG(), n.getFiberG(), n.getSugarG(), n.isEstimate());
         List<IngredientLineDto> ingredients = r.getIngredients().stream().map(RecipeService::toLine).toList();
         List<SourceDto> sources = r.getSources().stream()
                 .map(s -> new SourceDto(s.getTitle(), s.getUrl()))

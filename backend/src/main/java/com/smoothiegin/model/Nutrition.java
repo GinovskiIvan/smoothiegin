@@ -27,17 +27,25 @@ public class Nutrition {
     @Column(table = Recipe.NUTRITION_TABLE, name = "sugar_g", precision = 6, scale = 1)
     private BigDecimal sugarG;
 
+    @Column(table = Recipe.NUTRITION_TABLE, name = "is_estimate")
+    private Boolean estimate;
+
     protected Nutrition() {
     }
 
     public Nutrition(Integer calories, BigDecimal proteinG, BigDecimal carbsG,
-                     BigDecimal fatG, BigDecimal fiberG, BigDecimal sugarG) {
+                     BigDecimal fatG, BigDecimal fiberG, BigDecimal sugarG, boolean estimate) {
         this.calories = calories;
         this.proteinG = proteinG;
         this.carbsG = carbsG;
         this.fatG = fatG;
         this.fiberG = fiberG;
         this.sugarG = sugarG;
+        this.estimate = estimate;
+    }
+
+    public boolean isEstimate() {
+        return estimate == null || estimate;
     }
 
     public Integer getCalories() {

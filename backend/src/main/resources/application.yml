@@ -23,14 +23,15 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  jackson:
+    generator:
+      write-bigdecimal-as-plain: true
 
 smoothiegin:
-  seed:
-    # Load the 12 original recipes (classpath:seed/original-recipes.json) when the recipes table is empty.
-    enabled: true
-  import:
-    # Upsert recipes from this file on startup if it exists. Relative paths resolve
-    # against the working directory, which is backend/ under `./mvnw spring-boot:run`.
-    file: ${SMOOTHIEGIN_IMPORT_FILE:../data/recipes.json}
-    # Stop the application after the startup import (useful for one-off imports).
+  dataset:
+    # The build copies ../data/recipes.json here. Point at file:/path/to/recipes.json to import another file.
+    location: ${SMOOTHIEGIN_DATASET:classpath:seed/recipes.json}
+    # sync: import when the file changed since the last import; if-empty; always; off
+    mode: sync
+    # Stop after the startup import, for one-off imports from the command line.
     exit-after-import: false

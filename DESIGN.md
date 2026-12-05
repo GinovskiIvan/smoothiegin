@@ -121,7 +121,7 @@ Don't
 
 **Accessibility.** The logo is `role="img"` with `aria-label="Smoothiegin"`; its parts are `aria-hidden`. The header and footer logo links are named "Smoothiegin, home", go to `/`, and show the global 2px berry focus ring around the lockup.
 
-**Footer.** `--band` background with a hairline top border. Left: lockup and a one-line tagline. Right: three link columns (Explore, Browse by goal, Coming soon) with small `--ink-muted` headings and `--ink` links that turn `--berry-700` with a berry underline on hover; only routes that exist, with filter URLs (`goal=post-workout`, `goal=muscle-gain`). Below a hairline: the estimates-not-medical-advice note and the copyright line, whose year is computed in code. Columns stack on phones (single column under 560px, three columns from 560px, lockup beside the columns from 900px). Footer text is at least `--ink-muted` on `--band` (6.8:1).
+**Footer.** `--band` background with a hairline top border. Left: lockup and the tagline "Berry-forward fuel for every training day." Right: three link columns (Explore, Browse by goal, Coming soon) with small `--ink-muted` headings and `--ink` links that turn `--berry-700` with a berry underline on hover; only routes that exist, with filter URLs (`goal=post-workout`, `goal=muscle-gain`). Below a hairline: the estimates-not-medical-advice note and `© {year} Smoothiegin.` (year computed in code). Columns stack on phones (single column under 560px, three columns from 560px, lockup beside the columns from 900px). Footer text is at least `--ink-muted` on `--band` (6.8:1).
 
 Do
 

@@ -17,7 +17,9 @@ describe('Footer', () => {
     const home = root.querySelector('a[aria-label="Smoothiegin, home"]');
     expect(home?.getAttribute('href')).toBe('/');
     expect(home?.querySelector('app-logo')?.getAttribute('aria-label')).toBe('Smoothiegin');
-    expect(root.querySelector('.footer-tag')?.textContent).toContain('Protein-forward');
+    expect(root.querySelector('.footer-tag')?.textContent).toContain(
+      'Berry-forward fuel for every training day',
+    );
   });
 
   it('lists recipe, goal and placeholder links with filter URLs', () => {

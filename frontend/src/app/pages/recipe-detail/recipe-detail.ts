@@ -53,9 +53,9 @@ export class RecipeDetail {
     const s = this.state();
     return s.status === 'ready' ? s.recipe : null;
   });
-  readonly emoji = computed(() => {
+  readonly art = computed(() => {
     const r = this.recipe();
-    return r ? recipeArt(r).emoji : '';
+    return r ? recipeArt(r) : null;
   });
 
   readonly split = computed(() => {

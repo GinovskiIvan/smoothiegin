@@ -1,7 +1,7 @@
 @let r = recipe();
 <article class="recipe-card" [class]="'type-' + r.type">
   <div class="art">
-    <span class="emoji" aria-hidden="true">{{ art().emoji }}</span>
+    <img class="photo" [src]="art().image" [alt]="''" width="640" height="480" loading="lazy" />
     <span class="badge">{{ r.type }}</span>
     <span class="time">{{ r.prepMinutes }} min</span>
   </div>

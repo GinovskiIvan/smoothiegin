@@ -54,6 +54,13 @@ describe('RecipeCard', () => {
     expect(el().querySelector('.macros')?.getAttribute('aria-label')).toBe('Nutrition per serving');
   });
 
+  it('shows a realistic drink photo instead of an emoji placeholder', () => {
+    render(recipe);
+    const photo = el().querySelector<HTMLImageElement>('.art img.photo');
+    expect(photo?.getAttribute('src')).toBe('/images/drinks/drink-berry-red.jpg');
+    expect(el().querySelector('.emoji')).toBeNull();
+  });
+
   it('omits the macro badges when nutrition is unknown', () => {
     render({ ...recipe, proteinG: null, calories: null });
     expect(el().querySelector('.macros')).toBeNull();

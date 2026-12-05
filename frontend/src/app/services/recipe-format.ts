@@ -31,51 +31,73 @@ export function formatAmount(line: Pick<IngredientLine, 'quantity' | 'unit'>): s
   return [formatQuantity(line.quantity), line.unit ?? ''].filter(Boolean).join(' ');
 }
 
+const DRINK_IMG = '/images/drinks';
+
+export type DrinkImage =
+  | 'berry-red'
+  | 'berry-purple'
+  | 'beet'
+  | 'chocolate'
+  | 'green'
+  | 'tropical'
+  | 'citrus'
+  | 'coconut'
+  | 'smoothie'
+  | 'juice';
+
 export interface RecipeArt {
+  /** Kept for tests and subtle fallbacks; cards/detail prefer `image`. */
   emoji: string;
+  /** Public path to a realistic drink photo. */
+  image: string;
   accent: [string, string];
 }
 
+function drinkImage(key: DrinkImage): string {
+  return `${DRINK_IMG}/drink-${key}.jpg`;
+}
+
 /** First keyword found in the main ingredients decides the card art. Order matters. */
-const ART_RULES: [RegExp, string, [string, string]][] = [
-  [/strawberr/, '🍓', ['#e64980', '#ffc9de']],
-  [/blueberr|blackberr|mixed berr|acai|açaí/, '🫐', ['#5f3dc4', '#b197fc']],
-  [/raspberr|cranberr|pomegranate|cherr/, '🍒', ['#c2255c', '#faa2c1']],
-  [/watermelon/, '🍉', ['#fa5252', '#ffa8a8']],
-  [/beet/, '🧃', ['#a61e4d', '#f783ac']],
-  [/cacao|cocoa|chocolate|coffee|espresso/, '🍫', ['#4a3728', '#a47551']],
-  [/peanut|almond|cashew|walnut/, '🥜', ['#b7791f', '#f1d9a0']],
-  [/avocado/, '🥑', ['#4f772d', '#a3c585']],
+const ART_RULES: [RegExp, string, DrinkImage, [string, string]][] = [
+  [/strawberr/, '🍓', 'berry-red', ['#e64980', '#ffc9de']],
+  [/blueberr|blackberr|mixed berr|acai|açaí/, '🫐', 'berry-purple', ['#5f3dc4', '#b197fc']],
+  [/raspberr|cranberr|pomegranate|cherr/, '🍒', 'berry-red', ['#c2255c', '#faa2c1']],
+  [/watermelon/, '🍉', 'berry-red', ['#fa5252', '#ffa8a8']],
+  [/beet/, '🧃', 'beet', ['#a61e4d', '#f783ac']],
+  [/cacao|cocoa|chocolate|coffee|espresso/, '🍫', 'chocolate', ['#4a3728', '#a47551']],
+  [/peanut|almond|cashew|walnut/, '🥜', 'chocolate', ['#b7791f', '#f1d9a0']],
+  [/avocado/, '🥑', 'green', ['#4f772d', '#a3c585']],
   [
     /matcha|kale|spinach|chard|greens|celery|cucumber|lettuce|parsley|wheatgrass/,
     '🥬',
+    'green',
     ['#2f9e44', '#a9e34b'],
   ],
-  [/mango/, '🥭', ['#f59f00', '#ffe066']],
-  [/pineapple/, '🍍', ['#fcc419', '#69db7c']],
-  [/carrot|pumpkin|sweet potato|turmeric/, '🥕', ['#f76707', '#ffc078']],
-  [/orange|grapefruit|clementine|tangerine|mandarin/, '🍊', ['#fab005', '#ff922b']],
-  [/lemon|lime/, '🍋', ['#d9e021', '#fcee21']],
-  [/peach|apricot|nectarine/, '🍑', ['#ff8787', '#ffd8a8']],
-  [/kiwi/, '🥝', ['#5c940d', '#c0eb75']],
-  [/pear/, '🍐', ['#94d82d', '#d8f5a2']],
-  [/apple/, '🍏', ['#66a80f', '#d8f5a2']],
-  [/grape/, '🍇', ['#7048e8', '#d0bfff']],
-  [/banana/, '🍌', ['#e8a33d', '#f1d9a0']],
-  [/tomato|pepper/, '🍅', ['#e03131', '#ff8787']],
-  [/coconut/, '🥥', ['#868e96', '#e9ecef']],
-  [/ginger/, '🫚', ['#d9a441', '#f3d9a4']],
+  [/mango/, '🥭', 'tropical', ['#f59f00', '#ffe066']],
+  [/pineapple/, '🍍', 'tropical', ['#fcc419', '#69db7c']],
+  [/carrot|pumpkin|sweet potato|turmeric/, '🥕', 'citrus', ['#f76707', '#ffc078']],
+  [/orange|grapefruit|clementine|tangerine|mandarin/, '🍊', 'citrus', ['#fab005', '#ff922b']],
+  [/lemon|lime/, '🍋', 'tropical', ['#d9e021', '#fcee21']],
+  [/peach|apricot|nectarine/, '🍑', 'tropical', ['#ff8787', '#ffd8a8']],
+  [/kiwi/, '🥝', 'green', ['#5c940d', '#c0eb75']],
+  [/pear/, '🍐', 'green', ['#94d82d', '#d8f5a2']],
+  [/apple/, '🍏', 'juice', ['#66a80f', '#d8f5a2']],
+  [/grape/, '🍇', 'berry-purple', ['#7048e8', '#d0bfff']],
+  [/banana/, '🍌', 'tropical', ['#e8a33d', '#f1d9a0']],
+  [/tomato|pepper/, '🍅', 'citrus', ['#e03131', '#ff8787']],
+  [/coconut/, '🥥', 'coconut', ['#868e96', '#e9ecef']],
+  [/ginger/, '🫚', 'citrus', ['#d9a441', '#f3d9a4']],
 ];
 
 /** Bases like almond milk or coconut water say little about how a drink looks. */
 const BASE_LIQUID = /\bmilk\b|\bwater\b|\bice\b|yogurt|kefir|\bjuice\b/;
 
 const FALLBACK: Record<RecipeType, RecipeArt> = {
-  juice: { emoji: '🧃', accent: ['#1f8a4c', '#c8ff00'] },
-  smoothie: { emoji: '🥤', accent: ['#1f8a4c', '#74c0fc'] },
+  juice: { emoji: '🧃', image: drinkImage('juice'), accent: ['#1f8a4c', '#c8ff00'] },
+  smoothie: { emoji: '🥤', image: drinkImage('smoothie'), accent: ['#1f8a4c', '#74c0fc'] },
 };
 
-/** Uses the recipe's own emoji/accent when it has them, otherwise derives both from its ingredients. */
+/** Uses the recipe's own emoji when set; photo is always derived from ingredients / type. */
 export function recipeArt(recipe: {
   type: RecipeType;
   emoji?: string | null;
@@ -88,14 +110,18 @@ export function recipeArt(recipe: {
   );
   let derived = FALLBACK[recipe.type];
   outer: for (const name of names.filter((n) => !BASE_LIQUID.test(n))) {
-    for (const [pattern, emoji, accent] of ART_RULES) {
+    for (const [pattern, emoji, imageKey, accent] of ART_RULES) {
       if (pattern.test(name)) {
-        derived = { emoji, accent };
+        derived = { emoji, image: drinkImage(imageKey), accent };
         break outer;
       }
     }
   }
-  return { emoji: recipe.emoji || derived.emoji, accent: recipe.accent ?? derived.accent };
+  return {
+    emoji: recipe.emoji || derived.emoji,
+    image: derived.image,
+    accent: recipe.accent ?? derived.accent,
+  };
 }
 
 export function gradient(accent: [string, string]): string {

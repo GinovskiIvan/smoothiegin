@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -125,9 +125,11 @@ export class Recipes {
       .subscribe((q) => this.apply(withChange(this.query(), { q: q.trim() }), true));
 
     // Follow URL changes made elsewhere (chip removal, back button) without fighting the user's typing.
+    // Read searchText untracked so keystrokes don't re-run this and wipe the box before debounce.
     effect(() => {
       const q = this.query().q;
-      if (q !== this.searchText().trim()) {
+      const typed = untracked(() => this.searchText().trim());
+      if (q !== typed) {
         this.searchText.set(q);
       }
     });

@@ -294,6 +294,20 @@ describe('Recipes page', () => {
       expect(TestBed.inject(Router).url).toBe('/recipes');
     });
 
+    it('keeps typed search text while the URL still has the old q', async () => {
+      const harness = await open('/recipes');
+      http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+      await settle(harness);
+      const recipes = harness.routeDebugElement!.componentInstance as Recipes;
+
+      recipes.onSearch('whey');
+      harness.detectChanges();
+      await settle(harness);
+
+      expect(recipes.searchText()).toBe('whey');
+      expect(TestBed.inject(Router).url).toBe('/recipes');
+    });
+
     it('keeps the whole-card link on the sorted list', async () => {
       const harness = await open('/recipes?sort=name');
       http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));

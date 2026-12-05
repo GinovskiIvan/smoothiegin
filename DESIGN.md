@@ -101,20 +101,20 @@ Don't
 
 ## 9. Logo and footer
 
-**Concept.** **The Pour** — a bold berry letter **S** pouring into a plum-black tumbler, with a sage droplet settling in the glass. The S is both the Smoothiegin initial and the smoothie itself; the glass is the vessel; the droplet is the fresh, plant-based accent. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
+**Concept.** A **drink only** — no letters or monogram. A bold tumbler filled with berry smoothie, a berry on the rim, and a small sage leaf. Thick plum-black outline so the silhouette holds on a t-shirt and at favicon size. The wordmark (lockup only) is "Smoothie" in plum-black with "gin" in berry, Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
 
-**Construction.** 48-unit square grid. Tumbler: tapered cup from y 21 to 44 (stroke 3, plum-black) with a quiet `--berry-100` fill for weight at small sizes. Pour: filled berry S whose top sits above the rim (y ≈ 3.5) and whose lower loop lands inside the glass (to y ≈ 31.5). Droplet: sage-700 teardrop centred near (26, 35). The wordmark is 0.66x the mark height, 0.55em from the mark.
+**Construction.** 48-unit square grid. Tumbler: tapered cup from y 15.5 to 46, berry fill, ink stroke 3.6. Rim berry: circle r 6 at (27.2, 10.2). Sage leaf tucked behind the berry top-right. Two soft `--berry-50` bubbles in the drink (hidden in mono). The wordmark is 0.66x the mark height, 0.55em from the mark.
 
 **Clear space.** Half the mark height on every side. Nothing else sits inside it.
 
-**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier glass stroke. On screens narrower than 400px the header shows the mark alone.
+**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier stroke. On screens narrower than 400px the header shows the mark alone.
 
 **Colour variants.**
 
 | Variant | Where | Colours |
 | --- | --- | --- |
-| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | glass stroke `--ink`, glass fill `--berry-100`, pour `--berry`, droplet `--sage-700`, "gin" `--berry` |
-| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | pour + droplet `currentColor`, glass stroke `currentColor`, blush fill off |
+| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | drink + rim berry `--berry`, glass stroke `--ink`, leaf `--sage-700`, bubbles `--berry-50`, "gin" `--berry` |
+| Single colour | One-ink print, stamps, t-shirts: `tone="mono"` or `logo-mark-mono.svg` | drink, berry, leaf and glass stroke in `currentColor`; bubbles off |
 | App icon | Favicon, touch icon, manifest | full-colour mark on a `--berry-100` tile |
 
 **Assets.** `app-logo` (`components/logo`) takes `variant` (`full` | `mark`), `tone` (`color` | `mono`), `collapse`, `size` and `label`; the SVG is inline so it uses the tokens. Standalone copies with literal hex: `public/logo-mark.svg`, `logo-mark-mono.svg`, `favicon.svg`. The PNG icons and `favicon.ico` are rasterised from `favicon.svg` (16, 32, 48, 180, 192, 512 px).
@@ -126,11 +126,11 @@ Don't
 Do
 
 - Use the full lockup on light surfaces; use the mark alone when width is tight.
-- Keep the berry the only saturated element; the sage droplet stays small.
+- Keep the berry the only saturated element; the sage leaf stays small.
 - Use the single-colour version when only one ink is available.
 
 Don't
 
 - Recolour the mark, add gradients, outlines or shadows, or put it on `--berry` or dark fills (use the mono version in `currentColor` with enough contrast instead).
 - Stretch, rotate, or set the wordmark in another font or all-caps.
-- Place "gin" in a second accent colour, redraw the monogram in another typeface, or add bottles, ice or alcohol cues.
+- Add letters or a monogram to the mark, place "gin" in a second accent colour, or add bottles, ice or alcohol cues.

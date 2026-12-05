@@ -55,7 +55,7 @@ Rules:
 - **Recipe card** — white, 1px hairline, 18px radius, soft shadow. Muted tint art (blush for smoothies, sage for juices) with the emoji, a small type pill and a minutes pill. Then title, **macro badges** (`16g protein` on blush, `205 kcal` on stone, plus a 4px protein meter scaled to 40 g), a three-line description, ingredient list and tag pills.
 - **Macro badge** — small pill, 0.85rem. Protein = blush with `--berry-800` text, calories = stone.
 - **Detail macros** — a blush protein stat and a stone calories stat, beside a thin 10px calorie-share bar (protein berry, carbs sage, fat stone) with a text legend. Below, quiet fact tiles (prep, serves, carbs, fat, fiber, sugar).
-- **Hero (home)** — no fill: text on the canvas, one white "Start with a goal" card with four links into pre-filtered lists, then a hairline-separated strip describing protein, calories and macro split.
+- **Hero (home)** — brand-led and quiet: full-bleed canvas with soft berry/sage atmosphere (token tints only), the lockup at hero scale, one headline, one short sentence, one CTA group (primary + ghost), and a large drink mark as the only visual. No goal cards, overlays, stat strips or numbered pillars. Below: one hairline-divided explore row with two plain text destinations (Recipes, 1000-lb Club).
 
 ### Whole-card links
 

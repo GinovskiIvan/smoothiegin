@@ -22,16 +22,16 @@
   fill: var(--sage-700);
 }
 
-.glass {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
+.bubble {
+  fill: var(--berry-50);
 }
 
-.bubble {
-  fill: #fff;
-  fill-opacity: 0.55;
+.letters {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .wordmark {
@@ -50,15 +50,17 @@
 :host(.tone-mono) {
   .berry,
   .leaf {
-    fill: currentColor;
-  }
-
-  .glass {
+    fill: none;
     stroke: currentColor;
+    stroke-width: 2.4;
   }
 
   .bubble {
     display: none;
+  }
+
+  .letters {
+    stroke: currentColor;
   }
 
   .wordmark,

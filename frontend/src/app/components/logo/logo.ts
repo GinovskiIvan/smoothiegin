@@ -4,7 +4,7 @@ export type LogoVariant = 'full' | 'mark';
 export type LogoTone = 'color' | 'mono';
 
 /**
- * The Smoothiegin logo: a tumbler of berry smoothie with a berry and a sage leaf on the rim,
+ * The Smoothiegin logo: an SG monogram on a bubbly berry cluster (with a sage accent bubble),
  * optionally followed by the Manrope wordmark. Construction and usage rules are in DESIGN.md.
  */
 @Component({
@@ -22,7 +22,7 @@ export type LogoTone = 'color' | 'mono';
   },
 })
 export class Logo {
-  /** `full` is mark plus wordmark, `mark` is the glass alone. */
+  /** `full` is mark plus wordmark, `mark` is the monogram alone. */
   readonly variant = input<LogoVariant>('full');
   /** `mono` paints everything in `currentColor`, for one-colour print or dark overlays. */
   readonly tone = input<LogoTone>('color');

@@ -101,20 +101,20 @@ Don't
 
 ## 9. Logo and footer
 
-**Concept.** A tumbler of berry smoothie with a berry and a sage leaf resting on the rim. Glass = the drink, berry = the single accent, leaf = the fresh, plant-based side. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
+**Concept.** An **SG monogram** drawn as a single fluid white stroke on a cluster of berry bubbles, with one small sage bubble as the supporting tone. The bubbles read as fruit and drink froth; the letters read as Smoothiegin. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
 
-**Construction.** 48-unit square grid. Glass: a 30-wide tapered tumbler (top 18, bottom 46) drawn as a 3-unit plum-black rounded stroke. Smoothie: berry fill with a two-crest wave at y 28. Berry: r 5.5 circle centred at (31, 11.5), tucked behind the rim. Leaf: sage-700, one curve, top right of the berry. Two blush bubbles in the liquid (hidden in the single-colour version). The wordmark is 0.66x the mark height, 0.55em from the mark.
+**Construction.** 48-unit square grid. Main berry disc (r 15.8 at 20.5, 27.2), a satellite berry bubble (r 8 at 35.2, 13.8), and a sage support bubble (r 4.7 at 38.8, 30.8). Two soft `--berry-50` highlight bubbles. SG: rounded stroke monogram (stroke 3.6, white) with S on the left and G interlocking on the right. The wordmark is 0.66x the mark height, 0.55em from the mark.
 
-**Clear space.** Half the mark height (the width of the berry plus a bit) on every side. Nothing else sits inside it.
+**Clear space.** Half the mark height on every side. Nothing else sits inside it.
 
-**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier stroke. On screens narrower than 400px the header shows the mark alone.
+**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier letter stroke. On screens narrower than 400px the header shows the mark alone.
 
 **Colour variants.**
 
 | Variant | Where | Colours |
 | --- | --- | --- |
-| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | glass `--ink`, liquid and berry `--berry`, leaf `--sage-700`, "gin" `--berry` |
-| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | everything `currentColor` |
+| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | berry bubbles `--berry`, sage bubble `--sage-700`, highlight bubbles `--berry-50`, SG white, "gin" `--berry` |
+| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | bubble outlines + SG in `currentColor` (fills off, highlights hidden) |
 | App icon | Favicon, touch icon, manifest | full-colour mark on a `--berry-100` tile |
 
 **Assets.** `app-logo` (`components/logo`) takes `variant` (`full` | `mark`), `tone` (`color` | `mono`), `collapse`, `size` and `label`; the SVG is inline so it uses the tokens. Standalone copies with literal hex: `public/logo-mark.svg`, `logo-mark-mono.svg`, `favicon.svg`. The PNG icons and `favicon.ico` are rasterised from `favicon.svg` (16, 32, 48, 180, 192, 512 px).
@@ -126,11 +126,11 @@ Don't
 Do
 
 - Use the full lockup on light surfaces; use the mark alone when width is tight.
-- Keep the berry the only saturated element; the leaf stays small.
+- Keep the berry the only saturated element; the sage bubble stays small.
 - Use the single-colour version when only one ink is available.
 
 Don't
 
 - Recolour the mark, add gradients, outlines or shadows, or put it on `--berry` or dark fills (use the mono version in `currentColor` with enough contrast instead).
 - Stretch, rotate, or set the wordmark in another font or all-caps.
-- Place "gin" in a second accent colour, or add bottles, ice or alcohol cues.
+- Place "gin" in a second accent colour, redraw the monogram in another typeface, or add bottles, ice or alcohol cues.

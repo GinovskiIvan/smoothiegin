@@ -1,31 +1,54 @@
 <section class="hero">
-  <div class="hero-stage">
-    <div class="hero-copy">
-      <p class="brand">
-        <app-logo variant="full" size="3.25rem" />
-      </p>
-      <h1>Fuel your training.</h1>
-      <p class="lead">Protein-forward juices and smoothies for every session.</p>
-      <div class="hero-actions">
-        <a routerLink="/recipes" class="btn btn-primary">Browse recipes</a>
-        <a routerLink="/thousand" class="btn btn-ghost">1000-lb Club</a>
-      </div>
-    </div>
+  <div class="hero-visual" aria-hidden="true">
+    <span class="glow"></span>
+    <app-logo class="drink" variant="mark" size="min(48vw, 14rem)" />
+  </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <span class="glow"></span>
-      <app-logo class="drink" variant="mark" size="min(52vw, 18rem)" />
-    </div>
+  <div class="hero-copy">
+    <p class="brand">
+      <app-logo variant="full" size="2.75rem" />
+    </p>
+    <h1>Blends for training days.</h1>
+    <p class="lead">
+      Protein-forward juices and smoothies, with time and calories on every recipe.
+    </p>
+    <a routerLink="/recipes" class="btn btn-primary">Browse recipes</a>
   </div>
 </section>
 
-<section class="explore" aria-label="Explore">
-  <a routerLink="/recipes" class="path">
-    <span class="path-title">Recipes</span>
-    <span class="path-hint">Protein and calories on every blend</span>
-  </a>
-  <a routerLink="/thousand" class="path">
-    <span class="path-title">1000-lb Club</span>
-    <span class="path-hint">Squat, bench, deadlift — track your total</span>
-  </a>
+<section class="fresh" aria-labelledby="fresh-heading">
+  <header class="section-head">
+    <h2 id="fresh-heading">Fresh blends</h2>
+    <p>High-protein picks to start with — open any card, or browse the full list.</p>
+  </header>
+
+  @let f = featured();
+
+  @if (f.loading) {
+    <ul class="recipe-grid skeletons" aria-hidden="true">
+      @for (i of skeletons; track i) {
+        <li class="skeleton"></li>
+      }
+    </ul>
+  } @else if (f.error) {
+    <p class="notice" role="status">
+      Recipes are taking a moment.
+      <a routerLink="/recipes" class="text-link">Browse the list</a>
+    </p>
+  } @else if (f.items.length) {
+    <div class="recipe-grid">
+      @for (recipe of f.items; track recipe.slug) {
+        <app-recipe-card [recipe]="recipe" />
+      }
+    </div>
+    <p class="more">
+      <a routerLink="/recipes" class="text-link">See all recipes →</a>
+    </p>
+  }
 </section>
+
+<p class="aside">
+  Also here:
+  <a routerLink="/thousand">1000-lb Club</a>
+  — squat, bench, and deadlift tracker.
+</p>

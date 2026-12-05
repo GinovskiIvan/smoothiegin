@@ -2,11 +2,9 @@
   display: block;
 }
 
-/* Full-bleed stage: break out of the shared .container without changing app shell. */
+/* Full-bleed via 100% of the unpadded page host — no 100vw (avoids scrollbar overflow). */
 .hero {
-  width: 100vw;
-  max-width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  width: 100%;
   padding: 3rem 0 4rem;
   background:
     radial-gradient(ellipse 70% 55% at 78% 42%, var(--berry-100) 0%, transparent 62%),
@@ -94,7 +92,9 @@ h1 {
 .explore {
   display: grid;
   gap: 0;
-  margin: 0.5rem 0 4rem;
+  max-width: 1100px;
+  margin: 0.5rem auto 4rem;
+  padding: 0 1.25rem;
   border-top: 1px solid var(--line);
   animation: home-rise 0.7s var(--ease) 0.2s both;
 

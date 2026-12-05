@@ -266,6 +266,34 @@ describe('Recipes page', () => {
       expect(sortSelect(el).value).toBe('protein');
     });
 
+    it('does not resurrect q from a pending search debounce after Clear all', async () => {
+      const harness = await open('/recipes?dietary=vegan');
+      http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));
+      await settle(harness);
+      const recipes = harness.routeDebugElement!.componentInstance as Recipes;
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+
+      vi.useFakeTimers();
+      try {
+        recipes.onSearch('whey');
+        recipes.clearAll();
+        const callsAfterClear = navigate.mock.calls.length;
+        expect(callsAfterClear).toBeGreaterThan(0);
+
+        await vi.advanceTimersByTimeAsync(350);
+        expect(navigate.mock.calls.length).toBe(callsAfterClear);
+      } finally {
+        vi.useRealTimers();
+        navigate.mockRestore();
+      }
+
+      for (const req of http.match((r) => r.url === '/api/recipes')) {
+        req.flush(page([RECIPE]));
+      }
+      await settle(harness);
+      expect(TestBed.inject(Router).url).toBe('/recipes');
+    });
+
     it('keeps the whole-card link on the sorted list', async () => {
       const harness = await open('/recipes?sort=name');
       http.expectOne((r) => r.url === '/api/recipes').flush(page([RECIPE]));

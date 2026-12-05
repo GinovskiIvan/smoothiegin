@@ -2,11 +2,12 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
+  EMPTY,
   Observable,
   Subject,
   catchError,
   combineLatest,
-  debounceTime,
+  delay,
   forkJoin,
   map,
   of,
@@ -65,7 +66,8 @@ export class Recipes {
   });
 
   readonly searchText = signal(this.query().q);
-  private readonly search$ = new Subject<string>();
+  /** `null` cancels any pending debounced search without applying it. */
+  private readonly search$ = new Subject<string | null>();
   private readonly retry = signal(0);
 
   readonly options = toSignal(
@@ -114,8 +116,12 @@ export class Recipes {
   );
 
   constructor() {
+    // switchMap + delay (not debounceTime): a new keystroke or clearAll cancels the pending emit.
     this.search$
-      .pipe(debounceTime(300), takeUntilDestroyed())
+      .pipe(
+        switchMap((q) => (q === null ? EMPTY : of(q).pipe(delay(300)))),
+        takeUntilDestroyed(),
+      )
       .subscribe((q) => this.apply(withChange(this.query(), { q: q.trim() }), true));
 
     // Follow URL changes made elsewhere (chip removal, back button) without fighting the user's typing.
@@ -151,6 +157,7 @@ export class Recipes {
   }
 
   clearAll(): void {
+    this.search$.next(null);
     this.searchText.set('');
     this.apply(DEFAULT_QUERY);
   }

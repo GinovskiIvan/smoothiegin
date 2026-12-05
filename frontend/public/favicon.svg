@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Smoothiegin</title>
+  <rect width="48" height="48" rx="11" fill="#f8e6ee"/>
+  <g transform="translate(24 24.5) scale(.88) translate(-24 -24)">
+    <path fill="#b0386b" d="M9.5 15.5h29l-3.4 25A5.2 5.2 0 0 1 30 46H18a5.2 5.2 0 0 1-5.1-5.5Z"/>
+    <path fill="none" stroke="#2b2327" stroke-width="3.8" stroke-linejoin="round" d="M9.5 15.5h29l-3.4 25A5.2 5.2 0 0 1 30 46H18a5.2 5.2 0 0 1-5.1-5.5Z"/>
+    <circle cx="18" cy="28" r="2.2" fill="#fcf2f6"/>
+    <circle cx="25.5" cy="32" r="1.5" fill="#fcf2f6"/>
+    <path fill="#3f5a4a" d="M29 4.8c5.2-.2 9 3.2 9.2 7.4-4.6.9-8.2-1.6-9.2-7.4Z"/>
+    <circle cx="27.2" cy="10.2" r="6" fill="#b0386b"/>
+  </g>
+</svg>

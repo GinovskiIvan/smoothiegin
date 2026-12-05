@@ -17,17 +17,12 @@
   gap: 1rem;
 }
 
-.wordmark {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+.brand {
+  display: inline-flex;
+  padding: 0.2rem 0.35rem;
+  margin-left: -0.35rem;
+  border-radius: var(--radius-field);
   text-decoration: none;
-
-  span {
-    color: var(--berry);
-  }
 }
 
 .nav-toggle {

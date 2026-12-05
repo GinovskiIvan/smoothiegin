@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Smoothiegin">
+  <title>Smoothiegin</title>
+  <path fill="#2b2327" d="M9.5 15.5h29l-3.4 25A5.2 5.2 0 0 1 30 46H18a5.2 5.2 0 0 1-5.1-5.5Z"/>
+  <path fill="none" stroke="#2b2327" stroke-width="3.6" stroke-linejoin="round" d="M9.5 15.5h29l-3.4 25A5.2 5.2 0 0 1 30 46H18a5.2 5.2 0 0 1-5.1-5.5Z"/>
+  <path fill="#2b2327" d="M29 4.8c5.2-.2 9 3.2 9.2 7.4-4.6.9-8.2-1.6-9.2-7.4Z"/>
+  <circle cx="27.2" cy="10.2" r="6" fill="#2b2327"/>
+</svg>

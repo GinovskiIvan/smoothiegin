@@ -1,0 +1,73 @@
+:host {
+  --mark-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.mark {
+  display: block;
+  flex: none;
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+
+.drink {
+  fill: var(--berry);
+}
+
+.glass {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+}
+
+.leaf {
+  fill: var(--sage-700);
+}
+
+.bubble {
+  fill: var(--berry-50);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: calc(var(--mark-size) * 0.66);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.gin {
+  color: var(--berry);
+}
+
+:host(.tone-mono) {
+  .drink,
+  .leaf {
+    fill: currentColor;
+  }
+
+  .glass {
+    stroke: currentColor;
+  }
+
+  .bubble {
+    display: none;
+  }
+
+  .wordmark,
+  .gin {
+    color: currentColor;
+  }
+}
+
+@media (max-width: 399.98px) {
+  :host(.collapse) .wordmark {
+    display: none;
+  }
+}

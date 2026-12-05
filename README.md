@@ -1,3 +1,5 @@
+<img src="frontend/public/logo-mark.svg" alt="Smoothiegin logo" width="72" height="72">
+
 # SmoothieGin
 
 **Fitness is a fundamental part of life.** SmoothieGin pairs kitchen fuel with strength culture — protein-forward juices and smoothies for training and recovery, in a calm, light look with a single bubble-berry accent. Protein and calories are always in view. Not a sugary juice bar. Not a generic gym app. The look is documented in [DESIGN.md](DESIGN.md).

@@ -4,7 +4,7 @@ export type LogoVariant = 'full' | 'mark';
 export type LogoTone = 'color' | 'mono';
 
 /**
- * The Smoothiegin logo: an SG monogram on a bubbly berry cluster (with a sage accent bubble),
+ * The Smoothiegin logo: a berry "S" pour into a tumbler with a sage droplet,
  * optionally followed by the Manrope wordmark. Construction and usage rules are in DESIGN.md.
  */
 @Component({

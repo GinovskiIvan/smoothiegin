@@ -101,20 +101,20 @@ Don't
 
 ## 9. Logo and footer
 
-**Concept.** An **SG monogram** drawn as a single fluid white stroke on a cluster of berry bubbles, with one small sage bubble as the supporting tone. The bubbles read as fruit and drink froth; the letters read as Smoothiegin. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
+**Concept.** **The Pour** — a bold berry letter **S** pouring into a plum-black tumbler, with a sage droplet settling in the glass. The S is both the Smoothiegin initial and the smoothie itself; the glass is the vessel; the droplet is the fresh, plant-based accent. The wordmark is "Smoothie" in plum-black with "gin" in berry, set in Manrope 800 at -0.03em. "Gin" is only the name; the mark has no alcohol imagery.
 
-**Construction.** 48-unit square grid. Main berry disc (r 15.8 at 20.5, 27.2), a satellite berry bubble (r 8 at 35.2, 13.8), and a sage support bubble (r 4.7 at 38.8, 30.8). Two soft `--berry-50` highlight bubbles. SG: rounded stroke monogram (stroke 3.6, white) with S on the left and G interlocking on the right. The wordmark is 0.66x the mark height, 0.55em from the mark.
+**Construction.** 48-unit square grid. Tumbler: tapered cup from y 21 to 44 (stroke 3, plum-black) with a quiet `--berry-100` fill for weight at small sizes. Pour: filled berry S whose top sits above the rim (y ≈ 3.5) and whose lower loop lands inside the glass (to y ≈ 31.5). Droplet: sage-700 teardrop centred near (26, 35). The wordmark is 0.66x the mark height, 0.55em from the mark.
 
 **Clear space.** Half the mark height on every side. Nothing else sits inside it.
 
-**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier letter stroke. On screens narrower than 400px the header shows the mark alone.
+**Minimum size.** Full lockup: mark 24px high (about 100px wide). Mark alone: 16px; below 24px use `favicon.svg`, which is the same mark on a blush tile with a slightly heavier glass stroke. On screens narrower than 400px the header shows the mark alone.
 
 **Colour variants.**
 
 | Variant | Where | Colours |
 | --- | --- | --- |
-| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | berry bubbles `--berry`, sage bubble `--sage-700`, highlight bubbles `--berry-50`, SG white, "gin" `--berry` |
-| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | bubble outlines + SG in `currentColor` (fills off, highlights hidden) |
+| Full colour | Header, footer, on `--canvas`, `--surface`, `--band` | glass stroke `--ink`, glass fill `--berry-100`, pour `--berry`, droplet `--sage-700`, "gin" `--berry` |
+| Single colour | One-ink print, stamps, overlays: `tone="mono"` or `logo-mark-mono.svg` | pour + droplet `currentColor`, glass stroke `currentColor`, blush fill off |
 | App icon | Favicon, touch icon, manifest | full-colour mark on a `--berry-100` tile |
 
 **Assets.** `app-logo` (`components/logo`) takes `variant` (`full` | `mark`), `tone` (`color` | `mono`), `collapse`, `size` and `label`; the SVG is inline so it uses the tokens. Standalone copies with literal hex: `public/logo-mark.svg`, `logo-mark-mono.svg`, `favicon.svg`. The PNG icons and `favicon.ico` are rasterised from `favicon.svg` (16, 32, 48, 180, 192, 512 px).
@@ -126,7 +126,7 @@ Don't
 Do
 
 - Use the full lockup on light surfaces; use the mark alone when width is tight.
-- Keep the berry the only saturated element; the sage bubble stays small.
+- Keep the berry the only saturated element; the sage droplet stays small.
 - Use the single-colour version when only one ink is available.
 
 Don't

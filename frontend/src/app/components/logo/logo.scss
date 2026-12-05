@@ -14,24 +14,23 @@
   height: var(--mark-size);
 }
 
-.berry {
+.glass-fill {
+  fill: var(--berry-100);
+}
+
+.glass {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pour {
   fill: var(--berry);
 }
 
 .leaf {
   fill: var(--sage-700);
-}
-
-.bubble {
-  fill: var(--berry-50);
-}
-
-.letters {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .wordmark {
@@ -48,18 +47,16 @@
 }
 
 :host(.tone-mono) {
-  .berry,
-  .leaf {
+  .glass-fill {
     fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
   }
 
-  .bubble {
-    display: none;
+  .pour,
+  .leaf {
+    fill: currentColor;
   }
 
-  .letters {
+  .glass {
     stroke: currentColor;
   }
 

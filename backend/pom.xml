@@ -17,6 +17,13 @@
   <name>smoothiegin-backend</name>
   <description>SmoothieGin API — fitness nutrition + strength</description>
 
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+
   <properties>
     <java.version>21</java.version>
   </properties>

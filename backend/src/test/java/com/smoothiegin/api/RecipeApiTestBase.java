@@ -52,6 +52,8 @@ abstract class RecipeApiTestBase {
 
     @BeforeEach
     void loadSampleRecipes() throws IOException {
+        jdbc.update("DELETE FROM user_favorites");
+        jdbc.update("DELETE FROM users");
         jdbc.update("DELETE FROM recipes");
         importer.importJson(sample(), "sample-recipes.json");
     }

@@ -73,6 +73,10 @@ public class RecipeService {
                 .toList();
     }
 
+    public RecipeSummaryDto toSummaryDto(Recipe r) {
+        return toSummary(r);
+    }
+
     private static RecipeSummaryDto toSummary(Recipe r) {
         Nutrition n = r.getNutrition();
         List<String> mainIngredients = r.getIngredients().stream()

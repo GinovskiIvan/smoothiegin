@@ -110,3 +110,62 @@ goals by V4 in open PR #7). Recipe content comes only from the dataset.
 - CORS is hard-coded to `http://localhost:4200`.
 - Postgres API tests need Docker (Testcontainers) or `SMOOTHIEGIN_TEST_POSTGRES_URL`; without
   either they are skipped, so CI must provide Docker.
+
+## 7. Social and training roadmap (sketch)
+
+Planning only (Epics 8–12). No code in the stories PR. Epic 8 (accounts) is implemented elsewhere;
+everything below assumes JWT-authenticated `/api/me/**`, a `users` table with display name/handle,
+daily protein and calorie goal fields, and an optional moderator role. All new migrations stay
+additive and H2-portable. Entities stay behind DTO records.
+
+### Data model sketch
+
+```mermaid
+erDiagram
+    users ||--o{ nutrition_log_entries : logs
+    users ||--o{ challenge_memberships : joins
+    users ||--o{ user_follows : "follower"
+    users ||--o{ activity_posts : authors
+    users ||--o{ community_recipes : authors
+    recipes ||--o{ nutrition_log_entries : "optional shake"
+    challenges ||--o{ challenge_memberships : ""
+    challenge_memberships ||--o{ challenge_progress : ""
+    badges ||--o{ user_badges : ""
+    users ||--o{ user_badges : ""
+    activity_posts ||--o{ post_likes : ""
+    activity_posts ||--o{ post_comments : ""
+    community_recipes ||--o{ community_recipe_ratings : ""
+```
+
+| Area | Tables (indicative) | Notes |
+|------|---------------------|-------|
+| Epic 9 | `nutrition_log_entries` | Per user/day; `kind` freeform \| recipe \| post-workout-shake; snapshot macros; optional FK to catalogue `recipes` |
+| Epic 10 | `challenges`, `challenge_memberships`, `challenge_progress`, `badges`, `user_badges` | Types: protein-streak, weekly, thousand-lb |
+| Epic 11 | `user_follows`, `activity_posts`, `post_likes`, `post_comments`, `content_reports` | Soft-hide for moderation; feed joins follows → posts |
+| Epic 12 | `community_recipes` (+ steps/ingredients/nutrition), `community_recipe_ratings` | Separate from dataset importer; status draft/published/withdrawn |
+
+### API sketch
+
+| Epic | Endpoints (indicative) |
+|------|------------------------|
+| 9 | `GET/POST /api/me/nutrition-log`, `PATCH/DELETE /api/me/nutrition-log/{id}`, `GET /api/me/nutrition-log/progress` |
+| 10 | `GET /api/challenges`, `POST /api/me/challenges/{slug}/join`, progress + `GET /api/challenges/{slug}/leaderboard`, `GET /api/me/badges` |
+| 11 | `POST/DELETE /api/me/following/{id}`, `GET /api/me/feed`, `POST /api/me/posts`, likes/comments, report/hide |
+| 12 | `/api/me/community-recipes` drafts, publish, `GET /api/community-recipes`, ratings `PUT/DELETE` |
+
+### Frontend surfaces
+
+`/log`, `/challenges`, `/feed`, `/community` (names flexible), plus signed-in affordances on recipe
+detail ("log as post-workout shake") and profile follow controls. Calm Berry tokens only; protein
+and calories stay quiet badges/meters; whole-card links for recipe-like cards.
+
+### Risks
+
+- Auth and CORS must widen carefully beyond localhost when accounts ship.
+- `CorsConfig` today allows only `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`. Epics 9 and 12 sketch
+  `PATCH` for nutrition-log and community-recipe draft updates; the first story that ships those
+  endpoints (9.1, else 12.1) must add `PATCH` to `allowedMethods` or browser preflights will fail.
+- Feed and leaderboard queries need indexes early; avoid N+1 on like/comment counts.
+- Community recipes must not be confused with editorial catalogue slugs in routes or SEO.
+- User text (posts, comments, health notes) stays free of product-owned medical claims; moderation
+  is report/hide only in v1.

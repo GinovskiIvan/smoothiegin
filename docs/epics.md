@@ -36,11 +36,11 @@ Goal: every PR proves the repo is healthy.
 
 ### Epic 1: Recipe favorites (M)
 
-Goal: a lifter can save recipes and come back to them. Decision needed: browser-only first.
+Goal: a lifter can save recipes and come back to them. Browser-only first; server sync after Epic 8.
 
 - 1.1 Favorite toggle on card and detail, stored in `localStorage`, signal-based service with unit tests.
 - 1.2 `/favorites` page listing saved recipes (fetch by slug, handle recipes that no longer exist).
-- 1.3 Optional: sync favorites server-side once accounts exist (blocked, needs an accounts decision).
+- 1.3 Sync favorites server-side once Epic 8 accounts land (unblocked by Epic 8; story owned with accounts work).
 
 ### Epic 4: Accessibility (M)
 
@@ -89,6 +89,64 @@ payments; start with an analyst brief, not stories.
 
 - 0.6 Calmer homepage: brand-led hero, fewer competing sections — see
   [`stories/0.6-calmer-homepage.md`](stories/0.6-calmer-homepage.md).
+
+## Social and training roadmap (dependency order)
+
+These epics assume **Epic 8 (accounts)** exists. Stories for Epic 8 are owned by a separate
+accounts/login effort (JWT auth, profile with daily protein/calorie goals, server-side favorites)
+and are intentionally not authored here. Build 9 → 10 for training loops; 11 can proceed in
+parallel after Epic 8; 12 can proceed after Epic 8 and benefits from 11.4 if public submissions
+need reporting.
+
+### Epic 8: Accounts and identity (M, prerequisite — stories elsewhere)
+
+Goal: a lifter can register, sign in (JWT), maintain a profile with daily protein and calorie
+targets, and sync favorites. **Do not duplicate stories here**; treat this epic as landed when
+the accounts PR merges.
+
+- Authn/authz for `/api/me/**`, public display name/handle, optional moderator role for Epic 11.4.
+- Profile goals are personal planning aids, not medical advice.
+
+### Epic 9: Training and nutrition log (M)
+
+Goal: daily protein and calorie progress against profile goals, including logging a catalogue
+recipe as a post-workout shake.
+
+- [9.1](stories/9.1-nutrition-log-schema-api.md) Nutrition log schema and day-entry API
+- [9.2](stories/9.2-daily-nutrition-progress-api.md) Daily progress against goals API
+- [9.3](stories/9.3-nutrition-log-page.md) `/log` page with meters and free-form entries
+- [9.4](stories/9.4-log-recipe-as-shake.md) Log catalogue recipe as post-workout shake from detail
+
+### Epic 10: Challenges (M)
+
+Goal: join challenges, log progress, earn badges and appear on a leaderboard (protein streaks,
+weekly goals, 1000-lb club).
+
+- [10.1](stories/10.1-challenges-schema-join-api.md) Catalogue, schema, join/leave API
+- [10.2](stories/10.2-challenge-progress-logging.md) Progress for streak, weekly and 1000-lb types
+- [10.3](stories/10.3-badges-and-leaderboard-api.md) Badges and paginated leaderboard
+- [10.4](stories/10.4-challenges-ui.md) Challenges UI
+
+### Epic 11: Follow graph and activity feed (L)
+
+Goal: follow members; posts with optional photo and macros; likes, comments, pagination; basic
+moderation (report/hide).
+
+- [11.1](stories/11.1-follow-graph-api.md) Follow graph API
+- [11.2](stories/11.2-activity-posts-feed-api.md) Posts and home feed API
+- [11.3](stories/11.3-post-likes-and-comments.md) Likes and comments API
+- [11.4](stories/11.4-basic-feed-moderation.md) Report and hide moderation API
+- [11.5](stories/11.5-feed-and-follow-ui.md) Feed and follow UI
+
+### Epic 12: Community recipes and ratings (M)
+
+Goal: user-submitted recipes with macro estimates, publish to a public community list, and
+1–5 ratings. Editorial `data/recipes.json` stays the catalogue source of truth.
+
+- [12.1](stories/12.1-community-recipe-drafts-macros.md) Drafts and macro calculation API
+- [12.2](stories/12.2-publish-community-recipes.md) Publish and public community list/detail
+- [12.3](stories/12.3-community-recipe-ratings.md) Ratings API
+- [12.4](stories/12.4-community-recipes-ui.md) Submit, browse and rate UI
 
 ## Parking lot
 

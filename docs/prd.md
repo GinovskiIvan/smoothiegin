@@ -64,9 +64,14 @@ explainer/calculator is the community hook.
 
 ### Out of scope for now
 
-User accounts, payments, a real webshop, workout video hosting, admin UI for recipes, user-submitted
-recipes, native apps. Visual decisions live in `DESIGN.md` (Calm Berry, from open PR #5); this PRD
-does not restate them.
+Payments, a real webshop, workout video hosting, native apps, and a full admin CMS for editorial
+recipes. Visual decisions live in `DESIGN.md` (Calm Berry); this PRD does not restate them.
+
+**Moved onto the social/training roadmap** (see §7 and [`epics.md`](epics.md)): accounts and
+profile goals (Epic 8, stories owned separately), nutrition log (Epic 9), challenges (Epic 10),
+follow graph and activity feed (Epic 11), community-submitted recipes and ratings (Epic 12).
+Editorial `data/recipes.json` remains the catalogue source of truth; community recipes are a
+separate surface.
 
 ## 4. Functional requirements (existing, for regression reference)
 
@@ -106,12 +111,29 @@ does not restate them.
 
 ## 7. Roadmap
 
-Epics and their stories are in [`epics.md`](epics.md). Proposed order: Epic 5 (CI) first because it
-protects everything else, then Epic 1 (favorites), Epic 4 (accessibility follow-ups), Epic 2
-(shopping list), Epic 3 (remaining nutrition views), Epic 6 (data quality).
+Epics and their stories are in [`epics.md`](epics.md).
+
+**Near-term (catalogue polish).** Epic 5 (CI) first because it protects everything else, then
+Epic 1 (favorites), Epic 4 (accessibility follow-ups), Epic 2 (shopping list), Epic 3 (remaining
+nutrition views), Epic 6 (data quality).
+
+**Social and training (after accounts).** Dependency order:
+
+| Order | Epic | Outcome |
+|-------|------|---------|
+| 0 | Epic 8 — Accounts and identity | JWT auth, profile with daily protein/calorie goals, server favorites (stories owned by the accounts effort; assumed present before 9–12) |
+| 1 | Epic 9 — Training and nutrition log | Daily log, progress vs goals, log catalogue recipe as post-workout shake |
+| 2 | Epic 10 — Challenges | Protein streaks, weekly challenges, 1000-lb progress, badges, leaderboard |
+| 3 | Epic 11 — Follow graph and activity feed | Follows, posts (optional photo/macros), likes, comments, basic moderation |
+| 4 | Epic 12 — Community recipes and ratings | Member drafts, macro estimates, publish, 1–5 ratings |
+
+Architecture and data/API sketches for 8–12 live in [`architecture.md`](architecture.md#7-social-and-training-roadmap-sketch).
+Stories are sized for one PR each under `docs/stories/`.
 
 ## 8. Open questions
 
 Carried over from `docs/database.md`: canonical ingredients, per-recipe publish dates, titled
-sources. Product questions: should favorites sync across devices (needs accounts) or stay in the
-browser? Are nutrition goals personal targets or just a comparison aid?
+sources. Favorites stay browser-only until Epic 8, then sync (story 1.3 with accounts). Nutrition
+goals are personal daily targets on the profile (Epic 8), used by the nutrition log and protein
+streaks—not medical advice. Still open: community recipe photo storage (URL vs upload), lift units
+for 1000-lb challenges (kg vs lb), and whether the home feed includes the author's own posts.

@@ -231,3 +231,9 @@ smoothiegin/
 - Webshop
 - Workout videos
 - Recipe-book shop
+
+---
+
+## License
+
+MIT, see [LICENSE](LICENSE).

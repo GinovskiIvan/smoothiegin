@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, of, startWith, switchMap } from 'rxjs';
+import { FavoriteToggle } from '../../components/favorite-toggle/favorite-toggle';
 import { RecipeDetail as Recipe, TagRef } from '../../models/recipe';
 import { RecipeApi } from '../../services/recipe-api';
 import { formatAmount, formatGrams, macroSplit, recipeArt } from '../../services/recipe-format';
@@ -22,7 +23,7 @@ const TAG_PARAM: Record<TagRef['kind'], string> = {
 @Component({
   selector: 'app-recipe-detail',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FavoriteToggle],
   templateUrl: './recipe-detail.html',
   styleUrl: './recipe-detail.scss',
 })

@@ -105,3 +105,77 @@
     }
   }
 }
+
+.signup {
+  color: var(--berry-800) !important;
+  background: var(--berry-100);
+
+  &:hover {
+    background: var(--berry-50) !important;
+  }
+}
+
+.account {
+  position: relative;
+
+  .account-trigger {
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      color: var(--berry-800);
+      background: var(--berry-100);
+    }
+  }
+
+  .account-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 0.35rem;
+    padding: 0.45rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-field);
+    box-shadow: var(--shadow-menu);
+
+    @media (min-width: 768px) {
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      right: 0;
+      min-width: 11rem;
+      margin-top: 0;
+      z-index: 20;
+    }
+
+    a,
+    button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-field);
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--band);
+        color: var(--berry-800);
+      }
+    }
+  }
+}

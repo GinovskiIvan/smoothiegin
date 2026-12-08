@@ -25,7 +25,10 @@
     <header class="hero">
       <div class="hero-text">
         <p class="kind">{{ r.type }}</p>
-        <h1>{{ r.name }}</h1>
+        <div class="title-row">
+          <h1>{{ r.name }}</h1>
+          <app-favorite-toggle [slug]="r.slug" [name]="r.name" />
+        </div>
         <p class="lead">{{ r.description }}</p>
       </div>
       <div class="hero-art">

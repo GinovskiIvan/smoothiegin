@@ -35,3 +35,7 @@ smoothiegin:
     mode: sync
     # Stop after the startup import, for one-off imports from the command line.
     exit-after-import: false
+  security:
+    # Override in every real environment. Never commit a production secret.
+    jwt-secret: ${SMOOTHIEGIN_JWT_SECRET:dev-only-smoothiegin-jwt-secret-change-me}
+    jwt-expiration-ms: ${SMOOTHIEGIN_JWT_EXPIRATION_MS:604800000}

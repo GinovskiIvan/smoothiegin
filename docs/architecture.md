@@ -31,7 +31,8 @@ Spring Boot 3.3, Java 21, Maven wrapper, packages under `com.smoothiegin`:
 | `model` | JPA entities and enums with attribute converters |
 | `dto` | Immutable records returned by the API. Entities are never serialized |
 | `importer` | Dataset parser, validation, upsert-by-slug, startup sync (`smoothiegin.dataset.*` properties) |
-| `config`, `support` | CORS, slug helper |
+| `config`, `support` | CORS, Spring Security filter chain, slug helper |
+| `security` | Stateless JWT (Bearer), BCrypt password hashing, current-user helper |
 
 Key decisions:
 
@@ -48,8 +49,10 @@ Key decisions:
 - Filter semantics: dietary flags and general tags must all match, health goals match any,
   include/exclude match ingredient names case-insensitively by substring.
 
-API surface (details in the README): `GET /api/health`, `/api/recipes`, `/api/recipes/{slug}`,
-`/api/tags`, `/api/ingredients`. Read-only today.
+API surface (details in the README): public `GET /api/health`, `/api/recipes`, `/api/recipes/{slug}`,
+`/api/tags`, `/api/ingredients`; public `POST /api/auth/signup` and `/api/auth/login`; authenticated
+`/api/me` (profile) and `/api/me/favorites`. JWT secret from `smoothiegin.security.jwt-secret` /
+`SMOOTHIEGIN_JWT_SECRET` (never commit a real secret).
 
 ## 3. Frontend (`frontend/`)
 
@@ -57,11 +60,12 @@ Angular 22, standalone components, signals, SCSS, built with `@angular/build`, t
 
 | Folder | Contents |
 |--------|----------|
-| `pages/` | Routed screens: `home`, `recipes`, `recipe-detail`, `thousand`, `coming-soon` |
-| `components/` | Reusable UI: `recipe-card`, `recipe-filters`, `logo` (brand mark and lockup, see `DESIGN.md` section 9) |
-| `services/` | `recipe-api` (HTTP), `recipe-query` (URL/query model, pure functions), `recipe-format` (display helpers) |
+| `pages/` | Routed screens: `home`, `recipes`, `recipe-detail`, `thousand`, `login`, `signup`, `profile`, `favorites`, `coming-soon` |
+| `components/` | Reusable UI: `recipe-card`, `recipe-filters`, `favorite-toggle`, `logo` (brand mark and lockup, see `DESIGN.md` section 9) |
+| `services/` | `recipe-api` (HTTP), `recipe-query` (URL/query model, pure functions), `recipe-format` (display helpers), `auth` / `auth-api`, `favorites` |
+| `guards/`, `interceptors/` | `authGuard` for profile/favorites; Bearer token interceptor |
 | `models/` | API types |
-| `layout/` | Header and footer |
+| `layout/` | Header (account menu) and footer |
 
 Key decisions:
 
@@ -95,7 +99,7 @@ goals by V4 in open PR #7). Recipe content comes only from the dataset.
 |---------|-------|-----------|
 | Local run | `docker compose up -d`, `./mvnw spring-boot:run`, `npm start` | |
 | No Docker | `-Dspring-boot.run.profiles=h2` | |
-| Config | `application.yml` with env overrides (`.env.example`) | Production profile and secrets handling undefined |
+| Config | `application.yml` with env overrides (`.env.example`); JWT secret via `SMOOTHIEGIN_JWT_SECRET` | Production profile still light; rotate JWT secret per environment |
 | CI | None | Epic 5 (story 5.1 is ready) |
 | Deployment | None | Not planned in v1 |
 | Observability | Spring defaults, `/api/health` | Actuator and structured logs if deployed |
@@ -113,10 +117,11 @@ goals by V4 in open PR #7). Recipe content comes only from the dataset.
 
 ## 7. Social and training roadmap (sketch)
 
-Planning only (Epics 8–12). No code in the stories PR. Epic 8 (accounts) is implemented elsewhere;
-everything below assumes JWT-authenticated `/api/me/**`, a `users` table with display name/handle,
-daily protein and calorie goal fields, and an optional moderator role. All new migrations stay
-additive and H2-portable. Entities stay behind DTO records.
+Epics 9–12 are planning sketches until built. Epic 8 accounts land in story
+[`8.1`](stories/8.1-accounts-login.md) (JWT `/api/auth` and `/api/me/**`, `users` /
+`user_favorites`, profile protein/calorie goals). Everything below assumes that baseline plus an
+optional moderator role later. All new migrations stay additive and H2-portable. Entities stay
+behind DTO records.
 
 ### Data model sketch
 
@@ -163,8 +168,8 @@ and calories stay quiet badges/meters; whole-card links for recipe-like cards.
 
 - Auth and CORS must widen carefully beyond localhost when accounts ship.
 - `CorsConfig` today allows only `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`. Epics 9 and 12 sketch
-  `PATCH` for nutrition-log and community-recipe draft updates; the first story that ships those
-  endpoints (9.1, else 12.1) must add `PATCH` to `allowedMethods` or browser preflights will fail.
+  `PATCH` for nutrition-log and community-recipe draft updates (`CorsConfig` already allows
+  `PATCH` alongside GET/POST/PUT/DELETE).
 - Feed and leaderboard queries need indexes early; avoid N+1 on like/comment counts.
 - Community recipes must not be confused with editorial catalogue slugs in routes or SEO.
 - User text (posts, comments, health notes) stays free of product-owned medical claims; moderation

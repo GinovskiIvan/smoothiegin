@@ -1,0 +1,61 @@
+<section class="profile-page">
+  <div class="profile-card">
+    <p class="eyebrow">Your goals</p>
+    <h1>Profile</h1>
+    <p class="lead">
+      Signed in as <strong>{{ email() }}</strong
+      >. Set quiet daily targets — estimates, not medical advice.
+    </p>
+
+    @if (error(); as message) {
+      <p class="form-error" role="alert">{{ message }}</p>
+    }
+    @if (message(); as ok) {
+      <p class="form-ok" role="status">{{ ok }}</p>
+    }
+
+    <form (ngSubmit)="save()" novalidate>
+      <label>
+        <span>Display name</span>
+        <input
+          type="text"
+          name="displayName"
+          required
+          maxlength="80"
+          [(ngModel)]="displayName"
+          [disabled]="saving()"
+        />
+      </label>
+      <div class="goals">
+        <label>
+          <span>Daily protein goal (g)</span>
+          <input
+            type="number"
+            name="dailyProteinGoal"
+            min="1"
+            max="400"
+            [(ngModel)]="dailyProteinGoal"
+            [disabled]="saving()"
+          />
+        </label>
+        <label>
+          <span>Daily calorie goal</span>
+          <input
+            type="number"
+            name="dailyCalorieGoal"
+            min="1"
+            max="10000"
+            [(ngModel)]="dailyCalorieGoal"
+            [disabled]="saving()"
+          />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Save profile' }}
+        </button>
+        <a routerLink="/favorites" class="btn btn-ghost">View favorites</a>
+      </div>
+    </form>
+  </div>
+</section>

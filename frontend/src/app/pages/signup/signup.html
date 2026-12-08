@@ -1,0 +1,57 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">Account</p>
+    <h1>Create account</h1>
+    <p class="lead">Save favorites and set daily protein and calorie goals for training days.</p>
+
+    @if (error(); as message) {
+      <p class="form-error" role="alert">{{ message }}</p>
+    }
+
+    <form (ngSubmit)="submit()" novalidate>
+      <label>
+        <span>Display name</span>
+        <input
+          type="text"
+          name="displayName"
+          autocomplete="nickname"
+          required
+          maxlength="80"
+          [(ngModel)]="displayName"
+          [disabled]="submitting()"
+        />
+      </label>
+      <label>
+        <span>Email</span>
+        <input
+          type="email"
+          name="email"
+          autocomplete="email"
+          required
+          [(ngModel)]="email"
+          [disabled]="submitting()"
+        />
+      </label>
+      <label>
+        <span>Password</span>
+        <input
+          type="password"
+          name="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+          [(ngModel)]="password"
+          [disabled]="submitting()"
+        />
+      </label>
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ submitting() ? 'Creating…' : 'Sign up' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      Already have an account?
+      <a routerLink="/login" [queryParams]="route.snapshot.queryParams">Log in</a>
+    </p>
+  </div>
+</section>

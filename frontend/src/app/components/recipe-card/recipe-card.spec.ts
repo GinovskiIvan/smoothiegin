@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { RecipeSummary } from '../../models/recipe';
+import { Auth } from '../../services/auth';
+import { Favorites } from '../../services/favorites';
 import { RecipeCard } from './recipe-card';
 
 const recipe: RecipeSummary = {
@@ -29,7 +32,23 @@ describe('RecipeCard', () => {
     fixture.detectChanges();
   }
 
-  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: Auth, useValue: { isLoggedIn: () => false } },
+        {
+          provide: Favorites,
+          useValue: {
+            slugs: () => new Set<string>(),
+            isFavorite: () => false,
+            ensureLoaded: () => of([]),
+            toggle: () => of(false),
+          },
+        },
+      ],
+    }),
+  );
 
   it('renders exactly one link, to the recipe detail page, named after the recipe', () => {
     render(recipe);
@@ -39,11 +58,12 @@ describe('RecipeCard', () => {
     expect(links[0].textContent?.trim()).toBe('Watermelon Peach Yogurt');
   });
 
-  it('stretches that link over the whole card and has no other interactive elements', () => {
+  it('stretches that link over the whole card and allows only the favorite button as another control', () => {
     render(recipe);
     const card = el().querySelector('article.recipe-card') as HTMLElement;
     expect(card.querySelector('h2 > a.stretched')).not.toBeNull();
-    expect(card.querySelectorAll('button, input, select, textarea, [tabindex]')).toHaveLength(0);
+    expect(card.querySelectorAll('button')).toHaveLength(1);
+    expect(card.querySelector('button.favorite')?.getAttribute('aria-pressed')).toBe('false');
   });
 
   it('shows protein and calories as macro badges', () => {

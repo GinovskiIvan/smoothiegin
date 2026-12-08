@@ -17,6 +17,23 @@ erDiagram
     tags ||--o{ recipe_tags : ""
     recipes ||--o{ recipe_sources : ""
     sources ||--o{ recipe_sources : ""
+    users ||--o{ user_favorites : saves
+    recipes ||--o{ user_favorites : "favorited by"
+    users {
+        bigint id PK
+        varchar email UK "lowercased"
+        varchar password_hash "BCrypt"
+        varchar display_name
+        int daily_protein_goal "nullable 1-400"
+        int daily_calorie_goal "nullable 1-10000"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    user_favorites {
+        bigint user_id PK,FK
+        bigint recipe_id PK,FK
+        timestamptz created_at
+    }
 
     recipes {
         bigint id PK
@@ -100,6 +117,7 @@ erDiagram
 | V2 | `V2__reference_tags.sql` | Controlled vocabularies: 7 dietary flags, 10 health goals, 6 general tags |
 | V3 | `V3__dataset_imports.sql` | Import audit table used by the startup sync |
 | V4 | `V4__fitness_tags.sql` | Four fitness health goals: `muscle-gain`, `recovery`, `meal-replacement`, `cutting` |
+| V5 | `V5__users_and_favorites.sql` | `users` (email, BCrypt hash, display name, daily protein/calorie goals) and `user_favorites` |
 
 These replace the v0 skeleton's `V1__create_recipes.sql` and `V2__seed_recipes.sql`, which no code
 used. If you ran the skeleton locally, Flyway will report a checksum mismatch. Reset the volume

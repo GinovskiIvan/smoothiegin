@@ -92,18 +92,17 @@ payments; start with an analyst brief, not stories.
 
 ## Social and training roadmap (dependency order)
 
-These epics assume **Epic 8 (accounts)** exists. Stories for Epic 8 are owned by a separate
-accounts/login effort (JWT auth, profile with daily protein/calorie goals, server-side favorites)
-and are intentionally not authored here. Build 9 → 10 for training loops; 11 can proceed in
+These epics assume **Epic 8 (accounts)** exists. Build 9 → 10 for training loops; 11 can proceed in
 parallel after Epic 8; 12 can proceed after Epic 8 and benefits from 11.4 if public submissions
 need reporting.
 
-### Epic 8: Accounts and identity (M, prerequisite — stories elsewhere)
+### Epic 8: Accounts and identity (M, prerequisite)
 
 Goal: a lifter can register, sign in (JWT), maintain a profile with daily protein and calorie
-targets, and sync favorites. **Do not duplicate stories here**; treat this epic as landed when
-the accounts PR merges.
+targets, and sync favorites.
 
+- [8.1](stories/8.1-accounts-login.md) Sign-up, login, logout, profile goals, server favorites
+  (**review** on the accounts PR)
 - Authn/authz for `/api/me/**`, public display name/handle, optional moderator role for Epic 11.4.
 - Profile goals are personal planning aids, not medical advice.
 

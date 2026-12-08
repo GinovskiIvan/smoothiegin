@@ -62,16 +62,25 @@ explainer/calculator is the community hook.
 | Sorting: `protein` (default), `protein-asc`, `calories`, `calories-desc`, `prep-time`, `newest`, `name`; "Sort by" select in the filter bar | #8 | Deterministic, ties end with name and id; recipes without nutrition sort last |
 | Calm Berry design system, quiet protein and calorie badges on cards and detail, macro split bar, whole-card links, WCAG AA contrast | #5 | Documented in `DESIGN.md` |
 
+### Built with story 8.1 (accounts)
+
+| Capability | Where | Notes |
+|------------|-------|-------|
+| Sign-up, login, logout; JWT Bearer auth; BCrypt passwords | `/api/auth/*`, `/api/me`, Angular login/signup | Secret from `SMOOTHIEGIN_JWT_SECRET` |
+| Profile: display name, daily protein and calorie goals | `/profile`, `PUT /api/me` | Estimates only; no medical claims |
+| Server favorites: add, remove, list | `/favorites`, card/detail toggle, `/api/me/favorites` | Public recipe APIs stay unauthenticated |
+
 ### Out of scope for now
 
-Payments, a real webshop, workout video hosting, native apps, and a full admin CMS for editorial
-recipes. Visual decisions live in `DESIGN.md` (Calm Berry); this PRD does not restate them.
+OAuth / social login, email verification, password reset, payments, a real webshop, workout video
+hosting, admin UI for editorial recipes, native apps. Visual decisions live in `DESIGN.md`
+(Calm Berry); this PRD does not restate them.
 
-**Moved onto the social/training roadmap** (see §7 and [`epics.md`](epics.md)): accounts and
-profile goals (Epic 8, stories owned separately), nutrition log (Epic 9), challenges (Epic 10),
-follow graph and activity feed (Epic 11), community-submitted recipes and ratings (Epic 12).
-Editorial `data/recipes.json` remains the catalogue source of truth; community recipes are a
-separate surface.
+**On the social/training roadmap** (see §7 and [`epics.md`](epics.md)): accounts and profile goals
+are story [8.1](stories/8.1-accounts-login.md) (in review on this PR); nutrition log (Epic 9),
+challenges (Epic 10), follow graph and activity feed (Epic 11), community-submitted recipes and
+ratings (Epic 12). Editorial `data/recipes.json` remains the catalogue source of truth; community
+recipes are a separate surface.
 
 ## 4. Functional requirements (existing, for regression reference)
 
@@ -121,7 +130,7 @@ nutrition views), Epic 6 (data quality).
 
 | Order | Epic | Outcome |
 |-------|------|---------|
-| 0 | Epic 8 — Accounts and identity | JWT auth, profile with daily protein/calorie goals, server favorites (stories owned by the accounts effort; assumed present before 9–12) |
+| 0 | Epic 8 — Accounts and identity | JWT auth, profile with daily protein/calorie goals, server favorites ([8.1](stories/8.1-accounts-login.md), in review; assumed present before 9–12) |
 | 1 | Epic 9 — Training and nutrition log | Daily log, progress vs goals, log catalogue recipe as post-workout shake |
 | 2 | Epic 10 — Challenges | Protein streaks, weekly challenges, 1000-lb progress, badges, leaderboard |
 | 3 | Epic 11 — Follow graph and activity feed | Follows, posts (optional photo/macros), likes, comments, basic moderation |
@@ -133,7 +142,9 @@ Stories are sized for one PR each under `docs/stories/`.
 ## 8. Open questions
 
 Carried over from `docs/database.md`: canonical ingredients, per-recipe publish dates, titled
-sources. Favorites stay browser-only until Epic 8, then sync (story 1.3 with accounts). Nutrition
-goals are personal daily targets on the profile (Epic 8), used by the nutrition log and protein
-streaks—not medical advice. Still open: community recipe photo storage (URL vs upload), lift units
-for 1000-lb challenges (kg vs lb), and whether the home feed includes the author's own posts.
+sources. Favorites now sync server-side for signed-in users (story 8.1); browser-only draft 1.1 is
+superseded for that path. Nutrition goals are personal daily targets on the profile (Epic 8 / 8.1),
+used by the nutrition log and protein streaks—not medical advice. Still open: password reset /
+email verification timing, whether goals should drive list filters later, community recipe photo
+storage (URL vs upload), lift units for 1000-lb challenges (kg vs lb), and whether the home feed
+includes the author's own posts.

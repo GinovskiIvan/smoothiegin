@@ -2,11 +2,12 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RecipeSummary } from '../../models/recipe';
 import { formatGrams, proteinMeter, recipeArt } from '../../services/recipe-format';
+import { FavoriteToggle } from '../favorite-toggle/favorite-toggle';
 
 @Component({
   selector: 'app-recipe-card',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FavoriteToggle],
   templateUrl: './recipe-card.html',
   styleUrl: './recipe-card.scss',
 })

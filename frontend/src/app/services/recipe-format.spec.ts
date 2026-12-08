@@ -39,7 +39,7 @@ describe('formatAmount', () => {
 });
 
 describe('recipeArt', () => {
-  it('prefers the recipe’s own emoji and accent', () => {
+  it('prefers the recipe’s own emoji and accent, with a photo from ingredients', () => {
     expect(
       recipeArt({
         type: 'juice',
@@ -47,30 +47,41 @@ describe('recipeArt', () => {
         accent: ['#000000', '#ffffff'],
         mainIngredients: ['Mango'],
       }),
-    ).toEqual({ emoji: '🥬', accent: ['#000000', '#ffffff'] });
+    ).toEqual({
+      emoji: '🥬',
+      image: '/images/drinks/drink-tropical.jpg',
+      accent: ['#000000', '#ffffff'],
+    });
   });
 
-  it('derives art from the first recognisable main ingredient', () => {
-    expect(
-      recipeArt({ type: 'smoothie', mainIngredients: ['Frozen mango chunks', 'Spinach'] }).emoji,
-    ).toBe('🥭');
-    expect(recipeArt({ type: 'juice', mainIngredients: ['Raw beetroots', 'Apple'] }).emoji).toBe(
-      '🧃',
-    );
+  it('derives photo and emoji from the first recognisable main ingredient', () => {
+    const mango = recipeArt({
+      type: 'smoothie',
+      mainIngredients: ['Frozen mango chunks', 'Spinach'],
+    });
+    expect(mango.emoji).toBe('🥭');
+    expect(mango.image).toBe('/images/drinks/drink-tropical.jpg');
+    const beet = recipeArt({ type: 'juice', mainIngredients: ['Raw beetroots', 'Apple'] });
+    expect(beet.emoji).toBe('🧃');
+    expect(beet.image).toBe('/images/drinks/drink-beet.jpg');
   });
 
   it('skips base liquids like almond milk', () => {
-    expect(
-      recipeArt({
-        type: 'smoothie',
-        mainIngredients: ['Unsweetened almond milk', 'Frozen strawberries'],
-      }).emoji,
-    ).toBe('🍓');
+    const art = recipeArt({
+      type: 'smoothie',
+      mainIngredients: ['Unsweetened almond milk', 'Frozen strawberries'],
+    });
+    expect(art.emoji).toBe('🍓');
+    expect(art.image).toBe('/images/drinks/drink-berry-red.jpg');
   });
 
-  it('falls back to a type default', () => {
-    expect(recipeArt({ type: 'smoothie', mainIngredients: ['Mystery'] }).emoji).toBe('🥤');
-    expect(recipeArt({ type: 'juice', ingredients: [] }).emoji).toBe('🧃');
+  it('falls back to a type default photo', () => {
+    expect(recipeArt({ type: 'smoothie', mainIngredients: ['Mystery'] }).image).toBe(
+      '/images/drinks/drink-smoothie.jpg',
+    );
+    expect(recipeArt({ type: 'juice', ingredients: [] }).image).toBe(
+      '/images/drinks/drink-juice.jpg',
+    );
   });
 });
 

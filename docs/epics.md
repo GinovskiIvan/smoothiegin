@@ -85,6 +85,11 @@ Goal: use the nutrition data beyond a single number.
 Webshop, workout videos, recipe-book shop. Needs product decisions and probably accounts and
 payments; start with an analyst brief, not stories.
 
+### Design follow-ups (S)
+
+- 0.6 Calmer homepage: brand-led hero, fewer competing sections — see
+  [`stories/0.6-calmer-homepage.md`](stories/0.6-calmer-homepage.md).
+
 ## Parking lot
 
 Seasonal recipe collections, meal-prep plans tied to the 1000-lb page, localization (German).

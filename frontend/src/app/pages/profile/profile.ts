@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthApi } from '../../services/auth-api';
 import { Auth, toAuthMessage } from '../../services/auth';
 
@@ -15,6 +15,7 @@ import { Auth, toAuthMessage } from '../../services/auth';
 export class Profile implements OnInit {
   private readonly auth = inject(Auth);
   private readonly api = inject(AuthApi);
+  private readonly router = inject(Router);
 
   displayName = '';
   dailyProteinGoal: number | null = null;
@@ -32,6 +33,12 @@ export class Profile implements OnInit {
     this.auth.refreshProfile().subscribe((profile) => {
       if (profile) {
         this.applyUser(profile);
+        return;
+      }
+      if (!this.auth.isLoggedIn()) {
+        void this.router.navigate(['/login'], {
+          queryParams: { returnUrl: '/profile' },
+        });
       }
     });
   }

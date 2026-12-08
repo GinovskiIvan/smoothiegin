@@ -51,4 +51,9 @@
     opacity: 0.6;
     cursor: default;
   }
+
+  &.errored {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
 }

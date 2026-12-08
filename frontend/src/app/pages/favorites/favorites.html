@@ -1,0 +1,29 @@
+<section class="favorites-page">
+  <header class="page-head">
+    <p class="eyebrow">Saved for later</p>
+    <h1>Favorites</h1>
+    <p class="sub">Your protein-forward picks, ready for the next session.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="status" aria-busy="true">Loading favorites…</p>
+  } @else if (error()) {
+    <section class="empty" role="alert">
+      <h2>Could not load favorites</h2>
+      <p>Check that you are signed in and the API is running.</p>
+      <a routerLink="/login" class="btn btn-primary">Log in</a>
+    </section>
+  } @else if (recipes().length === 0) {
+    <section class="empty">
+      <h2>No favorites yet</h2>
+      <p>Heart a recipe on the list or detail page to save it here.</p>
+      <a routerLink="/recipes" class="btn btn-primary">Browse recipes</a>
+    </section>
+  } @else {
+    <div class="grid">
+      @for (recipe of recipes(); track recipe.slug) {
+        <app-recipe-card [recipe]="recipe" />
+      }
+    </div>
+  }
+</section>

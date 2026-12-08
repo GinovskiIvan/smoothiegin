@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="header-inner">
-    <a routerLink="/" class="brand" aria-label="Smoothiegin, home" (click)="menuOpen = false">
+    <a routerLink="/" class="brand" aria-label="Smoothiegin, home" (click)="closeMenus()">
       <app-logo [collapse]="true" size="2.1rem" />
     </a>
     <button
@@ -17,19 +17,39 @@
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        (click)="menuOpen = false"
+        (click)="closeMenus()"
         >Home</a
       >
-      <a routerLink="/recipes" routerLinkActive="active" (click)="menuOpen = false">Recipes</a>
-      <a routerLink="/thousand" routerLinkActive="active" (click)="menuOpen = false"
-        >1000-lb Club</a
-      >
-      <a routerLink="/shop" routerLinkActive="active" class="soon" (click)="menuOpen = false"
-        >Shop</a
-      >
-      <a routerLink="/videos" routerLinkActive="active" class="soon" (click)="menuOpen = false"
+      <a routerLink="/recipes" routerLinkActive="active" (click)="closeMenus()">Recipes</a>
+      <a routerLink="/thousand" routerLinkActive="active" (click)="closeMenus()">1000-lb Club</a>
+      <a routerLink="/shop" routerLinkActive="active" class="soon" (click)="closeMenus()">Shop</a>
+      <a routerLink="/videos" routerLinkActive="active" class="soon" (click)="closeMenus()"
         >Videos</a
       >
+
+      @if (loggedIn()) {
+        <div class="account" [class.open]="accountOpen">
+          <button
+            type="button"
+            class="account-trigger"
+            [attr.aria-expanded]="accountOpen"
+            aria-haspopup="menu"
+            (click)="toggleAccount($event)"
+          >
+            {{ user()?.displayName || 'Account' }}
+          </button>
+          @if (accountOpen) {
+            <div class="account-menu" role="menu">
+              <a routerLink="/profile" role="menuitem" (click)="closeMenus()">Profile</a>
+              <a routerLink="/favorites" role="menuitem" (click)="closeMenus()">Favorites</a>
+              <button type="button" role="menuitem" (click)="logout()">Log out</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" (click)="closeMenus()">Log in</a>
+        <a routerLink="/signup" class="signup" (click)="closeMenus()">Sign up</a>
+      }
     </nav>
   </div>
 </header>

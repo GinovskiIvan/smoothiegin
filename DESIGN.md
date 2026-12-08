@@ -66,6 +66,13 @@ Every card or block that represents a recipe (or a section) has **one real link*
 - Middle-click, Ctrl/Cmd-click and "open in new tab" work because it is a normal `<a href>`.
 - Do not put buttons or other links inside a card.
 
+### Card actions (favorites)
+
+The favorite heart is the only allowed extra control on a recipe card. It sits above the stretched
+link (`position: absolute; z-index: 2`, 44 px hit area), is its own tab stop with
+`aria-pressed` and an accessible name ("Add … to favorites" / "Remove …"), and uses berry /
+`--berry-100` for the active state. No other buttons or links may join it inside the card.
+
 ## 5. Spacing, radius, elevation
 
 - 4px base grid, generous section spacing (3–5rem); page gutters 1.25rem; max content width 1100px.

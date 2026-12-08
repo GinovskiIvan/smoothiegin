@@ -65,6 +65,13 @@
     }
   }
 
+  .title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
   .hero-art {
     position: relative;
     min-height: 12rem;

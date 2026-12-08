@@ -14,6 +14,8 @@ In scope today:
    flags, health goals, include/exclude ingredients, prep time, calories), sorting, pagination and
    detail pages
 2. 1000-pound club explainer + live calculator
+3. **Accounts**: sign-up / login (JWT), profile with daily protein and calorie goals, and
+   server-saved favorite recipes
 
 Placeholder nav only (not built yet): webshop, workout videos, recipe-book shop.
 
@@ -129,6 +131,17 @@ Cursor rules and project skills are in `.cursor/`.
 | `GET` | `/api/recipes/{slug}` | Full recipe: ingredients, steps, nutrition, tags, sources (`404` if unknown) |
 | `GET` | `/api/tags?kind=` | Tags with recipe counts; `kind` = `dietary`, `health_goal` or `general` |
 | `GET` | `/api/ingredients` | Ingredients in use, most used first (for autocomplete) |
+| `POST` | `/api/auth/signup` | Create account `{ email, password, displayName }` → `{ token, user }` |
+| `POST` | `/api/auth/login` | Log in `{ email, password }` → `{ token, user }` (`401` on bad credentials) |
+| `GET` | `/api/me` | Current profile (Bearer JWT required) |
+| `PUT` | `/api/me` | Update `{ displayName, dailyProteinGoal, dailyCalorieGoal }` |
+| `GET` | `/api/me/favorites` | Saved recipe summaries for the current user |
+| `POST` | `/api/me/favorites/{slug}` | Add a favorite (`204`, idempotent; `404` if recipe missing) |
+| `DELETE` | `/api/me/favorites/{slug}` | Remove a favorite (`204`; `404` if not favorited) |
+
+Auth is **stateless JWT** (`Authorization: Bearer …`). Set `SMOOTHIEGIN_JWT_SECRET` (min 32
+characters) outside local defaults — see `.env.example`. Passwords are BCrypt-hashed. Public
+recipe/tag/ingredient endpoints stay open without a token.
 
 `GET /api/recipes` query parameters. Lists accept repeats (`dietary=vegan&dietary=nut-free`) or
 commas (`dietary=vegan,nut-free`):
@@ -175,10 +188,13 @@ curl "localhost:8080/api/recipes?type=smoothie&dietary=vegan&goal=energy&exclude
 
 | Route | Page |
 |-------|------|
-| `/` | Home — brand + pillars |
+| `/` | Home — brand + drink-led hero |
 | `/recipes` | Recipe list. All filter state is in the URL, e.g. `/recipes?dietary=vegan&goal=energy&maxPrepMinutes=5&sort=calories` |
 | `/recipes/:slug` | Recipe detail (ingredients, steps, nutrition, tags, sources) |
 | `/thousand` | 1000-lb club guide + calculator |
+| `/login`, `/signup` | Account forms |
+| `/profile` | Display name and daily protein/calorie goals (signed-in) |
+| `/favorites` | Server-saved favorite recipes (signed-in) |
 | `/shop` | Coming soon |
 | `/videos` | Coming soon |
 

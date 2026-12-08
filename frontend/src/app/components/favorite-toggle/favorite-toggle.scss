@@ -1,0 +1,54 @@
+:host {
+  display: inline-flex;
+  position: relative;
+  z-index: 3;
+}
+
+.favorite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease),
+    transform 0.15s var(--ease);
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  &:hover {
+    border-color: var(--berry);
+    color: var(--berry-800);
+    background: var(--berry-50);
+  }
+
+  &.on {
+    border-color: var(--berry);
+    background: var(--berry-100);
+    color: var(--berry-800);
+
+    svg {
+      fill: var(--berry);
+      stroke: var(--berry);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}

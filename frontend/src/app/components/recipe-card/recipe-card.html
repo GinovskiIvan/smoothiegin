@@ -1,5 +1,6 @@
 @let r = recipe();
 <article class="recipe-card" [class]="'type-' + r.type">
+  <app-favorite-toggle class="fav" [slug]="r.slug" [name]="r.name" />
   <div class="art">
     <img class="photo" [src]="art().image" [alt]="''" width="640" height="480" loading="lazy" />
     <span class="badge">{{ r.type }}</span>

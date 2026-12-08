@@ -162,6 +162,9 @@ and calories stay quiet badges/meters; whole-card links for recipe-like cards.
 ### Risks
 
 - Auth and CORS must widen carefully beyond localhost when accounts ship.
+- `CorsConfig` today allows only `GET`, `POST`, `PUT`, `DELETE`, `OPTIONS`. Epics 9 and 12 sketch
+  `PATCH` for nutrition-log and community-recipe draft updates; the first story that ships those
+  endpoints (9.1, else 12.1) must add `PATCH` to `allowedMethods` or browser preflights will fail.
 - Feed and leaderboard queries need indexes early; avoid N+1 on like/comment counts.
 - Community recipes must not be confused with editorial catalogue slugs in routes or SEO.
 - User text (posts, comments, health notes) stays free of product-owned medical claims; moderation

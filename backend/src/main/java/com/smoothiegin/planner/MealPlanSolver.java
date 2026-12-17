@@ -68,7 +68,7 @@ public final class MealPlanSolver {
                 slots.add(new PlanSlot(day, meal, pick.recipeId(), pick.slug(), pick.name(),
                         pick.proteinG(), pick.calories(), pick.estimatedCostCents()));
                 remProtein = Math.max(0, remProtein - pick.proteinG());
-                remCalories = Math.max(0, remCalories - pick.calories());
+                remCalories -= pick.calories();
             }
         }
 
@@ -82,7 +82,7 @@ public final class MealPlanSolver {
         return eligible.stream()
                 .min(Comparator
                         .comparingDouble((PlanCandidate c) -> proteinShortfallAfter(remProtein, c.proteinG()))
-                        .thenComparingDouble(c -> calorieShortfallAfter(remCalories, c.calories()))
+                        .thenComparingDouble(c -> calorieDeviationAfter(remCalories, c.calories()))
                         .thenComparingInt(c -> usage.getOrDefault(c.slug(), 0))
                         .thenComparingInt(c -> budgetCentsPerDay == null ? 0 : c.estimatedCostCents())
                         .thenComparing(PlanCandidate::slug))
@@ -94,9 +94,13 @@ public final class MealPlanSolver {
         return Math.max(0, remProtein - recipeProtein);
     }
 
-    /** Remaining calorie shortfall after assigning this recipe (lower is better). */
-    static double calorieShortfallAfter(int remCalories, int recipeCalories) {
-        return Math.max(0, remCalories - recipeCalories);
+    /**
+     * Absolute calorie miss after assigning this recipe (lower is better). Two-sided so overshoot
+     * is not free once remaining calories are met; when remaining is already 0/negative, prefers
+     * lower-calorie recipes ahead of variety.
+     */
+    static double calorieDeviationAfter(int remCalories, int recipeCalories) {
+        return Math.abs((double) remCalories - recipeCalories);
     }
 
     private static MacroTotals sum(List<PlanSlot> slots) {
@@ -146,7 +150,7 @@ public final class MealPlanSolver {
             if (totals.estimatedCostCents() > budgetTotal) {
                 notes.add(String.format(Locale.ROOT,
                         "budget: estimated cost %d cents exceeds budget %d cents (%d/day × %d day(s)); "
-                                + "protein was preferred over budget.",
+                                + "higher soft goals (protein → calories → variety) were preferred over budget.",
                         totals.estimatedCostCents(), budgetTotal, request.budgetCentsPerDay(), request.days()));
             }
         }

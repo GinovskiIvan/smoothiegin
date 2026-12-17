@@ -7,12 +7,12 @@ import java.util.Locale;
 import java.util.Set;
 
 /** Normalises user-typed search words so "berry" also finds "Mixed berries" and vice versa. */
-final class SearchTerms {
+public final class SearchTerms {
 
     private SearchTerms() {
     }
 
-    static List<String> split(String text) {
+    public static List<String> split(String text) {
         if (text == null || text.isBlank()) {
             return List.of();
         }
@@ -22,12 +22,12 @@ final class SearchTerms {
                 .toList();
     }
 
-    static String normalize(String term) {
+    public static String normalize(String term) {
         return term == null ? "" : term.toLowerCase(Locale.ROOT).trim().replaceAll("\\s+", " ");
     }
 
     /** The term plus simple English singular/plural forms of it. */
-    static Set<String> variants(String term) {
+    public static Set<String> variants(String term) {
         String t = normalize(term);
         Set<String> variants = new LinkedHashSet<>();
         if (t.isEmpty()) {
@@ -45,7 +45,7 @@ final class SearchTerms {
     }
 
     /** A LIKE pattern matching the term anywhere, with LIKE wildcards escaped using '\'. */
-    static String containsPattern(String term) {
+    public static String containsPattern(String term) {
         String escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
         return "%" + escaped + "%";
     }

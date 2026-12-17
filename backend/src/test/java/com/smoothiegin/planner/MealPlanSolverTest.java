@@ -51,6 +51,38 @@ class MealPlanSolverTest {
     }
 
     @Test
+    void hardExclusionsMatchPluralVariantsLikeListExclude() {
+        PlanCandidate almondMilk = candidate("almond-cup", "Almond Cup", 8, 200,
+                List.of("Unsweetened almond milk"), 100);
+        PlanCandidate berrySafe = candidate("berry-safe", "Berry Safe", 7, 180,
+                List.of("Mixed berries", "Oat milk"), 80);
+
+        assertThat(almondMilk.matchesExclusion(List.of("almonds"))).isTrue();
+        assertThat(berrySafe.matchesExclusion(List.of("almonds"))).isFalse();
+
+        MealPlanRequest request = new MealPlanRequest(15, 400, List.of("almonds"), 2, 1, null);
+        MealPlanResult result = MealPlanSolver.solve(request, List.of(almondMilk, berrySafe));
+        assertThat(result.slots()).extracting(PlanSlot::slug).containsOnly("berry-safe");
+    }
+
+    @Test
+    void calorieScorePrefersCloserMatchOverMassiveOvershoot() {
+        // Protein already met by either pick; calories remaining 200.
+        // High-cal would overshoot by 800; close-cal by 0. Soft calories must beat variety.
+        PlanCandidate closeCal = candidate("close-cal", "Close Cal", 5, 200,
+                List.of("Spinach"), 50);
+        PlanCandidate hugeCal = candidate("huge-cal", "Huge Cal", 5, 1000,
+                List.of("Banana"), 50);
+
+        assertThat(MealPlanSolver.calorieDeviationAfter(200, 200)).isLessThan(
+                MealPlanSolver.calorieDeviationAfter(200, 1000));
+
+        MealPlanRequest request = new MealPlanRequest(5, 200, List.of(), 1, 1, null);
+        MealPlanResult result = MealPlanSolver.solve(request, List.of(hugeCal, closeCal));
+        assertThat(result.slots()).extracting(PlanSlot::slug).containsExactly("close-cal");
+    }
+
+    @Test
     void hardExclusionsLeaveEmptyPlanWhenNothingEligible() {
         PlanCandidate onlyPeanut = PEANUT_MAX;
         MealPlanRequest request = new MealPlanRequest(40, 400, List.of("peanut"), 1, 1, null);

@@ -1,0 +1,128 @@
+<section class="meal-plan-page">
+  <div class="intro">
+    <p class="eyebrow">Meal-plan solver</p>
+    <h1>Generate a plan</h1>
+    <p class="lead">
+      Hits daily protein and calorie targets over the recipe catalogue. Allergies are hard
+      constraints; soft misses return a conflict report (protein → calories → variety → budget).
+      Nutrition is an estimate per serving — not medical advice.
+    </p>
+  </div>
+
+  <div class="layout">
+    <form class="panel" (ngSubmit)="generate()" novalidate>
+      <div class="grid">
+        <label>
+          <span>Daily protein (g)</span>
+          <input
+            type="number"
+            name="proteinTargetG"
+            min="1"
+            max="400"
+            required
+            [(ngModel)]="proteinTargetG"
+            [disabled]="loading()"
+          />
+        </label>
+        <label>
+          <span>Daily calories</span>
+          <input
+            type="number"
+            name="calorieTarget"
+            min="1"
+            max="10000"
+            required
+            [(ngModel)]="calorieTarget"
+            [disabled]="loading()"
+          />
+        </label>
+        <label>
+          <span>Meals per day</span>
+          <input
+            type="number"
+            name="mealsPerDay"
+            min="1"
+            max="8"
+            required
+            [(ngModel)]="mealsPerDay"
+            [disabled]="loading()"
+          />
+        </label>
+        <label>
+          <span>Days</span>
+          <input
+            type="number"
+            name="days"
+            min="1"
+            max="14"
+            required
+            [(ngModel)]="days"
+            [disabled]="loading()"
+          />
+        </label>
+      </div>
+      <label>
+        <span>Exclude ingredients (comma-separated)</span>
+        <input
+          type="text"
+          name="excludeText"
+          placeholder="e.g. peanut, almond"
+          [(ngModel)]="excludeText"
+          [disabled]="loading()"
+        />
+      </label>
+      <label>
+        <span>Daily budget (cents, optional)</span>
+        <input
+          type="number"
+          name="budgetCentsPerDay"
+          min="0"
+          [(ngModel)]="budgetCentsPerDay"
+          [disabled]="loading()"
+        />
+      </label>
+      <button type="submit" class="btn btn-primary" [disabled]="loading()">
+        {{ loading() ? 'Generating…' : 'Generate plan' }}
+      </button>
+    </form>
+
+    <div class="results">
+      @if (error(); as message) {
+        <p class="form-error" role="alert">{{ message }}</p>
+      }
+
+      @if (plan(); as result) {
+        <div class="totals panel">
+          <h2>Totals</h2>
+          <p>
+            {{ result.totals.proteinG }} g protein · {{ result.totals.calories }} kcal ·
+            {{ result.totals.slotCount }} drinks
+          </p>
+        </div>
+
+        @if (result.conflictNotes.length) {
+          <div class="conflicts panel" role="status">
+            <h2>Conflicts</h2>
+            <ul>
+              @for (note of result.conflictNotes; track note) {
+                <li>{{ note }}</li>
+              }
+            </ul>
+          </div>
+        }
+
+        <ol class="slots">
+          @for (slot of result.slots; track slot.day + '-' + slot.mealIndex + '-' + slot.slug) {
+            <li class="slot panel">
+              <p class="slot-meta">Day {{ slot.day }} · Meal {{ slot.mealIndex }}</p>
+              <a [routerLink]="['/recipes', slot.slug]" class="slot-name">{{ slot.name }}</a>
+              <p class="slot-macros">{{ slot.proteinG }} g protein · {{ slot.calories }} kcal</p>
+            </li>
+          }
+        </ol>
+      } @else if (!loading() && !error()) {
+        <p class="hint">Set targets and generate a plan from the catalogue.</p>
+      }
+    </div>
+  </div>
+</section>

@@ -10,11 +10,13 @@ import { Login } from './pages/login/login';
 import { Signup } from './pages/signup/signup';
 import { Profile } from './pages/profile/profile';
 import { FavoritesPage } from './pages/favorites/favorites';
+import { MealPlanPage } from './pages/meal-plan/meal-plan';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'recipes', component: Recipes },
   { path: 'recipes/:slug', component: RecipeDetail },
+  { path: 'meal-plan', component: MealPlanPage },
   { path: 'thousand', component: Thousand },
   { path: 'shop', component: Shop },
   { path: 'videos', component: Videos },

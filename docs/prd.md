@@ -76,11 +76,18 @@ OAuth / social login, email verification, password reset, payments, a real websh
 hosting, admin UI for editorial recipes, native apps. Visual decisions live in `DESIGN.md`
 (Calm Berry); this PRD does not restate them.
 
+**Hard core (Epic 13).** The product differentiator is an owned meal-plan / macro optimisation
+engine over the recipe catalogue: generate day or week drink plans that hit daily protein and
+calorie targets under allergy/ingredient exclusions, with variety and optional budget as soft
+goals. When soft goals cannot all be met, the solver returns the best feasible plan plus a
+conflict report. Soft priority is fixed: protein → calories → variety → budget. Hard exclusions
+are never violated. See story [13.1](stories/13.1-meal-plan-solver-core.md).
+
 **On the social/training roadmap** (see §7 and [`epics.md`](epics.md)): accounts and profile goals
-are story [8.1](stories/8.1-accounts-login.md) (in review on this PR); nutrition log (Epic 9),
-challenges (Epic 10), follow graph and activity feed (Epic 11), community-submitted recipes and
-ratings (Epic 12). Editorial `data/recipes.json` remains the catalogue source of truth; community
-recipes are a separate surface.
+are story [8.1](stories/8.1-accounts-login.md); nutrition log (Epic 9), challenges (Epic 10),
+follow graph and activity feed (Epic 11), community-submitted recipes and ratings (Epic 12).
+Editorial `data/recipes.json` remains the catalogue source of truth; community recipes are a
+separate surface.
 
 ## 4. Functional requirements (existing, for regression reference)
 
@@ -135,8 +142,10 @@ nutrition views), Epic 6 (data quality).
 | 2 | Epic 10 — Challenges | Protein streaks, weekly challenges, 1000-lb progress, badges, leaderboard |
 | 3 | Epic 11 — Follow graph and activity feed | Follows, posts (optional photo/macros), likes, comments, basic moderation |
 | 4 | Epic 12 — Community recipes and ratings | Member drafts, macro estimates, publish, 1–5 ratings |
+| — | Epic 13 — Meal-plan solver (hard core) | Generate day/week plans hitting macros under exclusions; conflict report on soft misses ([13.1](stories/13.1-meal-plan-solver-core.md)) |
 
-Architecture and data/API sketches for 8–12 live in [`architecture.md`](architecture.md#7-social-and-training-roadmap-sketch).
+Architecture and data/API sketches for 8–12 live in [`architecture.md`](architecture.md#7-social-and-training-roadmap-sketch);
+the meal-plan solver is in [`architecture.md`](architecture.md#8-meal-plan-solver).
 Stories are sized for one PR each under `docs/stories/`.
 
 ## 8. Open questions

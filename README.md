@@ -131,6 +131,7 @@ Cursor rules and project skills are in `.cursor/`.
 | `GET` | `/api/recipes/{slug}` | Full recipe: ingredients, steps, nutrition, tags, sources (`404` if unknown) |
 | `GET` | `/api/tags?kind=` | Tags with recipe counts; `kind` = `dietary`, `health_goal` or `general` |
 | `GET` | `/api/ingredients` | Ingredients in use, most used first (for autocomplete) |
+| `POST` | `/api/meal-plans/generate` | Generate a day/week drink plan from macro targets, exclusions, optional budget (Epic 13) |
 | `POST` | `/api/auth/signup` | Create account `{ email, password, displayName }` → `{ token, user }` |
 | `POST` | `/api/auth/login` | Log in `{ email, password }` → `{ token, user }` (`401` on bad credentials) |
 | `GET` | `/api/me` | Current profile (Bearer JWT required) |

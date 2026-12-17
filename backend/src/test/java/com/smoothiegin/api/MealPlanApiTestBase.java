@@ -107,6 +107,24 @@ abstract class MealPlanApiTestBase {
     }
 
     @Test
+    void rejectsNullExcludeEntriesWith400() throws Exception {
+        String body = """
+                {
+                  "proteinTargetG": 40,
+                  "calorieTarget": 800,
+                  "excludeIngredients": ["peanut", null],
+                  "mealsPerDay": 2,
+                  "days": 1
+                }
+                """;
+        mvc.perform(post("/api/meal-plans/generate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail", containsString("excludeIngredients")));
+    }
+
+    @Test
     void rejectsOutOfRangeMeals() throws Exception {
         String body = """
                 {

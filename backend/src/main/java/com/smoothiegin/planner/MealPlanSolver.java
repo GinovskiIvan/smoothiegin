@@ -19,7 +19,8 @@ import java.util.Objects;
  * the plan still returns the best feasible assignment under that priority.
  *
  * <p>Selection is slot-by-slot: for each day and meal, pick the eligible candidate with the best
- * lexicographic score (protein shortfall, calorie shortfall, prior usage, cost, slug).
+ * lexicographic score (protein shortfall, calorie deviation vs remaining-slots-aware slot target,
+ * prior usage, cost, slug).
  */
 public final class MealPlanSolver {
 
@@ -42,15 +43,17 @@ public final class MealPlanSolver {
         request.validate();
 
         List<String> exclusions = normalizeExclusions(request.excludeIngredients());
-        List<PlanCandidate> eligible = catalogue.stream()
+        List<PlanCandidate> withNutrition = catalogue.stream()
                 .filter(c -> c.proteinG() >= 0 && c.calories() >= 0)
+                .toList();
+        List<PlanCandidate> eligible = withNutrition.stream()
                 .filter(c -> !c.matchesExclusion(exclusions))
                 .sorted(Comparator.comparing(PlanCandidate::slug))
                 .toList();
 
         List<String> conflicts = new ArrayList<>();
         if (eligible.isEmpty()) {
-            conflicts.add("No eligible recipes after applying hard ingredient exclusions.");
+            conflicts.add(emptyCatalogueConflict(catalogue.size(), withNutrition.size(), exclusions));
             return new MealPlanResult(request.days(), request.mealsPerDay(), List.of(),
                     new MacroTotals(0, 0, 0, 0), conflicts);
         }
@@ -63,7 +66,9 @@ public final class MealPlanSolver {
             int remCalories = request.calorieTarget();
 
             for (int meal = 1; meal <= request.mealsPerDay(); meal++) {
-                PlanCandidate pick = pickBest(eligible, remProtein, remCalories, usage, request.budgetCentsPerDay());
+                int mealsLeft = request.mealsPerDay() - meal + 1;
+                PlanCandidate pick = pickBest(eligible, remProtein, remCalories, mealsLeft, usage,
+                        request.budgetCentsPerDay());
                 usage.merge(pick.slug(), 1, Integer::sum);
                 slots.add(new PlanSlot(day, meal, pick.recipeId(), pick.slug(), pick.name(),
                         pick.proteinG(), pick.calories(), pick.estimatedCostCents()));
@@ -78,11 +83,11 @@ public final class MealPlanSolver {
     }
 
     private static PlanCandidate pickBest(List<PlanCandidate> eligible, double remProtein, int remCalories,
-                                          Map<String, Integer> usage, Integer budgetCentsPerDay) {
+                                          int mealsLeft, Map<String, Integer> usage, Integer budgetCentsPerDay) {
         return eligible.stream()
                 .min(Comparator
                         .comparingDouble((PlanCandidate c) -> proteinShortfallAfter(remProtein, c.proteinG()))
-                        .thenComparingDouble(c -> calorieDeviationAfter(remCalories, c.calories()))
+                        .thenComparingDouble(c -> calorieDeviationAfter(remCalories, c.calories(), mealsLeft))
                         .thenComparingInt(c -> usage.getOrDefault(c.slug(), 0))
                         .thenComparingInt(c -> budgetCentsPerDay == null ? 0 : c.estimatedCostCents())
                         .thenComparing(PlanCandidate::slug))
@@ -95,12 +100,36 @@ public final class MealPlanSolver {
     }
 
     /**
-     * Absolute calorie miss after assigning this recipe (lower is better). Two-sided so overshoot
-     * is not free once remaining calories are met; when remaining is already 0/negative, prefers
-     * lower-calorie recipes ahead of variety.
+     * Absolute calorie miss versus a remaining-slots-aware slot target (lower is better).
+     * Compares each recipe to {@code remCalories / mealsLeft}, not the full remaining day budget,
+     * so multi-meal days do not front-load the whole day's calories into meal 1.
+     * When already over budget ({@code remCalories <= 0}), prefers lower-calorie recipes.
      */
+    static double calorieDeviationAfter(int remCalories, int recipeCalories, int mealsLeft) {
+        int slots = Math.max(1, mealsLeft);
+        if (remCalories <= 0) {
+            return recipeCalories;
+        }
+        double slotTarget = remCalories / (double) slots;
+        return Math.abs(slotTarget - recipeCalories);
+    }
+
+    /** Single-meal convenience for tests and call sites with one remaining slot. */
     static double calorieDeviationAfter(int remCalories, int recipeCalories) {
-        return Math.abs((double) remCalories - recipeCalories);
+        return calorieDeviationAfter(remCalories, recipeCalories, 1);
+    }
+
+    static String emptyCatalogueConflict(int catalogueSize, int withNutritionCount, List<String> exclusions) {
+        if (catalogueSize == 0) {
+            return "No recipes in the catalogue.";
+        }
+        if (withNutritionCount == 0) {
+            return "No recipes with usable nutrition in the catalogue.";
+        }
+        if (!exclusions.isEmpty()) {
+            return "No eligible recipes after applying hard ingredient exclusions.";
+        }
+        return "No eligible recipes available.";
     }
 
     private static MacroTotals sum(List<PlanSlot> slots) {

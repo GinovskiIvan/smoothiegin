@@ -32,8 +32,9 @@ public class MealPlanService {
 
     @Transactional(readOnly = true)
     public MealPlanGenerateResponse generate(MealPlanGenerateRequest body) {
-        MealPlanRequest request = toPlannerRequest(body);
+        MealPlanRequest request;
         try {
+            request = toPlannerRequest(body);
             request.validate();
         } catch (IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());

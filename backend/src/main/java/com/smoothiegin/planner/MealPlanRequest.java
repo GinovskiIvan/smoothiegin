@@ -13,7 +13,13 @@ public record MealPlanRequest(
         Integer budgetCentsPerDay
 ) {
     public MealPlanRequest {
-        excludeIngredients = List.copyOf(excludeIngredients == null ? List.of() : excludeIngredients);
+        if (excludeIngredients == null) {
+            excludeIngredients = List.of();
+        } else if (excludeIngredients.stream().anyMatch(Objects::isNull)) {
+            throw new IllegalArgumentException("excludeIngredients must not contain null entries");
+        } else {
+            excludeIngredients = List.copyOf(excludeIngredients);
+        }
     }
 
     public static final int MIN_MEALS = 1;

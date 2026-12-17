@@ -83,13 +83,60 @@ class MealPlanSolverTest {
     }
 
     @Test
+    void multiMealCaloriesUsePerSlotTargetNotFullDayRemaining() {
+        // Tied protein; day target 600 kcal across 3 meals.
+        // Without a slots-aware target, meal 1 would greedily pick day-dump (600 ≈ full remaining).
+        // With remCalories/mealsLeft, balanced (200) matches the per-slot target.
+        PlanCandidate dayDump = candidate("day-dump", "Day Dump", 5, 600,
+                List.of("Banana"), 50);
+        PlanCandidate balanced = candidate("balanced", "Balanced", 5, 200,
+                List.of("Berries"), 50);
+
+        assertThat(MealPlanSolver.calorieDeviationAfter(600, 200, 3))
+                .isLessThan(MealPlanSolver.calorieDeviationAfter(600, 600, 3));
+
+        MealPlanRequest request = new MealPlanRequest(5, 600, List.of(), 3, 1, null);
+        MealPlanResult result = MealPlanSolver.solve(request, List.of(dayDump, balanced));
+
+        assertThat(result.slots()).hasSize(3);
+        assertThat(result.slots()).extracting(PlanSlot::slug).containsOnly("balanced");
+        assertThat(result.totals().calories()).isEqualTo(600);
+        assertThat(result.conflictNotes()).noneMatch(n -> n.startsWith("calories:"));
+    }
+
+    @Test
     void hardExclusionsLeaveEmptyPlanWhenNothingEligible() {
         PlanCandidate onlyPeanut = PEANUT_MAX;
         MealPlanRequest request = new MealPlanRequest(40, 400, List.of("peanut"), 1, 1, null);
         MealPlanResult result = MealPlanSolver.solve(request, List.of(onlyPeanut));
 
         assertThat(result.slots()).isEmpty();
-        assertThat(result.conflictNotes()).anyMatch(n -> n.toLowerCase().contains("no eligible"));
+        assertThat(result.conflictNotes())
+                .containsExactly("No eligible recipes after applying hard ingredient exclusions.");
+    }
+
+    @Test
+    void emptyCatalogueConflictMatchesFailureMode() {
+        assertThat(MealPlanSolver.emptyCatalogueConflict(0, 0, List.of()))
+                .isEqualTo("No recipes in the catalogue.");
+        assertThat(MealPlanSolver.emptyCatalogueConflict(2, 0, List.of()))
+                .isEqualTo("No recipes with usable nutrition in the catalogue.");
+        assertThat(MealPlanSolver.emptyCatalogueConflict(2, 2, List.of("peanut")))
+                .isEqualTo("No eligible recipes after applying hard ingredient exclusions.");
+
+        MealPlanResult emptyCat = MealPlanSolver.solve(
+                new MealPlanRequest(40, 400, List.of(), 1, 1, null), List.of());
+        assertThat(emptyCat.conflictNotes()).containsExactly("No recipes in the catalogue.");
+    }
+
+    @Test
+    void rejectsNullExcludeEntries() {
+        java.util.ArrayList<String> withNull = new java.util.ArrayList<>();
+        withNull.add("peanut");
+        withNull.add(null);
+        assertThatThrownBy(() -> new MealPlanRequest(40, 400, withNull, 1, 1, null))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("excludeIngredients must not contain null");
     }
 
     /**

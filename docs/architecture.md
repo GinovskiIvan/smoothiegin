@@ -26,8 +26,7 @@ Spring Boot 3.3, Java 21, Maven wrapper, packages under `com.smoothiegin`:
 | Package | Responsibility |
 |---------|----------------|
 | `controller` | HTTP only: parse and validate params, call a service, return DTOs. `400` via `ResponseStatusException` (problem details enabled) |
-| `service` | Search criteria, `Specification`s, sorting, mapping to DTOs; meal-plan orchestration |
-| `planner` | Deterministic meal-plan / macro solver (pure Java, no Spring): greedy slot fill under hard exclusions and soft priorities |
+| `service` | Search criteria, `Specification`s, sorting, mapping to DTOs |
 | `repository` | Spring Data JPA repositories and projections |
 | `model` | JPA entities and enums with attribute converters |
 | `dto` | Immutable records returned by the API. Entities are never serialized |
@@ -51,9 +50,8 @@ Key decisions:
   include/exclude match ingredient names case-insensitively by substring.
 
 API surface (details in the README): public `GET /api/health`, `/api/recipes`, `/api/recipes/{slug}`,
-`/api/tags`, `/api/ingredients`; public `POST /api/meal-plans/generate` (Epic 13 solver); public
-`POST /api/auth/signup` and `/api/auth/login`; authenticated `/api/me` (profile) and
-`/api/me/favorites`. JWT secret from `smoothiegin.security.jwt-secret` /
+`/api/tags`, `/api/ingredients`; public `POST /api/auth/signup` and `/api/auth/login`; authenticated
+`/api/me` (profile) and `/api/me/favorites`. JWT secret from `smoothiegin.security.jwt-secret` /
 `SMOOTHIEGIN_JWT_SECRET` (never commit a real secret).
 
 ## 3. Frontend (`frontend/`)
@@ -62,7 +60,7 @@ Angular 22, standalone components, signals, SCSS, built with `@angular/build`, t
 
 | Folder | Contents |
 |--------|----------|
-| `pages/` | Routed screens: `home`, `recipes`, `recipe-detail`, `meal-plan`, `thousand`, `login`, `signup`, `profile`, `favorites`, `coming-soon` |
+| `pages/` | Routed screens: `home`, `recipes`, `recipe-detail`, `thousand`, `login`, `signup`, `profile`, `favorites`, `coming-soon` |
 | `components/` | Reusable UI: `recipe-card`, `recipe-filters`, `favorite-toggle`, `logo` (brand mark and lockup, see `DESIGN.md` section 9) |
 | `services/` | `recipe-api` (HTTP), `recipe-query` (URL/query model, pure functions), `recipe-format` (display helpers), `auth` / `auth-api`, `favorites` |
 | `guards/`, `interceptors/` | `authGuard` for profile/favorites; Bearer token interceptor |
@@ -176,19 +174,3 @@ and calories stay quiet badges/meters; whole-card links for recipe-like cards.
 - Community recipes must not be confused with editorial catalogue slugs in routes or SEO.
 - User text (posts, comments, health notes) stays free of product-owned medical claims; moderation
   is report/hide only in v1.
-
-## 8. Meal-plan solver
-
-SmoothieGin’s hard core (Epic 13): generate day/week drink plans over the editorial catalogue.
-
-| Concern | Decision |
-|---------|----------|
-| Endpoint | `POST /api/meal-plans/generate` (public, no persistence) |
-| Hard constraints | Excluded ingredient substrings (case-insensitive); never broken |
-| Soft goals (priority) | Protein daily target → calorie daily target → variety (fewer repeats) → optional daily budget |
-| Infeasible soft | Best feasible plan + `conflictNotes` naming missed soft goals |
-| Algorithm | Deterministic greedy slot fill in `com.smoothiegin.planner.MealPlanSolver`; lexicographic score; slug tie-break |
-| Cost proxy | `max(1, ingredientCount) × 75` cents until real prices exist |
-| Frontend | Thin `/meal-plan` generate page; richer UX is follow-up |
-
-Nutrition totals are sums of selected recipes’ per-serving estimates from `recipe_nutrition`.

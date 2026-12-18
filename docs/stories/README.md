@@ -27,4 +27,3 @@ lifecycle is in [`../workflow.md`](../workflow.md).
 | [12.2](12.2-publish-community-recipes.md) | Publish community recipes to a public list | ready |
 | [12.3](12.3-community-recipe-ratings.md) | Community recipe ratings API | ready |
 | [12.4](12.4-community-recipes-ui.md) | Community recipes submit and rate UI | ready |
-| [13.1](13.1-meal-plan-solver-core.md) | Meal-plan / macro optimisation engine core | review |

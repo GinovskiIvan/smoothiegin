@@ -147,18 +147,6 @@ Goal: user-submitted recipes with macro estimates, publish to a public community
 - [12.3](stories/12.3-community-recipe-ratings.md) Ratings API
 - [12.4](stories/12.4-community-recipes-ui.md) Submit, browse and rate UI
 
-### Epic 13: Meal-plan / macro optimisation engine (M, hard core)
-
-Goal: generate day/week drink plans over the editorial catalogue that hit daily protein and
-calorie targets under allergy/ingredient exclusions, with variety and optional budget as soft
-goals. This is SmoothieGin’s owned solver—not CRUD around recipes.
-
-**Hard constraints** (never violated): excluded ingredient substrings. **Soft priority** when
-infeasible: protein → calories → variety → budget; return best feasible plan + conflict report.
-
-- [13.1](stories/13.1-meal-plan-solver-core.md) Deterministic solver, `POST /api/meal-plans/generate`,
-  unit tests (hard exclusions, golden soft conflict, real macros), thin generate UI (**review**)
-
 ## Parking lot
 
 Seasonal recipe collections, meal-prep plans tied to the 1000-lb page, localization (German).
